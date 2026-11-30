@@ -30,6 +30,7 @@ Passive health regeneration for the zombie team is disabled under **Settings →
 | --- | --- |
 | **Zombie Hybrid** | Zombie bites can infect you even when temporary health or armor puts you above your normal health. Double-tap **Crouch** to detonate. Only tanks can roll this Enhancement at random. |
 | **Bulking Season** | Each elimination adds **0.75% max health** and **0.75% size**, up to **2.5× health** and **2.5× size**. Your voice deepens as you grow. On death, 60% of stacks remain, rounded down. Double-tap **Crouch** to toggle the size and voice effects. You keep the health bonus either way. Only tanks can roll this Enhancement at random. |
+| **Pyrotechnic** | Burn mechanics are the same as in the original. Damaging hits at **less than 15 m** ignite zombies for **3 seconds**. Each hit adds **4 burn damage per second**, capped at **30 per second per batch**. Bosses take half burn damage. |
 | **Born to Battle** | The first final blow grants one ability cooldown reset. Three more final blows before spending it grant a second. Spending a reset clears partial progress toward the second. As in the original mod, most abilities can be reset, with a few exceptions due to Workshop bugs. |
 | **Charge Battery** | Starting your ultimate grants **No Cooldowns for 8 seconds** or refreshes the timer to 8 seconds if less time remains. |
 | **Wrestler** | Press **Interact** to grab a stunned, sleeping, frozen, or knocked-down zombie within **5 m**. Hold a regular zombie for up to **4 seconds**, or a boss or miniboss for up to **1 second**. Press **Interact** again to throw it for **100 damage**. The throw pushes other zombies within **10 m** and up to **90° off the crosshair**, dealing **35 damage** to each. Double-tap **Crouch** to pull a zombie from up to **20 m** away, deal **75 damage**, and knock it down for **2 seconds**. Bosses and minibosses take the damage and fall in place. The pull has a **16-second cooldown**. Jetpack Cat cannot use **Frenetic Flight** while holding a zombie. |
@@ -38,6 +39,10 @@ Passive health regeneration for the zombie team is disabled under **Settings →
 | **Auspex Scan** | Aim at a surface or zombie within **30 m** and double-tap **Crouch**. The pulse passes through walls in an **8 m radius**, marking and hacking zombies for **6 seconds**. The objective boss is marked without being hacked. Survivors deal **40% more damage** to marked targets, including minibosses, or **20% more** to objective bosses and the Zombie Egg. The latest caster gains **0.2 percentage points of ultimate charge** per point of bonus damage dealt by allies. **15-second cooldown.** |
 | **Plague Doctor** | Heal for **50% more**, or **87.5% more** when healing infected targets. Restoring health reduces your own infection if you're infected. It also reduces infection in recipients who are infected and don't have **Zombie Hybrid**. **Beacon of Healing** stacks with **Plague Doctor** and **Overcharge**. Only supports can roll this Enhancement at random. |
 | **Overcharge** | New Enhancement. Increases healing dealt by **15%**. Gain 1 energy per 2.7 HP healed, including health packs, and 10 energy per assist. Double-tap **Crouch** to spend up to 100 energy on bonus damage. Your next hit opens a **0.3-second** window in which the bonus applies to every hit. Unspent energy stays available. Only supports can roll this Enhancement at random. |
+
+#### Pyrotechnic limitations
+
+A Workshop bug prevents some attacks from igniting zombies, including **Venture's primary fire** and **D.Va's mech cannons**. [Workshop bug report](https://us.forums.blizzard.com/en/overwatch/t/event-ability-in-workshop-is-bugged-for-certain-heroes/920440)
 
 #### Born to Battle limitations
 
