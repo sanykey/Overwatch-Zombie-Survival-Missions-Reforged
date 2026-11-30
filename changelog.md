@@ -11,6 +11,7 @@
 - **Nerf** — Plague Doctor now grants +35% healing to all targets, down from +50% on uninfected targets and +87.5% on infected targets.
 - **Nerf** — While attached as Hitchhiker, Plague Doctor loses the ability to reduce their own or their carrier's infection.
 - **Nerf** — Soldier: 76's Tactical Visor loses its +50% damage bonus.
+- **Nerf** — Tank heroes now deal 86% of their base damage, down from 88%.
 
 ## 3.0 - 2026-11-28
 
