@@ -8,10 +8,11 @@ macro initializePlagueDoctorMacro():
 
 
 macro applyPlagueDoctorHealingMacro():
-    if eventPlayer.isInfected:
+    # On Team 1, Hitchhiker owns the attachment flag. Self-heals also go through the recipient branch.
+    if not eventPlayer.hitchhikerAttached and eventPlayer.isInfected:
         eventPlayer.infectionLevel -= eventHealing / 500
         eventPlayer.enhancementPlagueCureTotal += eventHealing / 500
-    if healee.infectionLevel >= 1 and healee.enhancementId != Enhancement.ZOMBIE_HYBRID:
+    if healee.infectionLevel >= 1 and healee.enhancementId != Enhancement.ZOMBIE_HYBRID and (not eventPlayer.hitchhikerAttached or healee not in [eventPlayer, eventPlayer.hitchhikerCarrier]):
         healee.infectionLevel -= eventHealing / 275
         eventPlayer.enhancementPlagueCureTotal += eventHealing / 275
         if healee.infectionLevel < 1:
