@@ -23,8 +23,8 @@ rule "[HIGHRISE] AIRBORNE DAMAGE":
     # impulse, so hold for that liftoff first. Landing/death or the duration
     # timeout ends the flight window; keep the bonus for the grace period.
     waitUntil(eventPlayer.isOnGround() == false or not eventPlayer.isAlive(), Math.INFINITY)
-    applyDamageDealtModifier()
+    eventPlayer.setDamageDealt(100 + HIGHRISE_DAMAGE_BONUS if eventPlayer.augmentId == Augment.HIGHRISE and eventPlayer.isAlive() and eventPlayer.augmentJumpDamageActive == true else 100)
     waitUntil(eventPlayer.isOnGround() or not eventPlayer.isAlive(), HIGHRISE_DAMAGE_DURATION)
     wait(HIGHRISE_DAMAGE_GRACE_PERIOD)
     eventPlayer.augmentJumpDamageActive = false
-    applyDamageDealtModifier()
+    eventPlayer.setDamageDealt(100)

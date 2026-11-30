@@ -75,7 +75,6 @@ Known cooldown reset issues affect **D.Va's Micro Missiles**, **Ramattra's Void 
 
 ### Hero changes
 
-- **Soldier: 76** deals **50% more damage** while Tactical Visor is active.
 - **Cassidy** stuns targets hit by Flashbang for **0.8 seconds**.
 - **Brigitte** stuns targets hit by Shield Bash for **0.8 seconds**.
 - **Reinhardt** stuns targets for **0.6 seconds** when he damages them with his shield raised.
