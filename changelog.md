@@ -6,6 +6,10 @@
 
 - Players who leave their Augment on Random always receive Kevlar in Swarm Shootout and Pandora's Box. Players can still choose any Augment manually.
 
+### Balance
+
+- **Nerf** — Plague Doctor now grants +35% healing to all targets, down from +50% on uninfected targets and +87.5% on infected targets.
+
 ## 3.0 - 2026-11-28
 
 ### New
