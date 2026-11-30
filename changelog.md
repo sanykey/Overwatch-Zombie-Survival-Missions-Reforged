@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- Players who leave their Augment on Random always receive Kevlar in Swarm Shootout and Pandora's Box. Players can still choose any Augment manually.
+
 ## 3.0 - 2026-11-28
 
 ### New

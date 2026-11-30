@@ -84,10 +84,13 @@ rule "ZOMBIE SHUFFLE":
         loop()
 
 
+macro challengeAllowsZombieGunfire = challengeSetting in [Challenge.SWARM_SHOOTOUT, Challenge.PANDORAS_BOX]
+
+
 rule "SWARM SHOOTOUT":
     @Event eachPlayer
     @Team 2
-    @Condition (challengeSetting in [Challenge.SWARM_SHOOTOUT, Challenge.PANDORAS_BOX]) == true
+    @Condition challengeAllowsZombieGunfire == true
     
     startDamageModification(getPlayers(Team.1), eventPlayer, 72)
     waitUntil(eventPlayer.botTarget != false, Math.INFINITY)

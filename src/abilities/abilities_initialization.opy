@@ -88,9 +88,8 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
 
 macro initializePlayerAugment():
     if eventPlayer.augmentId == Augment.NO_PREFERENCE:
-        # Menu non-selection and late-join zero state each receive one real
-        # random choice through Survivalist. Hitchhiker is manual-only.
-        eventPlayer.augmentId = random.randint(Augment.KEVLAR, Augment.SURVIVALIST)
+        # Use the winning challenge for both initial spawns and late joins.
+        eventPlayer.augmentId = Augment.KEVLAR if challengeAllowsZombieGunfire else random.randint(Augment.KEVLAR, Augment.SURVIVALIST)
     if DEBUG_ENABLE_INSPECTOR:
         # Use IDs so the log needs no additional table or phase-owned state.
         logToInspector(f"[loadout] {eventPlayer}: enhancement={eventPlayer.enhancementId} / {AUGMENT_NAMES[eventPlayer.augmentId]}")
