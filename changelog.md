@@ -18,6 +18,7 @@
 - **Nerf** — Soldier: 76's Tactical Visor loses its +50% damage bonus.
 - **Nerf** — Tank heroes now deal 86% of their base damage, down from 88%.
 - **Nerf** — Survivalist now heals for 10% of damage dealt, down from 12%.
+- **Buff** — Laser Barricade is now 7 m wide, up from 6 m, and has a 23-second placement cooldown, down from 25 seconds.
 
 ## 3.0 - 2026-11-28
 
