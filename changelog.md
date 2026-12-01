@@ -17,6 +17,8 @@
 
 ### Balance
 
+- **Buff** — Telekinesis fires forward even with no targets, pushes minibosses and bosses, reaches 25 m (up from 20 m), and deals 40 damage per target (up from 35).
+- **Buff** — The wave from Wrestler's throw deals 40 damage per target, up from 35.
 - **Buff** — Highrise launch impulse increased by 5%.
 
 - **Nerf** — Plague Doctor now grants +35% healing to all targets, down from +50% on uninfected targets and +87.5% on infected targets.

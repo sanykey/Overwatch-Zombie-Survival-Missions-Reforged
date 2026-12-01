@@ -78,16 +78,14 @@ macro damageWithEnhancements(amount, target):
 #!define conePushTarget tmp3
 
 def pushZombiesInAimCone():
-    # Telekinesis excludes bosses and minibosses. Wrestler excludes the thrown zombie, which owns the rule.
+    # Wrestler runs on the thrown zombie. Telekinesis runs on a Team 1 player.
     conePushTargets = (
         getPlayersInRadius(eventPlayer.conePushSource, conePushRange, Team.2, LosCheck.SURFACES)
-        .exclude(bossStateList.concat(miniBossList) if eventPlayer.conePushSource == eventPlayer else eventPlayer)
+        .exclude(eventPlayer)
         .filter(lambda zombie: zombie.isAlive() and not zombie.botIsTeleporting and not zombie.botIsAttached
             and zombie.botKnockbackScale > 0 and eventPlayer.conePushSource.isInViewAngle(zombie.getEyePosition(), ZOMBIE_CONE_PUSH_ANGLE))
     )
     if eventPlayer.conePushSource == eventPlayer:
-        if conePushTargets == []:
-            return
         eventPlayer.augmentMeleePushReadyAt = getTotalTimeElapsed() + TELEKINESIS_MELEE_PUSH_COOLDOWN
         augmentPushRingCenter = augmentGrapnelCenter(eventPlayer)
         playAugmentPushRing()
