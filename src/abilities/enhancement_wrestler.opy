@@ -57,8 +57,13 @@ def useWrestlerGrabOrThrow():
     wrestlerGrabTarget.botIsAttached = true
     # Knockdown owns the carry lifetime; expiration or early removal releases.
     # Throw damage clears it explicitly after the existing damage delay.
-    # Bosses/minibosses have a shorter carry window; ordinary zombies keep 4s.
-    wrestlerGrabTarget.setStatusEffect(eventPlayer, Status.KNOCKED_DOWN, 1 if wrestlerGrabTarget in bossStateList or wrestlerGrabTarget in miniBossList else WRESTLER_KNOCKDOWN_DURATION)
+    wrestlerGrabTarget.setStatusEffect(
+        eventPlayer,
+        Status.KNOCKED_DOWN,
+        WRESTLER_BOSS_GRAB_DURATION if wrestlerGrabTarget in bossStateList else
+        WRESTLER_MINIBOSS_GRAB_DURATION if wrestlerGrabTarget in miniBossList else
+        WRESTLER_GRAB_DURATION
+    )
     # Attachment offsets are local; use eye height to follow hero size changes.
     wrestlerGrabTarget.attachTo(eventPlayer, localVector(eventPlayer.getEyePosition(), eventPlayer, Transform.ROTATION_AND_TRANSLATION) + vect(0, 0.6, 1))
 
