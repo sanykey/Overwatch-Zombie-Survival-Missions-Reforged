@@ -23,6 +23,7 @@ Passive health regeneration for the zombie team is disabled under **Settings →
 
 - Each survivor now has two independent ability slots. Press **Quick Melee** to choose an **Enhancement** and **Interact** to choose an **Augment**. There are **13 Enhancements and 10 Augments**.
 - Leave a slot on **No Preference** to get a random ability. This also applies when joining a match in progress.
+- Players are less likely to fall into pits during the Pregame menu.
 
 ### Enhancements
 

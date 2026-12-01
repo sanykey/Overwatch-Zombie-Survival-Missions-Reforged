@@ -13,6 +13,7 @@
 
 ### Fixes
 
+- Players are less likely to fall into pits during the Pregame menu.
 - Five seconds after the match timer starts, dead players are moved to their nearest walkable ground and revived together. The match is protected from a team wipe for the first six seconds.
 - Ammo Pack now refills Cassidy's expanded magazine after Combat Roll, just as it does after a regular reload.
 - Players who leave their Augment on Random always receive Kevlar in Swarm Shootout and Pandora's Box. Players can still choose any Augment manually.

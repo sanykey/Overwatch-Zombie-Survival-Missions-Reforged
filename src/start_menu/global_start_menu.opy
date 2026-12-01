@@ -10,6 +10,8 @@ subroutine determineObjectiveType
 subroutine setObjectiveType
 subroutine selectVoteWinner
 
+#!define PREGAME_MAX_DROP_BELOW_OBJECTIVE 3
+
 rule "GLOBAL MENU INITIALIZATION":
     @Condition isPregameSetup == true
     @Condition mapGridList != []
@@ -51,22 +53,29 @@ rule "GLOBAL MENU INITIALIZATION":
                     startPos = vect(-0.27, 0.49, 83.6)
                     startCamPos = vect(-0.19, 2, 90.1)
                     goto lbl_0
+            # Keep the original height while fitting the scene. The visibility loop can reuse tmp0 afterward.
+            #!define menuObjectiveHeight tmp0
+            menuObjectiveHeight = startPos.y
             startCamPos = startPos + offsetUpOneAndHalfConst + directionFromAngles(random.uniform(0, 360), 0) * START_CAM_DISTANCE
             startCamPos = raycastHitPosition(startCamPos, startCamPos - 5 * Vector.UP, null, null, false) + offsetUpOneAndHalfConst
             startPos = vect(startPos.x, startCamPos.y - 1.5, startPos.z)
             startPos = raycastHitPosition(startPos + 0.4 * Vector.UP, startPos - 5 * Vector.UP, null, null, false)
             startPos = raycastHitPosition(startCamPos - offsetUpThreeQuartersConst, startPos + offsetUpThreeQuartersConst, null, null, false) - offsetUpThreeQuartersConst
-            startCamPos = startPos + offsetUpOneAndHalfConst + directionFromAngles(horizontalAngleOfDirection(directionTowards(startPos, startCamPos)), 0) * START_CAM_DISTANCE
-            #Line of Sight Checks for each player position
-            # menuVisibilityAngleOffset: horizontal angle offset in degrees, to test visibility of each menu position.
-            #!define menuVisibilityAngleOffset tmp0
-            for menuVisibilityAngleOffset in range(-26, 27, 2):
-                # Both sight checks use the same point in this iteration, before any wait.
-                #!define menuVisibilityPoint tmp1
-                menuVisibilityPoint = startCamPos + -0.75 * Vector.UP + ((directionFromAngles(horizontalAngleOfDirection(directionTowards(startCamPos, startPos)) + menuVisibilityAngleOffset, 0)) * START_CAM_DISTANCE)
-                if not isInLoS(startCamPos, menuVisibilityPoint) or not isInLoS(menuVisibilityPoint, startCamPos):
-                    startPos = null
-                    break
+            if getCurrentGamemode() != Gamemode.CLASH and startPos.y < menuObjectiveHeight - PREGAME_MAX_DROP_BELOW_OBJECTIVE:
+                # A missed ground ray returns its endpoint, which can sink the scene below the map.
+                startPos = null
+            else:
+                startCamPos = startPos + offsetUpOneAndHalfConst + directionFromAngles(horizontalAngleOfDirection(directionTowards(startPos, startCamPos)), 0) * START_CAM_DISTANCE
+                #Line of Sight Checks for each player position
+                # menuVisibilityAngleOffset: horizontal angle offset in degrees, to test visibility of each menu position.
+                #!define menuVisibilityAngleOffset tmp0
+                for menuVisibilityAngleOffset in range(-26, 27, 2):
+                    # Both sight checks use the same point in this iteration, before any wait.
+                    #!define menuVisibilityPoint tmp1
+                    menuVisibilityPoint = startCamPos + -0.75 * Vector.UP + ((directionFromAngles(horizontalAngleOfDirection(directionTowards(startCamPos, startPos)) + menuVisibilityAngleOffset, 0)) * START_CAM_DISTANCE)
+                    if not isInLoS(startCamPos, menuVisibilityPoint) or not isInLoS(menuVisibilityPoint, startCamPos):
+                        startPos = null
+                        break
             wait()
             # Shared menu storage changes owners at START GAME.
             if not isPregameSetup:
