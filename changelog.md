@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### UI
+
+- The current challenge and bot modes appear in orange in the in-game HUD below the third-person camera shortcut.
+- Removed the separate “Challenge round!” message from the in-game HUD.
+
 ### Fixes
 
 - Players who leave their Augment on Random always receive Kevlar in Swarm Shootout and Pandora's Box. Players can still choose any Augment manually.
