@@ -4,6 +4,7 @@
 
 ### New
 
+- **Glacial** is a new zombie mutation. Glacial zombies can freeze survivors on hit. A sky-blue sphere marks the 4 m blast radius for one second after death. The burst deals 100 damage and freezes survivors for 1.25 seconds. Walls and barriers block the burst.
 - Hold Jump when the Highrise launch reaches its apex to glide at 10% gravity for up to 1.5 seconds while the damage bonus lasts. Zombie gravity effects can override the glide.
 
 ### UI

@@ -645,6 +645,7 @@ playervar actorTeamSlot16  # Team 2: botConfiguredHero; Team 1: powerUpForceFiel
 playervar actorTeamSlot17  # Team 2: botMutationId.
 # Selected mutation ID; zero means no mutation.
 #!define botMutationId actorTeamSlot17
+#!define MUTATION_GLACIAL 6
 
 playervar actorTeamSlot18  # Team 2: botIsInitializing; Team 1: powerUpStunOrigin. Receivers, not rule teams, own the storage.
 # Zombie respawn/stat initialization is in progress; spawn/teleport/objective rules wait for it.
@@ -785,7 +786,8 @@ playervar actorTeamSlot28  # Team 2: Biomorphing resource icon IDs; Team 1 human
 # Third-person selection survives respawns and hero changes. The camera rule rereads the mode after its wait.
 #!define cameraMode actorTeamSlot28
 
-playervar team1PositionSlot  # Pregame position -> final extraction destination on humans; Rescue NPC path origin on its own actor. No chase owns this slot.
+playervar team1PositionSlot  # Team 1: humans' Pregame/extraction position or Rescue NPC path origin. Team 2: Glacial death position. No chase owns this slot.
+#!define botGlacialDeathPosition team1PositionSlot
 # Per-player position in the pregame hero-selection scene.
 #!define pregamePosition team1PositionSlot
 # Rescue NPC spawn/path origin used by its progress HUD.
@@ -799,8 +801,9 @@ playervar objectiveActorKindSlot  # Biomorphing resource type on both teams, or 
 # Rescue NPC mood/status icon: halo, sad, dizzy or extraction celebration.
 #!define rescueMoodIcon objectiveActorKindSlot
 
-playervar menuTradeItemSlot  # Team 1: pregame zombie vote.
+playervar menuTradeItemSlot  # Team 1: pregame zombie vote. Team 2: Glacial warning effect until the burst.
 #!define pregameZombieVote menuTradeItemSlot
+#!define botGlacialWarningEffect menuTradeItemSlot
 
 # Chased variables
 

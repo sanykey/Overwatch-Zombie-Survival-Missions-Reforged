@@ -78,6 +78,19 @@ Workshop bugs prevent **Ammo Pack** from working for **Wuyang**, **Mauga**, **Je
 - The default zombie count increased from **6 to 7**.
 - Supply drops now contain **6 power-ups instead of 5** by default.
 
+### Zombie mutations
+
+The first five mutations work as they did in the original ZSMM (786TW).
+
+| Mutation | Effect |
+| --- | --- |
+| **Speed (SPEED)** | Increases movement speed by 50%. |
+| **Size Growth (XL)** | Increases size and max HP by 50%. |
+| **Size Reduction (XS)** | Reduces size and max HP by 40%. |
+| **Radioactive** | Bite damage over time lasts 50% longer, and bites apply twice as much infection. |
+| **Heavy** | Doubles max HP and halves movement speed and knockback received. |
+| **Glacial** | This zombie’s hits can freeze survivors for 1 second. A hit that deals 10% of the target’s max HP has a 20% freeze chance. Hits that deal 50% or more always freeze a target that isn’t already frozen. On death, a sky-blue sphere marks the 4 m blast radius. One second later, the burst deals 100 damage and freezes survivors for 1.25 seconds. Walls and barriers block the burst. |
+
 ### Hero changes
 
 - **Cassidy** stuns targets hit by Flashbang for **0.8 seconds**.
