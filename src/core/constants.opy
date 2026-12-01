@@ -23,11 +23,11 @@
 #!define BOLT_STRIKE_BEAM_DURATION 0.4
 #!define ENHANCEMENT_CROUCH_TAP_WINDOW 0.3
 #!define AUSPEX_RANGE 30
-#!define AUSPEX_COOLDOWN 15
+#!define AUSPEX_COOLDOWN 13
 #!define AUSPEX_RADIUS 8
 #!define AUSPEX_COLOR Color.SKY_BLUE
 #!define AUSPEX_MARK_DURATION 6
-#!define AUSPEX_BONUS_DAMAGE 0.4
+#!define AUSPEX_BONUS_DAMAGE 0.5
 #!define AUSPEX_BOSS_BONUS_DAMAGE 0.2
 #!define AUSPEX_ULT_PCT_PER_BONUS_DAMAGE 0.2
 # Shared Engineer constants are included before BOT DIES collects scrap.

@@ -24,6 +24,7 @@
 - **Buff** — The wave from Wrestler's throw deals 40 damage per target, up from 35.
 - **Nerf** — Wrestler can hold bosses for 0.7 seconds, down from 1 second.
 - **Buff** — Highrise launch impulse increased by 5%.
+- **Buff** — Auspex Scan now has a 13-second cooldown, down from 15, and increases damage taken by marked zombies, including minibosses, by 50%, up from 40%. Objective bosses and the Egg still take 20% bonus damage.
 
 - **Nerf** — Plague Doctor now grants +35% healing to all targets, down from +50% on uninfected targets and +87.5% on infected targets.
 - **Nerf** — While attached as Hitchhiker, Plague Doctor loses the ability to reduce their own or their carrier's infection.
