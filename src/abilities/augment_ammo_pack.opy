@@ -10,6 +10,10 @@ macro ammoPackClip():
     # Kunai and Thorn Volley use the second clip.
     1 if eventPlayer.getHero() in [Hero.KIRIKO, Hero.LIFEWEAVER] else 0
 
+macro isAmmoPackReloading():
+    # Cassidy's Combat Roll also reloads the weapon.
+    eventPlayer.isReloading() or (eventPlayer.getHero() == Hero.CASSIDY and eventPlayer.isUsingAbility1())
+
 rule "AMMO PACK MAGAZINES":
     @Event eachPlayer
     @Team 1
@@ -29,9 +33,9 @@ rule "AMMO PACK REFILL":
     @Condition eventPlayer.augmentId == Augment.AMMO_PACK
     @Condition eventPlayer.hasSpawned() == true
     @Condition eventPlayer.isAlive() == true
-    @Condition eventPlayer.isReloading() == true
+    @Condition isAmmoPackReloading() == true
 
-    waitUntil(eventPlayer.isReloading() == false, Math.INFINITY)
+    waitUntil(not isAmmoPackReloading(), Math.INFINITY)
     if eventPlayer.isAlive() and eventPlayer.hasSpawned():
         refillAmmoPack()
 
