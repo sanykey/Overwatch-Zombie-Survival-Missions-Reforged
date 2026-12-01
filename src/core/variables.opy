@@ -367,13 +367,16 @@ playervar augmentState3
 #!define conePushSource augmentState3
 # Laser Barricade center; retained across waits and reevaluated by live effects.
 #!define augmentBarrierPosition augmentState3
-# HIGHRISE: damage bonus armed on activation, retained for the grace period
-# after landing, death, or the flight timeout. Only the activation write and the
-# flight rule own this slot.
+# HIGHRISE: unset/0, true on activation, false after the damage grace period.
+# Only the launch and damage rules write this slot. The damage and glide
+# actions check the augment ID before using the shared slot as a boolean.
 #!define augmentJumpDamageActive augmentState3
 # Dash smoke deadline; refreshed on every successful dash and read live by
 # smoke cleanup. Invulnerability renews directly on activation; no other Dash use.
 #!define augmentDashSmokeDeadline augmentState3
+
+# Mirrors the last gravity write from zombie attacks on a Team 1 player.
+playervar zombieGravityActive
 
 # Materialized DoT-gate state: while true, no zombie attack may start a NEW
 # damage-over-time effect on this player (bite DoT, infection stacks, rocket/

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New
+
+- Hold Jump when the Highrise launch reaches its apex to glide at 10% gravity for up to 1.5 seconds while the damage bonus lasts. Zombie gravity effects can override the glide.
+
 ### UI
 
 - The current challenge and bot modes appear in orange in the in-game HUD below the third-person camera shortcut.
@@ -12,6 +16,8 @@
 - Players who leave their Augment on Random always receive Kevlar in Swarm Shootout and Pandora's Box. Players can still choose any Augment manually.
 
 ### Balance
+
+- **Buff** — Highrise launch impulse increased by 5%.
 
 - **Nerf** — Plague Doctor now grants +35% healing to all targets, down from +50% on uninfected targets and +87.5% on infected targets.
 - **Nerf** — While attached as Hitchhiker, Plague Doctor loses the ability to reduce their own or their carrier's infection.

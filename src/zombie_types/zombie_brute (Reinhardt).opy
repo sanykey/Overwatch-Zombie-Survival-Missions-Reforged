@@ -13,9 +13,11 @@ rule "BRUTE KNOCKDOWN":
     eventPlayer.isCrowdControlCooldownActive = true
     eventPlayer.setStatusEffect(null, Status.KNOCKED_DOWN, 0.5)
     lbl_0:
+    eventPlayer.zombieGravityActive = true
     eventPlayer.setGravity(0)
     wait(0.35)
     eventPlayer.setGravity(100)
+    eventPlayer.zombieGravityActive = false
     wait(2)
 
 

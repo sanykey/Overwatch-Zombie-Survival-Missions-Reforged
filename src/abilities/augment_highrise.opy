@@ -1,6 +1,6 @@
 #!mainFile "../../main.opy"
 
-# Highrise flight bonus and synchronous activation. Input lives in augments.opy.
+# Double-tap launch input lives in augments.opy.
 
 
 macro useHighriseAirActionMacro():
@@ -23,8 +23,26 @@ rule "[HIGHRISE] AIRBORNE DAMAGE":
     # impulse, so hold for that liftoff first. Landing/death or the duration
     # timeout ends the flight window; keep the bonus for the grace period.
     waitUntil(eventPlayer.isOnGround() == false or not eventPlayer.isAlive(), Math.INFINITY)
-    eventPlayer.setDamageDealt(100 + HIGHRISE_DAMAGE_BONUS if eventPlayer.augmentId == Augment.HIGHRISE and eventPlayer.isAlive() and eventPlayer.augmentJumpDamageActive == true else 100)
+    eventPlayer.setDamageDealt(100 + HIGHRISE_DAMAGE_BONUS if eventPlayer.augmentId == Augment.HIGHRISE and eventPlayer.isAlive() and eventPlayer.augmentJumpDamageActive else 100)
     waitUntil(eventPlayer.isOnGround() or not eventPlayer.isAlive(), HIGHRISE_DAMAGE_DURATION)
     wait(HIGHRISE_DAMAGE_GRACE_PERIOD)
     eventPlayer.augmentJumpDamageActive = false
     eventPlayer.setDamageDealt(100)
+
+
+rule "[HIGHRISE] GLIDE AT APEX":
+    @Event eachPlayer
+    @Team 1
+    @Condition eventPlayer.augmentId == Augment.HIGHRISE
+    @Condition eventPlayer.augmentJumpDamageActive == true
+    @Condition eventPlayer.getVerticalSpeed() > 0
+
+    # Sample Jump on the first frame that is no longer rising.
+    waitUntil(not eventPlayer.augmentJumpDamageActive or eventPlayer.getVerticalSpeed() <= 0, Math.INFINITY)
+    if eventPlayer.augmentJumpDamageActive and eventPlayer.isHoldingButton(Button.JUMP) and not eventPlayer.zombieGravityActive:
+        eventPlayer.setGravity(HIGHRISE_GLIDE_GRAVITY)
+        waitUntil(not isGameplayActive or not eventPlayer.augmentJumpDamageActive or not eventPlayer.isAlive(), HIGHRISE_GLIDE_DURATION)
+        if not eventPlayer.zombieGravityActive:
+            eventPlayer.setGravity(100)
+    # Check only the first apex of each launch, even if Jump was released.
+    waitUntil(not eventPlayer.augmentJumpDamageActive, Math.INFINITY)

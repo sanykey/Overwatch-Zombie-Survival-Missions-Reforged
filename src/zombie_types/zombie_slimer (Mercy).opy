@@ -51,10 +51,12 @@ rule "SLIMER (MERCY) TENTACLE GRAB":
         #Knocks target down if facing away from Mercy
         if abs(angleDifference(eventPlayer.botAbilityTarget.getHorizontalFacingAngle(), horizontalAngleOfDirection(directionTowards(eventPlayer, eventPlayer.botAbilityTarget)))) < 75:
             eventPlayer.botAbilityTarget.setStatusEffect(null, Status.KNOCKED_DOWN, 0.35)
+        eventPlayer.botAbilityTarget.zombieGravityActive = true
         eventPlayer.botAbilityTarget.setGravity(0)
         eventPlayer.botAbilityTarget.applyImpulse(directionTowards(eventPlayer.botAbilityTarget.getEyePosition(), eventPlayer.getEyePosition()), eventPlayer.sizeScale * (15 if eventPlayer.botAbilityTarget.getMaxHealth() < 400 else 10), Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
         wait(0.35)
         eventPlayer.botAbilityTarget.setGravity(100)
+        eventPlayer.botAbilityTarget.zombieGravityActive = false
     # Keep the existing poll interval and leave the retract loop within two seconds.
     for eventPlayer.slimerTentacleReturnCheckIndex in range(SLIMER_TENTACLE_RETURN_CHECKS):
         if distance(eventPlayer.botTentaclePosition, slimerTentacleOrigin()) <= 0.25:
