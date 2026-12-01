@@ -258,6 +258,22 @@ rule "VARIABLE ASSIGNMENT":
     isMeleeInfectionEnabled = createWorkshopSettingBool("Infection", "Melee Infection Enabled", DEFAULT_MELEE_INFECTION)
 
 
+#!define MATCH_START_REVIVE_TIME 5
+
+macro revivePlayersAtMatchStart():
+    # Players can fall after the pregame menu leaves them over a pit or if they move off a ledge right after spawning.
+    # Give them one opening revive on walkable ground.
+    # One snapshot and one position per dead human. All scratch reads are synchronous.
+    #!define openingRevivePlayers tmp0
+    #!define openingReviveIndex tmp1
+    #!define openingRevivePlayer tmp2
+    openingRevivePlayers = getDeadPlayers(Team.1).filter(lambda player: not player.isDummy())
+    for openingReviveIndex in range(len(openingRevivePlayers)):
+        openingRevivePlayer = openingRevivePlayers[openingReviveIndex]
+        openingRevivePlayer.teleport(nearestWalkablePosition(openingRevivePlayer.getPosition()))
+    openingRevivePlayers.resurrect()
+
+
 rule "START GAME":
     @Condition isPregameSetup != false
     @Condition getMatchTime() <= 0.1
@@ -270,7 +286,6 @@ rule "START GAME":
     disableAnnouncer()
     pauseMatchTime()
     walkCenter = nearestWalkablePosition(walkCenter)
-    matchStartReviveEndsAt = getTotalTimeElapsed() + MATCH_START_REVIVE_DURATION
     isPregameSetup = false
     enableMusic()
     if not (DEBUG or DEBUG_ENABLE_INSPECTOR):
@@ -290,13 +305,15 @@ rule "START GAME":
     biomorphingGoalColor = null
     wait(0.25)
     setMatchTime(START_TIME + matchEndTime)
+    matchStartReviveEndsAt = getTotalTimeElapsed() + MATCH_START_REVIVE_DURATION
     unpauseMatchTime()
     #Disabled survivor spawn room healing zone
     startForcingSpawn(Team.1, Color.BLUE)
     #Objective Description
     setObjectiveDescription(getAllPlayers(), objectiveDescription, HudReeval.VISIBILITY_AND_STRING)
-    wait(5)
+    wait(MATCH_START_REVIVE_TIME)
     disableMusic()
+    revivePlayersAtMatchStart()
 
 
 def generateMapGrid():

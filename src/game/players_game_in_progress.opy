@@ -2,7 +2,6 @@
 
 subroutine teleportToClosestPlayer
 subroutine teleportDownedPlayerToWalkable
-subroutine processDownedPlayer
 subroutine updateUsers
 subroutine saveAlivePlayerState
 
@@ -158,15 +157,6 @@ rule "PLAYER GETS DOWNED":
     @Condition eventPlayer.isPlayerActive == true
     @Condition eventPlayer.isDummy() == false
 
-    # Check at death, before the Downed cleanup wait can cross the deadline.
-    if getTotalTimeElapsed() < matchStartReviveEndsAt:
-        processDownedPlayer()
-        eventPlayer.resurrect()
-    else:
-        processDownedPlayer()
-
-
-def processDownedPlayer():
     wait(0.16)
     eventPlayer.reviveTimeRemaining = eventPlayer.reviveDuration / (2 if challengeSetting == Challenge.SWARM_SHOOTOUT else 1)
     eventPlayer.stopAllDamageOverTime()
@@ -230,6 +220,11 @@ rule "REVIVE PLAYER OR ADVANCE DEATH TIMER":
         eventPlayer.setStatusEffect(null, Status.PHASED_OUT, 5)
         waitUntil(eventPlayer.isAlive(), 2)
     elif eventPlayer.rescueTimeRemaining <= 0:
+        # Keep the body at its recoverable position until the opening revive sweep.
+        if getTotalTimeElapsed() < matchStartReviveEndsAt:
+            waitUntil(eventPlayer.isAlive() or getTotalTimeElapsed() >= matchStartReviveEndsAt, MATCH_START_REVIVE_DURATION)
+            if eventPlayer.isAlive():
+                goto reviveCleanup
         # Save row in ReconnectField order.
         playerStatsList[eventPlayer.reconnectUserIndex] = [ReconnectStatus.DEAD, eventPlayer.rescueTimeRemaining, eventPlayer.reviveTimeRemaining, eventPlayer.reviveDuration, offsetDownHundredConst]
         bigMessage(getAllPlayers().exclude(eventPlayer), "{0} {1} died!".format(eventPlayer, heroIcon(eventPlayer.getHero())))

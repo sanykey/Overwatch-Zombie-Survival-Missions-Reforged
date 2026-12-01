@@ -86,7 +86,7 @@ Workshop bugs prevent **Ammo Pack** from working for **Wuyang**, **Mauga**, **Je
 
 ### Objectives and extraction
 
-- **Players who die in the first 10 seconds of the match automatically revive as soon as they go down.** If the whole team goes down during that window, the match continues.
+- **Five seconds after the match timer starts, all dead players are moved to their nearest walkable ground and revived together.** A team wipe cannot end the match in the first six seconds.
 - **Completing an objective gives the team more time to rescue downed players.** It adds the full current rescue allowance, between **30 and 60 seconds**, to each downed player's active timer. For example, **12 seconds** remaining with a **60-second** allowance becomes **72 seconds**.
 
 ### Camera and HUD

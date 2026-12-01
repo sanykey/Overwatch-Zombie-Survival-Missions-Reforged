@@ -77,9 +77,8 @@ rule "WIN/LOSS CONDITIONS":
     @Condition isObjectiveComplete == false
     @Condition isGameplayActive == true
     @Condition (len(objectivePositionList) == 1 and (len(objectivePlayerList) == (len(getPlayers(Team.1).filter(lambda player: player.hasSpawned() and player.rescueTimeRemaining > 0 and not player.isAfk)))) or (not playerTargetList or extractionZoneRad <= 0)) == true
-    # Let the last protected death finish Downed and rejoin the target list,
-    # including when a pending extraction win turns into a team wipe.
-    @Condition (getTotalTimeElapsed() >= matchStartReviveEndsAt + DEFEAT_CONFIRMATION_DELAY or hasExtractionSurvivors()) == true
+    # Give the opening revive sweep time to restore targets after a team wipe.
+    @Condition (getTotalTimeElapsed() >= matchStartReviveEndsAt or hasExtractionSurvivors()) == true
     
     if not playerTargetList and getPlayersOnHero(Hero.ANRAN, Team.1).any(lambda player: player.getUltCharge() == 100):
         wait(5.5, Wait.ABORT_WHEN_FALSE)
