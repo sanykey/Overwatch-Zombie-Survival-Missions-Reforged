@@ -7,162 +7,162 @@ const zombieSpawnHeroes = [
   "REAPER", "JUNKRAT", "TORBJORN", "ROADHOG", "REINHARDT", "ANRAN",
   "WIDOWMAKER", "MAUGA", "MERCY", "WRECKING_BALL", "MOIRA", "PHARAH",
   "SIGMA", "JUNKER_QUEEN", "ILLARI", "HAZARD", "SYMMETRA", "ANA",
-  "WINSTON", "JETPACK_CAT", "SOMBRA", "DOOMFIST", "KIRIKO",
+  "WINSTON", "JETPACK_CAT", "SOMBRA", "RAMATTRA", "DOOMFIST", "KIRIKO",
 ];
 
 // The final two slots are Doomfist and Kiriko, outside the regular Zombie Shuffle pool.
-// Sombra matches Reinhardt in All Zombies. Her stats use Anran as a baseline.
+// Sombra uses Anran as a baseline. Ramattra uses the Nanomancer stats from KT6ZY.
 const numbers = [
   { // Spawn rates: All Zombies
     spawnMode: 1,
-    list: [10.679613, 9.708738, 4.854369, 3.883495, 2.912621, 4.854369, 3.883495, 3.883495, 5.825243, 2.912621, 4.854369, 5.825243, 2.912621, 3.883495, 3.883495, 5.825243, 3.883495, 8.737864, 3.883495, 2.912621, 2.912621, 0, 0],
+    list: [10.679613, 9.708738, 4.854369, 3.883495, 2.912621, 4.854369, 3.883495, 3.883495, 5.825243, 2.912621, 4.854369, 5.825243, 2.912621, 3.883495, 3.883495, 5.825243, 3.883495, 8.737864, 3.883495, 2.912621, 2.912621, 3.883495, 0, 0],
   },
 
   { // Spawn rates: New Blood
     spawnMode: 3,
-    list: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 8.08, 0, 0],
+    list: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 8.08, 10, 0, 0],
   },
 
   { // Spawn rates: Zombie Shuffle
     spawnMode: 5,
-    shuffledWeightCount: 21,
-    list: [50, 25, 15, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    shuffledWeightCount: zombieSpawnHeroes.length - 2,
+    list: [50, 25, 15, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
 
   { // Spawn rates: Dinner Rush
     spawnMode: 6,
-    list: [0, 0, 15, 0, 0, 16, 15, 4, 0, 3, 15, 9, 0, 3, 10, 0, 10, 0, 0, 0, 0, 0, 0],
+    list: [0, 0, 15, 0, 0, 16, 15, 4, 0, 3, 15, 9, 0, 3, 10, 0, 10, 0, 0, 0, 0, 0, 0, 0],
   },
 
   { // Spawn rates: Ham N Hammer
     spawnMode: 7,
-    list: [0, 0, 0, 0, 50, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    list: [0, 0, 0, 0, 50, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
 
   { // Bot health: Insanity
     offset: "NL_BOT_HEALTH_INSANITY_OFFSET",
     len: "NL_BOT_HEALTH_INSANITY_LEN",
-    list: [300, 250, 200, 900, 1500, 220, 250, 900, 250, 700, 200, 350, 350, 700, 350, 400, 275, 250, 1000, 220, 220, 0, 0],
+    list: [300, 250, 200, 900, 1500, 220, 250, 900, 250, 700, 200, 350, 350, 700, 350, 400, 275, 250, 1000, 220, 220, 350, 0, 0],
   },
 
   { // Bite damage: Insanity
     offset: "NL_BITE_DAMAGE_INSANITY_OFFSET",
     len: "NL_BITE_DAMAGE_INSANITY_LEN",
-    list: [48, 30, 45, 75, 0, 20, 35, 51, 45, 50, 110, 80, 65, 0, 30, 55, 35, 30, 30, 20, 20, 80, 80],
+    list: [48, 30, 45, 75, 0, 20, 35, 51, 45, 50, 110, 80, 65, 0, 30, 55, 35, 30, 30, 20, 20, 65, 80, 80],
   },
 
   { // Bite durations: Insanity
     offset: "NL_BITE_DURATIONS_INSANITY_OFFSET",
     len: "NL_BITE_DURATIONS_INSANITY_LEN",
-    list: [3, 3, 3, 3, 0, 1.5, 4, 3, 2, 2, 1, 0, 2, 0, 3, 3, 3, 3, 3, 1.5, 1.5, 3, 3],
+    list: [3, 3, 3, 3, 0, 1.5, 4, 3, 2, 2, 1, 0, 2, 0, 3, 3, 3, 3, 3, 1.5, 1.5, 2, 3, 3],
   },
 
   { // Damage dealt: INSANITY
     offset: "NL_DAMAGE_DEALT_INSANITY_OFFSET",
     len: "NL_DAMAGE_DEALT_INSANITY_LEN",
-    list: [200, 300, 175, 150, 200, 100, 150, 90, 300, 175, 200, 150, 150, 190, 175, 125, 200, 240, 200, 180, 100, 180, 300],
+    list: [200, 300, 175, 150, 200, 100, 150, 90, 300, 175, 200, 150, 150, 190, 175, 125, 200, 240, 200, 180, 100, 150, 180, 300],
   },
 
   { // Bot health: 1-4 players
     offset: "NL_BOT_HEALTH_BASE_OFFSET",
     len: "NL_BOT_HEALTH_BASE_LEN",
-    list: [225, 170, 125, 900, 2000, 160, 140, 700, 160, 650, 135, 275, 400, 650, 275, 225, 170, 170, 500, 160, 160, 0, 0],
+    list: [225, 170, 125, 900, 2000, 160, 140, 700, 160, 650, 135, 275, 400, 650, 275, 225, 170, 170, 500, 160, 160, 400, 0, 0],
   },
 
   { // Bite durations: 3+ players
     offset: "NL_BITE_DURATIONS_BASE_OFFSET",
     len: "NL_BITE_DURATIONS_BASE_LEN",
-    list: [3, 3, 3, 3, 0, 1.5, 4, 2, 2, 2, 1, 0, 2, 0, 3, 3, 3, 3, 3, 1.5, 1.5, 3, 3],
+    list: [3, 3, 3, 3, 0, 1.5, 4, 2, 2, 2, 1, 0, 2, 0, 3, 3, 3, 3, 3, 1.5, 1.5, 2, 3, 3],
   },
 
   { // Bite damage: Normal
     offset: "NL_BITE_DAMAGE_NORMAL_OFFSET",
     len: "NL_BITE_DAMAGE_NORMAL_LEN",
-    list: [5, 2.5, 2, 20, 15, 3, 2, 7.5, 5, 10, 10, 30, 10, 15, 5, 5, 5, 2.5, 10, 3, 3, 10, 10],
+    list: [5, 2.5, 2, 20, 15, 3, 2, 7.5, 5, 10, 10, 30, 10, 15, 5, 5, 5, 2.5, 10, 3, 3, 10, 10, 10],
   },
 
   { // Bite durations: Normal
     offset: "NL_BITE_DURATIONS_NORMAL_OFFSET",
     len: "NL_BITE_DURATIONS_NORMAL_LEN",
-    list: [1, 1, 1.5, 1.5, 0, 0.5, 1.5, 1, 1, 0.5, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0.5, 0.5, 1, 1],
+    list: [1, 1, 1.5, 1.5, 0, 0.5, 1.5, 1, 1, 0.5, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0.5, 0.5, 1, 1, 1],
   },
 
   { // Throttle speeds: NORMAL
     offset: "NL_THROTTLE_SPEEDS_NORMAL_OFFSET",
     len: "NL_THROTTLE_SPEEDS_NORMAL_LEN",
-    list: [0.75, 0.8, 0.9, 0.5, 0.6, 0.6, 0.3, 0.65, 0.6, 0.55, 0.8, 0.55, 0.55, 0.65, 0.5, 0.55, 0.5, 0.8, 0.9, 0.7, 0.6, 0.6, 0.6],
+    list: [0.75, 0.8, 0.9, 0.5, 0.6, 0.6, 0.3, 0.65, 0.6, 0.55, 0.8, 0.55, 0.55, 0.65, 0.5, 0.55, 0.5, 0.8, 0.9, 0.7, 0.6, 0.55, 0.6, 0.6],
   },
 
   { // Damage dealt: NORMAL
     offset: "NL_DAMAGE_DEALT_NORMAL_OFFSET",
     len: "NL_DAMAGE_DEALT_NORMAL_LEN",
-    list: [8.5, 7.5, 1, 1, 50, 8, 1, 25, 1, 50, 1, 75, 25, 50, 25, 8.5, 5, 7.5, 50, 25, 8, 50, 50],
+    list: [8.5, 7.5, 1, 1, 50, 8, 1, 25, 1, 50, 1, 75, 25, 50, 25, 8.5, 5, 7.5, 50, 25, 8, 25, 50, 50],
   },
 
   { // Bite damage: Hard
     offset: "NL_BITE_DAMAGE_HARD_OFFSET",
     len: "NL_BITE_DAMAGE_HARD_LEN",
-    list: [15, 10, 12, 40, 30, 5, 2, 12, 15, 20, 15, 45, 20, 30, 7, 15, 7, 10, 10, 7, 5, 20, 20],
+    list: [15, 10, 12, 40, 30, 5, 2, 12, 15, 20, 15, 45, 20, 30, 7, 15, 7, 10, 10, 7, 5, 20, 20, 20],
   },
 
   { // Bite durations: Hard
     offset: "NL_BITE_DURATIONS_HARD_OFFSET",
     len: "NL_BITE_DURATIONS_HARD_LEN",
-    list: [2.5, 2.5, 3, 3, 0, 1.5, 4, 2, 2, 2, 1, 0, 2, 0, 3, 2.5, 3, 2.5, 3, 1.5, 1.5, 3, 3],
+    list: [2.5, 2.5, 3, 3, 0, 1.5, 4, 2, 2, 2, 1, 0, 2, 0, 3, 2.5, 3, 2.5, 3, 1.5, 1.5, 2, 3, 3],
   },
 
   { // Throttle speeds: HARD
     offset: "NL_THROTTLE_SPEEDS_HARD_OFFSET",
     len: "NL_THROTTLE_SPEEDS_HARD_LEN",
-    list: [0.85, 0.9, 1, 0.6, 0.7, 0.6, 0.4, 0.75, 0.7, 0.65, 0.9, 0.65, 0.65, 0.75, 0.6, 0.65, 0.6, 0.9, 1, 0.8, 0.6, 0.7, 0.7],
+    list: [0.85, 0.9, 1, 0.6, 0.7, 0.6, 0.4, 0.75, 0.7, 0.65, 0.9, 0.65, 0.65, 0.75, 0.6, 0.65, 0.6, 0.9, 1, 0.8, 0.6, 0.65, 0.7, 0.7],
   },
 
   { // Damage dealt: HARD
     offset: "NL_DAMAGE_DEALT_HARD_OFFSET",
     len: "NL_DAMAGE_DEALT_HARD_LEN",
-    list: [67, 66, 25, 25, 90, 12, 25, 50, 25, 100, 25, 75, 50, 75, 50, 50, 50, 66, 75, 40, 12, 75, 75],
+    list: [67, 66, 25, 25, 90, 12, 25, 50, 25, 100, 25, 75, 50, 75, 50, 50, 50, 66, 75, 40, 12, 50, 75, 75],
   },
 
   { // Bot health: Legendary
     offset: "NL_BOT_HEALTH_LEGENDARY_OFFSET",
     len: "NL_BOT_HEALTH_LEGENDARY_LEN",
-    list: [300, 200, 125, 900, 2000, 180, 150, 800, 200, 750, 175, 300, 400, 750, 300, 350, 200, 200, 1100, 180, 180, 0, 0],
+    list: [300, 200, 125, 900, 2000, 180, 150, 800, 200, 750, 175, 300, 400, 750, 300, 350, 200, 200, 1100, 180, 180, 400, 0, 0],
   },
 
   { // Bite damage: Legendary
     offset: "NL_BITE_DAMAGE_LEGENDARY_OFFSET",
     len: "NL_BITE_DAMAGE_LEGENDARY_LEN",
-    list: [42, 22, 25, 55, 50, 20, 20, 40, 35, 25, 90, 70, 50, 50, 20, 40, 20, 22, 25, 20, 20, 40, 40],
+    list: [42, 22, 25, 55, 50, 20, 20, 40, 35, 25, 90, 70, 50, 50, 20, 40, 20, 22, 25, 20, 20, 50, 40, 40],
   },
 
   { // Throttle speeds: LEGENDARY
     offset: "NL_THROTTLE_SPEEDS_LEGENDARY_OFFSET",
     len: "NL_THROTTLE_SPEEDS_LEGENDARY_LEN",
-    list: [0.9, 0.95, 1, 0.75, 0.85, 0.8, 0.7, 0.8, 0.8, 0.75, 0.9, 0.65, 0.85, 0.8, 0.75, 0.9, 0.8, 0.95, 1, 0.9, 0.8, 0.9, 0.9],
+    list: [0.9, 0.95, 1, 0.75, 0.85, 0.8, 0.7, 0.8, 0.8, 0.75, 0.9, 0.65, 0.85, 0.8, 0.75, 0.9, 0.8, 0.95, 1, 0.9, 0.8, 0.85, 0.9, 0.9],
   },
 
   { // Damage dealt: LEGENDARY
     offset: "NL_DAMAGE_DEALT_LEGENDARY_OFFSET",
     len: "NL_DAMAGE_DEALT_LEGENDARY_LEN",
-    list: [100, 150, 100, 100, 170, 75, 100, 80, 100, 175, 50, 100, 100, 140, 125, 90, 150, 125, 125, 100, 75, 150, 150],
+    list: [100, 150, 100, 100, 170, 75, 100, 80, 100, 175, 50, 100, 100, 140, 125, 90, 150, 125, 125, 100, 75, 100, 150, 150],
   },
 
   { // Bite damage: Expert
     offset: "NL_BITE_DAMAGE_EXPERT_OFFSET",
     len: "NL_BITE_DAMAGE_EXPERT_LEN",
-    list: [30, 15, 20, 50, 40, 15, 17.5, 30, 30, 20, 40, 60, 40, 40, 10, 40, 10, 15, 15, 15, 15, 20, 20],
+    list: [30, 15, 20, 50, 40, 15, 17.5, 30, 30, 20, 40, 60, 40, 40, 10, 40, 10, 15, 15, 15, 15, 40, 20, 20],
   },
 
   { // Throttle speeds: EXPERT
     offset: "NL_THROTTLE_SPEEDS_EXPERT_OFFSET",
     len: "NL_THROTTLE_SPEEDS_EXPERT_LEN",
-    list: [0.85, 0.9, 1, 0.6, 0.7, 0.7, 0.4, 0.75, 0.7, 0.65, 0.9, 0.65, 0.65, 0.75, 0.6, 0.85, 0.7, 0.9, 1, 0.8, 0.7, 0.7, 0.7],
+    list: [0.85, 0.9, 1, 0.6, 0.7, 0.7, 0.4, 0.75, 0.7, 0.65, 0.9, 0.65, 0.65, 0.75, 0.6, 0.85, 0.7, 0.9, 1, 0.8, 0.7, 0.65, 0.7, 0.7],
   },
 
   { // Damage dealt: EXPERT
     offset: "NL_DAMAGE_DEALT_EXPERT_OFFSET",
     len: "NL_DAMAGE_DEALT_EXPERT_LEN",
-    list: [90, 125, 50, 50, 130, 40, 50, 50, 50, 150, 1, 75, 75, 90, 75, 85, 100, 125, 100, 75, 40, 100, 100],
+    list: [90, 125, 50, 50, 130, 40, 50, 50, 50, 150, 1, 75, 75, 90, 75, 85, 100, 125, 100, 75, 40, 75, 100, 100],
   },
   { // Telekinesis: [native range, damage, windup, recovery], in TELEKINESIS_MELEE_WEAPON_HEROES order.
     // Append new groups to preserve all earlier offsets. Genji's recovery is a
@@ -181,13 +181,13 @@ const numbers = [
       range, damage * telekinesisExtendedWeaponDamagePct / 100, windup, recovery,
     ]),
   },
-  { // Equal spawn rates: 19 original heroes, Carrion (Jetpack Cat), and Sombra.
+  { // Equal spawn rates: all regular zombies.
     spawnMode: 4,
-    list: [...Array(21).fill(5), 0, 0],
+    list: [...Array(zombieSpawnHeroes.length - 2).fill(5), 0, 0],
   },
   { // Classic ZSMM: All Zombies weights from the 2026-10-30 ZSMM (786TW) snapshot.
     spawnMode: 2,
-    list: [11, 10, 5, 4, 3, 5, 4, 4, 6, 3, 5, 6, 3, 4, 4, 6, 4, 9, 4, 0, 0, 0, 0],
+    list: [11, 10, 5, 4, 3, 5, 4, 4, 6, 3, 5, 6, 3, 4, 4, 6, 4, 9, 4, 0, 0, 0, 0, 0],
   },
 ];
 
@@ -221,7 +221,7 @@ for (const [name, palette] of Object.entries(colorPalettes)) {
 const spawnHeroIndexTables = {
   BOSS_EXCLUDED_HERO: [
     "JUNKRAT", "ANRAN", "WIDOWMAKER", "JUNKER_QUEEN", "SYMMETRA", "ANA",
-    "DOOMFIST", "KIRIKO", "MAUGA", "SIGMA", "WRECKING_BALL", "JETPACK_CAT", "SOMBRA",
+    "DOOMFIST", "KIRIKO", "MAUGA", "SIGMA", "WRECKING_BALL", "JETPACK_CAT", "SOMBRA", "RAMATTRA",
   ],
   // Ham N' Hammer draws from the first two entries only.
   MINIBOSS_HERO: [

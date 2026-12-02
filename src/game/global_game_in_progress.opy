@@ -93,7 +93,8 @@ rule "SWARM SHOOTOUT":
     
     startDamageModification(getPlayers(Team.1), eventPlayer, 72)
     waitUntil(eventPlayer.botTarget != false, Math.INFINITY)
-    if eventPlayer.getHero() in [Hero.REINHARDT, Hero.PHARAH, Hero.SIGMA, Hero.WINSTON]:
+    # Nanomancer owns primary fire in both forms.
+    if eventPlayer.getHero() in [Hero.REINHARDT, Hero.PHARAH, Hero.SIGMA, Hero.WINSTON, Hero.RAMATTRA]:
     elif eventPlayer.getHero() in [Hero.TORBJORN, Hero.MOIRA, Hero.SYMMETRA, Hero.KIRIKO, Hero.MAUGA, Hero.ANRAN]:
         eventPlayer.allowButton(Button.SECONDARY_FIRE)
         eventPlayer.startForcingButton(Button.SECONDARY_FIRE)
@@ -113,10 +114,10 @@ rule "RANDOM ABILITIES":
     if eventPlayer.getHero() in [Hero.MERCY]:
         useChargedUltimate()
     else:
-        # Consume the roll synchronously. Sombra's Translocator is driven by her aimed throw rule.
+        # Consume the roll synchronously. Sombra and Nanomancer drive their own signature abilities.
         #!define randomZombieAbility tmp0
         randomZombieAbility = random.choice([Button.ABILITY_2, Button.ABILITY_1])
-        if randomZombieAbility != Button.ABILITY_2 or eventPlayer.getHero() != Hero.SOMBRA:
+        if eventPlayer.getHero() != (Hero.SOMBRA if randomZombieAbility == Button.ABILITY_2 else Hero.RAMATTRA):
             eventPlayer.forceButtonPress(randomZombieAbility)
         if eventPlayer.getHero() in [Hero.SYMMETRA] and eventPlayer.isUsingAbility2():
             abilityPlacement()

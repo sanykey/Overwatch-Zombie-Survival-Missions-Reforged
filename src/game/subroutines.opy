@@ -256,6 +256,11 @@ macro botEntityManagementMacro():
                 #Roadhog toxic cloud
                 createEffect(getAllPlayers().filter(lambda _: eventPlayer.botGasCloudTimeRemaining), Effect.CLOUD, Color.LIME_GREEN, eventPlayer, 10 * eventPlayer.sizeScale + 2.5, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
                 eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
+        elif eventPlayer.getHero() == Hero.RAMATTRA:
+            createEffect(playerTargetList if eventPlayer.botNanomancerPhase == null and eventPlayer.isAlive() and eventPlayer.botTarget != null and distance(eventPlayer, eventPlayer.botTarget) < NANOMANCER_NEMESIS_RADIUS * eventPlayer.sizeScale else [], Effect.BAD_AURA, Color.PURPLE, eventPlayer, eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+            eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
+            createEffect(playerTargetList if eventPlayer.botNanomancerPhase != null and eventPlayer.isAlive() else [], Effect.RING, Color.RED, eventPlayer, NANOMANCER_NEMESIS_RADIUS * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+            eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
         elif eventPlayer.getHero() == Hero.MERCY:
             #Mercy tentacle
             createBeam(getAllPlayers().filter(lambda _: eventPlayer.botTentacleTargetPosition != 0), Beam.BAD, slimerTentacleOrigin(), eventPlayer.botTentaclePosition, Color.LIME_GREEN, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
@@ -522,9 +527,9 @@ def setDifficulty():
         botBiteDurationList = numbersList.slice(NL_BITE_DURATIONS_INSANITY_OFFSET, NL_BITE_DURATIONS_INSANITY_LEN)
         #Bot throttle speeds
         botThrottleSpeedList = []
-        # insanityThrottleHeroIndex: hero-entry counter, to fill all 22 Insanity throttle speeds with 1.
+        # The Insanity throttle table ends before the final (Kiriko) slot.
         #!define insanityThrottleHeroIndex tmp0
-        for insanityThrottleHeroIndex in range(22):
+        for insanityThrottleHeroIndex in range(ZOMBIE_SPAWN_HERO_COUNT - 1):
             botThrottleSpeedList.append(1)
         #Bot damage dealt
         botDamageDealtList = numbersList.slice(NL_DAMAGE_DEALT_INSANITY_OFFSET, NL_DAMAGE_DEALT_INSANITY_LEN)
