@@ -1,21 +1,6 @@
 # Zombie Survival Missions Reforged 2.0
 
-**ZSM Reforged** — мод для Overwatch Workshop, созданный как переработка **Zombie Survival Missions Modded (ZSMM)** от **Kamenrider#11346**. За основу взят снимок версии **786TW** от **30 октября 2026 года**. Оригинальную Zombie Survival Missions создал **Mazattack#1183**. [Zombie Survival Missions Modded (786TW)](https://workshop.codes/786tw)
-
-## Как использовать код мода
-
-Для компиляции исходников в код Workshop используется [OverPy](https://github.com/Zezombye/overpy), в репозитории которого также доступна документация по языку. Точка входа для компиляции — файл `main.opy` в корне проекта. Удобнее всего использовать расширение OverPy для Visual Studio Code.
-
-1. Установите Visual Studio Code и расширение OverPy по [инструкции по установке](https://github.com/Zezombye/overpy#installation).
-2. Откройте папку проекта в VS Code, затем корневой файл `main.opy`.
-3. Сохраните `main.opy` (`Ctrl+S`). Расширение запустит компиляцию; при успешной сборке готовый код окажется в буфере обмена и в файле `main.ws.txt` в корне проекта.
-4. В Overwatch создайте пользовательскую игру, откройте её настройки и импортируйте скомпилированный код из буфера обмена.
-
-После изменения исходников снова сохраните корневой `main.opy`, чтобы получить обновлённый код мода.
-
-### Проблема с пассивной регенерацией
-
-Пассивная регенерация здоровья для команды зомби отключена в **Settings → Heroes → General → Team 2**. Однако при импорте исходного кода в Workshop эта настройка сбрасывается, предположительно из-за ошибки самого Workshop. **После каждого импорта кода вручную отключайте пассивную регенерацию для Team 2**, прежде чем публиковать короткий код мода.
+[**ZSM Reforged**](https://workshop.codes/45N5D) — мод для Overwatch Workshop, созданный как переработка [**Zombie Survival Missions Modded (ZSMM)**](https://workshop.codes/786tw). За основу взят снимок версии **786TW** от **30 октября 2026 года**.
 
 ## Геймплейные отличия ZSM Reforged от ZSMM (**786TW**)
 
@@ -137,4 +122,37 @@ Sombra, Carrion и Nanomancer могут появиться в **All Zombies**, 
 
 ## Материалы
 
+Исходный код мода можно свободно использовать и изменять по своему усмотрению на условиях [лицензии MIT](LICENSE). [Исходный код на GitHub](https://github.com/sanykey/Overwatch-Zombie-Survival-Missions-Reforged)
+
 В папке [workshop-snapshots](workshop-snapshots/) хранятся экспорты ZSMM и других модов, а также их декомпиляции в OverPy. Эти снимки используются для сравнения и как справочные материалы.
+
+## Как использовать код мода
+
+Для компиляции исходников в код Workshop используется [OverPy](https://github.com/Zezombye/overpy), в репозитории которого также доступна документация по языку. Точка входа для компиляции — файл `main.opy` в корне проекта. Удобнее всего использовать расширение OverPy для Visual Studio Code.
+
+1. Установите Visual Studio Code и расширение OverPy по [инструкции по установке](https://github.com/Zezombye/overpy#installation).
+2. Откройте папку проекта в VS Code, затем корневой файл `main.opy`.
+3. Сохраните `main.opy` (`Ctrl+S`). Расширение запустит компиляцию; при успешной сборке готовый код окажется в буфере обмена и в файле `main.ws.txt` в корне проекта.
+4. В Overwatch создайте пользовательскую игру, откройте её настройки и импортируйте скомпилированный код из буфера обмена.
+
+После изменения исходников снова сохраните корневой `main.opy`, чтобы получить обновлённый код мода.
+
+### Проблема с пассивной регенерацией
+
+Пассивная регенерация здоровья для команды зомби отключена в **Settings → Heroes → General → Team 2**. Однако при импорте исходного кода в Workshop эта настройка сбрасывается, предположительно из-за ошибки самого Workshop. **После каждого импорта кода вручную отключайте пассивную регенерацию для Team 2**, прежде чем публиковать короткий код мода.
+
+## Благодарности
+
+На создание ZSM Reforged вдохновили следующие моды.
+
+- [Zombie Survival Missions Modded (**786TW**)](https://workshop.codes/786tw) — основа ZSM Reforged.
+- [Оригинальный Zombie Survival Missions (MPJFR)](https://workshop.codes/MPJFR) — основа ZSMM.
+- Zombie Survival Missions Chaos (A3YV07)
+- Lordy's Zombie Survival Missions (KT6ZY)
+- Zombie Survival Missions Modded Remixed (QZD5F)
+- [Heat Street PvE Talents (KFVAY)](https://workshop.codes/KFVAY)
+- [Ladies from Hades (WZSM07)](https://workshop.codes/WZSM07)
+- [Jazzy's New Abilities (WMYB0)](https://workshop.codes/WMYB0)
+- [The Endless Dungeon (TWT38)](https://workshop.codes/TWT38)
+
+Большое спасибо разработчикам этих модификаций. Вы проделали великолепную работу!

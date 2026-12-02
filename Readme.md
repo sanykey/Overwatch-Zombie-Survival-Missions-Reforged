@@ -1,21 +1,6 @@
 # Zombie Survival Missions Reforged 2.0
 
-**ZSM Reforged** is an Overwatch Workshop mod that reworks **Zombie Survival Missions Modded (ZSMM)** by **Kamenrider#11346**. It is based on the **786TW** snapshot from **October 30, 2026**. **Mazattack#1183** created the original Zombie Survival Missions. [Zombie Survival Missions Modded (786TW)](https://workshop.codes/786tw)
-
-## Using the mod code
-
-Compile the source into Workshop code using [OverPy](https://github.com/Zezombye/overpy). Its repository also provides documentation for the language. The compilation entry point is `main.opy` in the project root. The easiest way is to use the OverPy extension for Visual Studio Code.
-
-1. Install Visual Studio Code and the OverPy extension by following the [installation instructions](https://github.com/Zezombye/overpy#installation).
-2. Open the project folder in VS Code, then open the root `main.opy` file.
-3. Save `main.opy` (`Ctrl+S`). The extension starts compilation; on success, the compiled code is copied to the clipboard and written to `main.ws.txt` in the project root.
-4. In Overwatch, create a custom game, open its settings, and import the compiled code from the clipboard.
-
-After changing the source, save the root `main.opy` again to compile the updated mod.
-
-### Passive regeneration issue
-
-Passive health regeneration for the zombie team is disabled under **Settings → Heroes → General → Team 2**. However, importing the source code into Workshop resets this setting, apparently due to a Workshop bug. **Manually disable passive regeneration for Team 2 after every code import**, before sharing the mod's short code.
+[**ZSM Reforged**](https://workshop.codes/45N5D) is an Overwatch Workshop mod that reworks [**Zombie Survival Missions Modded (ZSMM)**](https://workshop.codes/786tw). It is based on the **786TW** snapshot from **October 30, 2026**.
 
 ## ZSM Reforged gameplay changes from ZSMM (**786TW**)
 
@@ -137,4 +122,37 @@ The first five mutations work as they did in the original ZSMM (786TW).
 
 ## Resources
 
+You can freely use and modify the source code as you see fit under the [MIT License](LICENSE). [Source code on GitHub](https://github.com/sanykey/Overwatch-Zombie-Survival-Missions-Reforged)
+
 The [workshop-snapshots](workshop-snapshots/) directory contains exports of ZSMM and other mods, along with their OverPy decompilations. These snapshots are used for comparison and as reference material.
+
+## Using the mod code
+
+Compile the source into Workshop code using [OverPy](https://github.com/Zezombye/overpy). Its repository also provides documentation for the language. The compilation entry point is `main.opy` in the project root. The easiest way is to use the OverPy extension for Visual Studio Code.
+
+1. Install Visual Studio Code and the OverPy extension by following the [installation instructions](https://github.com/Zezombye/overpy#installation).
+2. Open the project folder in VS Code, then open the root `main.opy` file.
+3. Save `main.opy` (`Ctrl+S`). The extension starts compilation; on success, the compiled code is copied to the clipboard and written to `main.ws.txt` in the project root.
+4. In Overwatch, create a custom game, open its settings, and import the compiled code from the clipboard.
+
+After changing the source, save the root `main.opy` again to compile the updated mod.
+
+### Passive regeneration issue
+
+Passive health regeneration for the zombie team is disabled under **Settings → Heroes → General → Team 2**. However, importing the source code into Workshop resets this setting, apparently due to a Workshop bug. **Manually disable passive regeneration for Team 2 after every code import**, before sharing the mod's short code.
+
+## Acknowledgments
+
+These mods inspired ZSM Reforged.
+
+- [Zombie Survival Missions Modded (**786TW**)](https://workshop.codes/786tw) is the basis for ZSM Reforged.
+- The original [Zombie Survival Missions (MPJFR)](https://workshop.codes/MPJFR) is the basis for ZSMM.
+- Zombie Survival Missions Chaos (A3YV07)
+- Lordy's Zombie Survival Missions (KT6ZY)
+- Zombie Survival Missions Modded Remixed (QZD5F)
+- [Heat Street PvE Talents (KFVAY)](https://workshop.codes/KFVAY)
+- [Ladies from Hades (WZSM07)](https://workshop.codes/WZSM07)
+- [Jazzy's New Abilities (WMYB0)](https://workshop.codes/WMYB0)
+- [The Endless Dungeon (TWT38)](https://workshop.codes/TWT38)
+
+A big thank you to the developers of these mods. You did fantastic work!
