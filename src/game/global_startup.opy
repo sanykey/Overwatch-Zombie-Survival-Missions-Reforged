@@ -133,17 +133,18 @@ rule "SKIP ASSEMBLING HEROES":
     #Set zombie modes empty
     zombieVoteList = [
         true, "All Zombies",
-        createWorkshopSettingBool("Zombie Mode Toggle", "New Blood", DEFAULT_ZOMBIE_MODE_NEW_BLOOD, 1),
-        createWorkshopSettingBool("Zombie Mode Toggle", "What'll it be?", DEFAULT_ZOMBIE_MODE_WHATLL_IT_BE, 2),
-        createWorkshopSettingBool("Zombie Mode Toggle", "Zombie Shuffle", DEFAULT_ZOMBIE_MODE_ZOMBIE_SHUFFLE, 3),
-        createWorkshopSettingBool("Zombie Mode Toggle", "Dinner Rush!", DEFAULT_ZOMBIE_MODE_DINNER_RUSH, 4),
-        createWorkshopSettingBool("Zombie Mode Toggle", "Ham N' Hammer!", DEFAULT_ZOMBIE_MODE_HAM_N_HAMMER, 5),
+        createWorkshopSettingBool("Zombie Mode Toggle", "Classic ZSMM", DEFAULT_ZOMBIE_MODE_CLASSIC_ZSMM, 1),
+        createWorkshopSettingBool("Zombie Mode Toggle", "New Blood", DEFAULT_ZOMBIE_MODE_NEW_BLOOD, 2),
+        createWorkshopSettingBool("Zombie Mode Toggle", "What'll it be?", DEFAULT_ZOMBIE_MODE_WHATLL_IT_BE, 3),
+        createWorkshopSettingBool("Zombie Mode Toggle", "Zombie Shuffle", DEFAULT_ZOMBIE_MODE_ZOMBIE_SHUFFLE, 4),
+        createWorkshopSettingBool("Zombie Mode Toggle", "Dinner Rush!", DEFAULT_ZOMBIE_MODE_DINNER_RUSH, 5),
+        createWorkshopSettingBool("Zombie Mode Toggle", "Ham N' Hammer!", DEFAULT_ZOMBIE_MODE_HAM_N_HAMMER, 6),
     ]
     setAvailableObjectivesMacro()
     #Set/Reset to default 0
     difficultySetting = Difficulty.UNSET
     #Set/Reset to default 0
-    zombieSetting = 0
+    zombieSetting = ZombieMode.NO_PREFERENCE
     #Set/Reset to default 0
     objectiveTypeSetting = ObjectiveType.NO_PREFERENCE
     if isAssemblingHeroes():

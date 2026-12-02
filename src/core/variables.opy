@@ -455,6 +455,8 @@ playervar actorAbilitySlot2  # Zombie secondary state, Rescue NPC follow message
 #!define enhancementPupFreezeRetryIndex actorAbilitySlot2
 # Anran's emergence points for the 0.25 s resurrection pulse; other zombies read this list.
 #!define botReigniteSpawnPoints actorAbilitySlot2
+# Sombra's current hack beam entity, assigned and destroyed by the melee-hit rule.
+#!define botSombraHackBeam actorAbilitySlot2
 # Hazard boss melee sequence is in progress.
 #!define botIsEnsnarerMeleeActive actorAbilitySlot2
 
@@ -489,6 +491,8 @@ playervar actorAbilitySlot1  # Existing per-zombie ability state or Team 1 Rescu
 #!define botGasAimPosition actorAbilitySlot1
 # Anran ultimate attack has been consumed.
 #!define botIsReigniteAttackUsed actorAbilitySlot1
+# Sombra's current hack deadline. A damage event cancels the channel by setting it to zero.
+#!define botSombraHackEndsAt actorAbilitySlot1
 # Widowmaker grapple hit position.
 #!define botRiderGrapplePosition actorAbilitySlot1
 # Optional saved Mauga charge destination.
@@ -860,7 +864,9 @@ playervar actorTeamSlot12  # Team 2: botBossHealth; Team 1: powerUpStunBeamPosit
 # Chased stun-chain beam endpoint retained across bounces/waits.
 #!define powerUpStunBeamPosition actorTeamSlot12
 
-playervar botAbilityCooldown  # Chased Hazard special-ability cooldown; isolated from gas lists and enhancement state.
+playervar botAbilityCooldown  # Hazard's chased cooldown or Sombra's absolute throw deadline.
+# Sombra never starts Hazard's chase. This deadline survives environmental respawns of the same bot.
+#!define botSombraNextThrowAt botAbilityCooldown
 
 playervar enhancementPupPosition  # Chased P.U.P. world position; isolated from teleport flags and barrier corners.
 

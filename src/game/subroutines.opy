@@ -103,7 +103,7 @@ macro minibossMutationMacro():
     # The caller has already checked that no miniboss entity exists.
     miniBossList = [eventPlayer]
     # Ham N' Hammer uses only the first two heroes.
-    eventPlayer.startForcingHero(botHeroList[numbersList[NL_MINIBOSS_HERO_OFFSET + random.randint(0, 1 if zombieSetting == 6 else NL_MINIBOSS_HERO_LEN - 1)]])
+    eventPlayer.startForcingHero(botHeroList[numbersList[NL_MINIBOSS_HERO_OFFSET + random.randint(0, 1 if zombieSetting == ZombieMode.HAM_N_HAMMER else NL_MINIBOSS_HERO_LEN - 1)]])
     eventPlayer.botBaseHealth = 2500
     eventPlayer.sizeScale *= 1.55
     eventPlayer.startForcingOutlineFor(getAllPlayers(), true, Color.ORANGE)
@@ -278,7 +278,7 @@ macro botEntityManagementMacro():
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
             eventPlayer.setMaxAmmo(0, 40)
         elif eventPlayer.getHero() == Hero.REAPER:
-            if eventPlayer in miniBossList:
+            if eventPlayer in miniBossList and zombieSetting != ZombieMode.CLASSIC_ZSMM:
                 eventPlayer.startForcingHero(Hero.JETPACK_CAT)
                 eventPlayer.setMoveSpeed(90 * eventPlayer.movementSpeedScale)
                 eventPlayer.disableEnvironmentCollision(false)

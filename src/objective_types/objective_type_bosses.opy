@@ -46,7 +46,7 @@ rule "BOT BECOMES BOSS":
         eventPlayer.detach()
     eventPlayer.setInvisibility(Invis.NONE)
     if bossesAvailableHeroList == []:
-        if zombieSetting == 4:
+        if zombieSetting == ZombieMode.ZOMBIE_SHUFFLE:
             bossesAvailableHeroList = botHeroList
         else:
             bossesAvailableHeroList = botHeroList.filter(lambda _, i: botSpawnRateList[i] > 0)

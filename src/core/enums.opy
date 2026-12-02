@@ -20,6 +20,17 @@ enum Challenge:
     INSANITY = 4,
     PANDORAS_BOX = 5,
 
+# Mode IDs follow the pregame menu and index the generated spawn-weight tables.
+enum ZombieMode:
+    NO_PREFERENCE = 0,
+    ALL_ZOMBIES = 1,
+    CLASSIC_ZSMM = 2,
+    NEW_BLOOD = 3,
+    WHATLL_IT_BE = 4,
+    ZOMBIE_SHUFFLE = 5,
+    DINNER_RUSH = 6,
+    HAM_N_HAMMER = 7,
+
 # Enhancement IDs index enhancementOptionList and the start-menu tables.
 # Zero means no preference; initialization rolls a role-eligible real ID.
 # Tank-only Hybrid/Bulking Season start the random range; support-only Plague Doctor/Overcharge end it.

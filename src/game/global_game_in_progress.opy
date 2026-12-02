@@ -72,9 +72,9 @@ rule "TRIGGER OVERTIME MUSIC":
 
 rule "ZOMBIE SHUFFLE":
     @Condition isGameplayActive == true
-    @Condition zombieSetting == 4
+    @Condition zombieSetting == ZombieMode.ZOMBIE_SHUFFLE
     
-    # Shuffle only the original eligible slots, then restore the fixed tail.
+    # Shuffle the eligible heroes and restore the fixed Doomfist and Kiriko weights.
     botSpawnRateList = random.shuffle(botSpawnRateList.slice(0, NL_ZOMBIE_SHUFFLE_WEIGHT_COUNT)).concat(NL_ZOMBIE_SHUFFLE_FIXED_WEIGHTS)
     bigMessage(getAllPlayers(), "The spawn rates have been shuffled!")
     #1 min 30 sec wait
@@ -113,7 +113,11 @@ rule "RANDOM ABILITIES":
     if eventPlayer.getHero() in [Hero.MERCY]:
         useChargedUltimate()
     else:
-        eventPlayer.forceButtonPress(random.choice([Button.ABILITY_2, Button.ABILITY_1]))
+        # Consume the roll synchronously. Sombra's Translocator is driven by her aimed throw rule.
+        #!define randomZombieAbility tmp0
+        randomZombieAbility = random.choice([Button.ABILITY_2, Button.ABILITY_1])
+        if randomZombieAbility != Button.ABILITY_2 or eventPlayer.getHero() != Hero.SOMBRA:
+            eventPlayer.forceButtonPress(randomZombieAbility)
         if eventPlayer.getHero() in [Hero.SYMMETRA] and eventPlayer.isUsingAbility2():
             abilityPlacement()
         elif eventPlayer.getHero() == Hero.JUNKRAT and eventPlayer.isUsingAbility1() or eventPlayer.getHero() == Hero.MOIRA and eventPlayer.isUsingAbility2():

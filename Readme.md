@@ -72,11 +72,29 @@ Workshop bugs prevent **Ammo Pack** from working for **Wuyang**, **Mauga**, **Je
 
 - **Take 35% less damage while using your ultimate.** Zombie bites can't add infection stacks or apply damage over time, and zombie attacks can't ignite you. Existing effects stay active.
 - Tanks deal **86%** of their base damage, and Damage heroes deal **94%**.
-- **Carrion (Jetpack Cat)** is a new regular zombie. It attacks from the air, can use its ultimate, and can carry other zombies that request a ride. It appears in **All Zombies**, **New Blood**, and **What’ll it be?**
 - **Cure+ combines Cure and Vaccine.** It clears active infection. If you're uninfected, it grants **1.5 levels of protection** against future bites.
 - **Bounce Pad** has been removed from the power-up pool.
 - The default zombie count increased from **6 to 7**.
 - Supply drops now contain **6 power-ups instead of 5** by default.
+
+### New zombies
+
+Both appear as regular zombies in **All Zombies**, **New Blood**, and **What'll it be?**. They make up the entire regular roster in **New Blood**. **Zombie Shuffle** can roll either of them into its regular roster. **Carrion (Jetpack Cat)** can also appear there as a miniboss when a Reaper Contestor transforms.
+
+#### Sombra
+
+| Ability | Effect |
+| --- | --- |
+| **Translocator** | Spots a survivor, hops diagonally to either side, and throws 20° above the target with a random 15° offset to the left or right. At least 7.5 seconds between throws. |
+| **Melee hack** | A melee hit roots the survivor and disables their abilities for up to 6 seconds. A red beam links them to Sombra. Damage or disable Sombra to break the hold. It also ends if a wall or barrier blocks the beam, or if the survivor gets 11 m away. |
+
+#### Carrion (Jetpack Cat)
+
+| Ability | Effect |
+| --- | --- |
+| **Aerial attack** | Attacks from the air when a survivor enters the 4–15 m range at normal zombie size. |
+| **Catnapper** | Has a 40% chance to use its ultimate when starting an aerial attack. It dives, knocks down nearby survivors, and can tether one of them. |
+| **Lifeline** | Other zombies can request a ride, letting **Carrion (Jetpack Cat)** carry them toward survivors. |
 
 ### Zombie mutations
 

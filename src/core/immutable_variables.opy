@@ -33,6 +33,6 @@ macro initializeImmutableVariables():
     ]
     augmentNameListConst = ["No Preference", "Kevlar", "Dash", "Highrise", "Telekinesis", "Ammo Pack", "Grapnel Launcher", "Laser Barricade", "Scavenger", "Survivalist", "Hitchhiker"]
     challengeNameListConst = ["No Preference", "None", "Swarm Shootout", "Random Abilities", "Insanity", "Pandora's Box"]
-    zombieModeNameListConst = ["No Preference", "All Zombies", "New Blood", "What'll it be?", "Zombie Shuffle", "Dinner Rush!", "Ham N' Hammer!"]
+    zombieModeNameListConst = ["No Preference", "All Zombies", "Classic ZSMM", "New Blood", "What'll it be?", "Zombie Shuffle", "Dinner Rush!", "Ham N' Hammer!"]
     augmentMeleeWeaponHeroListConst = [Hero.REINHARDT, Hero.BRIGITTE, Hero.DMON, Hero.GENJI, Hero.RAMATTRA, Hero.TORBJORN, Hero.VENDETTA]
     augmentMeleeBtnHeroListConst = [Hero.REINHARDT, Hero.BRIGITTE, Hero.TORBJORN]

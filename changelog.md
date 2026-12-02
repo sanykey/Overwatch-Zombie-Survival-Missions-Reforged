@@ -4,6 +4,9 @@
 
 ### New
 
+- The new zombie mode **Classic ZSMM** appears after All Zombies in the vote. It uses the original 786TW spawn roster and weights, with no Jetpack Cat or Sombra.
+- **New Blood** spawns only Carrion (Jetpack Cat) and Sombra as regular zombies.
+- The new zombie **Sombra** is part of the regular spawn pool in **All Zombies**, **New Blood**, and **What'll it be?**. She can also be selected for the rotating **Zombie Shuffle** roster. She hops diagonally before throwing a Translocator 20° above visible survivors and 15° to either side. Her melee hits root and hack survivors for up to six seconds. A red beam links Sombra to the survivor she is holding. Damage Sombra, interrupt her with crowd control, or break her line of sight to release the survivor.
 - **Glacial** is a new zombie mutation. Glacial zombies can freeze survivors on hit. A sky-blue sphere marks the 4 m blast radius for one second after death. The burst deals 100 damage and freezes survivors for 1.25 seconds. Walls and barriers block the burst.
 - Hold Jump when the Highrise launch reaches its apex to glide at 10% gravity for up to 1.5 seconds while the damage bonus lasts. Zombie gravity effects can override the glide.
 

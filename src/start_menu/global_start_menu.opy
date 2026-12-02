@@ -139,7 +139,8 @@ rule "EFFECTS/TEXTS":
         [
             "",
             "Normal game featuring all zombie types",
-            "The 13 most recent zombie types will spawn",
+            "Original zombie roster and spawn weights from ZSMM (786TW)",
+            "Jetpack Cat and Sombra fill the regular zombie roster",
             "All zombie types have equal spawn rates",
             "The zombie spawn rates twist and turn with wild abandon!",
             "Only zombies with mobility abilities will spawn",
@@ -242,7 +243,7 @@ rule "MUSIC/ANNOUNCER CONTROL":
 def determineZombieMode():
     @Name "determineZombieMode"
     
-    zombieSetting = 0
+    zombieSetting = ZombieMode.NO_PREFERENCE
     # The no-preference menu entry is enabled, but must count as zero votes.
     zombieVoteList[0] = 0
     # zombieModeVoteIndex: zombie-mode vote index, to count active players voting for each enabled mode.
@@ -253,8 +254,8 @@ def determineZombieMode():
     selectVoteWinner()
     zombieSetting = voteWinnerResult
     # Default to All Zombies when no enabled mode received votes.
-    if not zombieSetting:
-        zombieSetting = 1
+    if zombieSetting == ZombieMode.NO_PREFERENCE:
+        zombieSetting = ZombieMode.ALL_ZOMBIES
     startRule(determineChallenge)
     startRule(setZombieMode)
 
