@@ -25,6 +25,7 @@
 
 ### Balance
 
+- **Buff** — Touching a charged Charge Battery now grants 17% ultimate charge, up from 15%.
 - **Buff** — Telekinesis fires forward even with no targets, pushes minibosses and bosses, reaches 25 m (up from 20 m), and deals 40 damage per target (up from 35).
 - **Buff** — The wave from Wrestler's throw deals 40 damage per target, up from 35.
 - **Nerf** — Wrestler can hold bosses for 0.7 seconds, down from 1 second.
