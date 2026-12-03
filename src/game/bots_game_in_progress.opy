@@ -485,12 +485,27 @@ rule "BOTS INFLICT DAMAGE OVER TIME (INFECTION LEVEL MANAGEMENT)":
             victim.isInfected = true
 
 
+macro isGlacialFreezingHit():
+    # Match each special hit against a single hero. Null matches no zombie hero.
+    (
+        eventAbility == Button.MELEE
+        or eventPlayer.getHero() == (
+            Hero.REINHARDT if eventAbility == Button.PRIMARY_FIRE else
+            # Gracie's quick melee can report Secondary Fire. Scaled wound ticks fall below the impact threshold.
+            Hero.JUNKER_QUEEN if (
+                (eventAbility == Button.ABILITY_2 or (eventAbility == Button.SECONDARY_FIRE and eventPlayer.isMeleeing()))
+                and eventDamage > eventPlayer.botDamageDealtPct * 0.06
+            ) else null
+        )
+    )
+
+
 rule "GLACIAL ZOMBIE FREEZE ON HIT":
     @Event playerDealtDamage
     @Team 2
     @Condition eventPlayer.botMutationId == MUTATION_GLACIAL
     @Condition victim.getTeam() == Team.1
-    @Condition eventAbility != null
+    @Condition isGlacialFreezingHit() == true
     @Condition victim.hasStatus(Status.FROZEN) == false
 
     # A hit for 50% of max HP always freezes.

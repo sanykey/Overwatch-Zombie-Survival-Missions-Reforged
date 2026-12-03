@@ -100,7 +100,7 @@ The first five mutations work as they did in the original ZSMM (786TW).
 | **Size Reduction (XS)** | Reduces size and max HP by 40%. |
 | **Radioactive** | Bite damage over time lasts 50% longer, and bites apply twice as much infection. |
 | **Heavy** | Doubles max HP and halves movement speed and knockback received. |
-| **Glacial** | This zombie’s hits can freeze survivors for 1 second. A hit that deals 10% of the target’s max HP has a 20% freeze chance. Hits that deal 50% or more always freeze a target that isn’t already frozen. On death, a sky-blue sphere marks the 4 m blast radius. One second later, the burst deals 100 damage and freezes survivors for 1.25 seconds. Walls and barriers block the burst. |
+| **Glacial** | Quick melee, Reinhardt’s hammer swings, and direct hits from Junker Queen’s axe can freeze survivors for 1 second. An eligible hit that deals 10% of the target’s max HP has a 20% freeze chance. Eligible hits that deal 50% or more always freeze a target that isn’t already frozen. On death, a sky-blue sphere marks the 4 m blast radius. One second later, the burst deals 100 damage and freezes survivors for 1.25 seconds. Walls and barriers block the burst. |
 
 ### Hero changes
 
