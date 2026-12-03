@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 4.0 - 2026-12-03
+
 ### New
 
 - Heroes’ built-in barriers now knock zombies back and take damage on contact. Collisions can release bursts of hot plasma that hurt players. Fast zombies and bosses can slip through barriers. Turn off **Barrier Knockback** under **Workshop Settings → General** to disable this zombie interaction. This may reduce server load.
@@ -26,20 +28,24 @@
 
 ### Balance
 
-- **Buff** — Bolt Strike's cooldown is now 17 seconds, down from 20.
-- **Buff** — Touching a charged Charge Battery now grants 17% ultimate charge, up from 15%.
-- **Buff** — Telekinesis fires forward even with no targets, pushes minibosses and bosses, reaches 25 m (up from 20 m), and deals 40 damage per target (up from 35).
-- **Buff** — The wave from Wrestler's throw deals 40 damage per target, up from 35.
-- **Nerf** — Wrestler can hold bosses for 0.7 seconds, down from 1 second.
-- **Buff** — Highrise launch impulse increased by 5%.
-- **Buff** — Auspex Scan now has a 13-second cooldown, down from 15, and increases damage taken by marked zombies, including minibosses, by 50%, up from 40%. Objective bosses and the Egg still take 20% bonus damage.
+#### Buffs
 
-- **Nerf** — Plague Doctor now grants +35% healing to all targets, down from +50% on uninfected targets and +87.5% on infected targets.
-- **Nerf** — While attached as Hitchhiker, Plague Doctor loses the ability to reduce their own or their carrier's infection.
-- **Nerf** — Soldier: 76's Tactical Visor loses its +50% damage bonus.
-- **Nerf** — Tank heroes now deal 86% of their base damage, down from 88%.
-- **Nerf** — Survivalist now heals for 10% of damage dealt, down from 12%.
-- **Buff** — Laser Barricade is now 7 m wide, up from 6 m, and has a 23-second placement cooldown, down from 25 seconds.
+- Bolt Strike's cooldown is now 17 seconds, down from 20.
+- Touching a charged Charge Battery now grants 17% ultimate charge, up from 15%.
+- Telekinesis fires forward even with no targets, pushes minibosses and bosses, reaches 25 m (up from 20 m), and deals 40 damage per target (up from 35).
+- The wave from Wrestler's throw deals 40 damage per target, up from 35.
+- Highrise launch impulse increased by 5%.
+- Auspex Scan now has a 13-second cooldown, down from 15, and increases damage taken by marked zombies, including minibosses, by 50%, up from 40%. Objective bosses and the Egg still take 20% bonus damage.
+- Laser Barricade is now 7 m wide, up from 6 m, and has a 23-second placement cooldown, down from 25 seconds.
+
+#### Nerfs
+
+- Wrestler can hold bosses for 0.7 seconds, down from 1 second.
+- Plague Doctor now grants +35% healing to all targets, down from +50% on uninfected targets and +87.5% on infected targets.
+- While attached as Hitchhiker, Plague Doctor loses the ability to reduce their own or their carrier's infection.
+- Soldier: 76's Tactical Visor loses its +50% damage bonus.
+- Tank heroes now deal 86% of their base damage, down from 88%.
+- Survivalist now heals for 10% of damage dealt, down from 12%.
 
 ## 3.0 - 2026-11-28
 
