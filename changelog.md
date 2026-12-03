@@ -4,6 +4,7 @@
 
 ### New
 
+- Heroes’ built-in barriers now knock zombies back and take damage on contact. Collisions can release bursts of hot plasma that hurt players. Fast zombies and bosses can slip through barriers. Turn off **Barrier Knockback** under **Workshop Settings → General** to disable this zombie interaction. This may reduce server load.
 - The new zombie mode **Classic ZSMM** appears after All Zombies in the vote. It uses the original 786TW spawn roster and weights.
 - **New Blood** spawns only Carrion (Jetpack Cat), Sombra, and Nanomancer (Ramattra) as regular zombies.
 - The new zombie **Nanomancer (Ramattra)** is part of the regular spawn pool in **All Zombies**, **New Blood**, and **What'll it be?**. He can also be selected for the rotating **Zombie Shuffle** roster. He stops to fire slow nanites at survivors within 25 m. A purple aura warns of his Nemesis transformation. In Nemesis form, he heals into a temporary health pool and pummels nearby survivors. A red ring marks the area where he can stay enraged.

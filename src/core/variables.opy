@@ -268,6 +268,7 @@ globalvar bossesExcludedHeroList   # Hero types excluded from the Bosses objecti
 
 # Team 2 zombies: AI, abilities, bosses and bot visuals.
 playervar botBiteDamage  # Difficulty/hero-scaled zombie bite damage, also used by zombie abilities and explosions.
+playervar botDamageDealtPct  # The percentage applied during bot initialization, retained across forced hero changes.
 
 playervar botBaseHealth  # Configured zombie maximum health, including mutations/boss overrides and recoil thresholds.
 

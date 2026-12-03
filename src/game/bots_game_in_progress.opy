@@ -344,6 +344,8 @@ rule "CHECK BOT TARGET LINE OF SIGHT":
     wait(random.uniform(0.125, 0.25), Wait.ABORT_WHEN_FALSE)
     if not isInLoS(eventPlayer.botTarget.getEyePosition(), eventPlayer.getPosition() + losOffsetConst):
         deselectBotTarget()
+    elif canHandleBotBarrierContact():
+        handleBotBarrierContact()
     if ruleCondition:
         loop()
 

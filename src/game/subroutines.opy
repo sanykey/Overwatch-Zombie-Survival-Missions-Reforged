@@ -129,13 +129,14 @@ macro botStatManagementMacro():
     # botStatHeroIndex: current bot hero's table index, to look up bite, movement and damage settings without repeating the hero search.
     #!define botStatHeroIndex tmp0
     botStatHeroIndex = botHeroList.index(eventPlayer.getHero())
+    eventPlayer.botDamageDealtPct = botDamageDealtList[botStatHeroIndex]
     eventPlayer.botBiteDamage = botBiteDamageList[botStatHeroIndex]
     #Re-calibrate bite damage
-    eventPlayer.botBiteDamage *= 100 / botDamageDealtList[botStatHeroIndex]
+    eventPlayer.botBiteDamage *= 100 / eventPlayer.botDamageDealtPct
     eventPlayer.botBiteDuration = botBiteDurationList[botStatHeroIndex]
     #Range from 0 to 1 in terms of throttle
     eventPlayer.botThrottleSpeed = botThrottleSpeedList[botStatHeroIndex]
-    eventPlayer.setDamageDealt(botDamageDealtList[botStatHeroIndex])
+    eventPlayer.setDamageDealt(eventPlayer.botDamageDealtPct)
     eventPlayer.botBlasterResistPct = 0
     if eventPlayer.botAuspexExpiry > 0:
         # Initialization can turn a live marked zombie into a boss or miniboss.
