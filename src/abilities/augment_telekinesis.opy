@@ -9,17 +9,20 @@ subroutine extendAugmentMelee
 
 # Only synchronous melee query inputs use global scratch storage. Callers set
 # these AFTER their windup wait; the helper consumes them without yielding or HUD capture.
-# Native radius; every attack uses the same reach multiplier and 30-degree cone.
+# Native radius; every attack uses the same 30-degree cone.
 #!define augmentMeleeRadius tmp0
 # The helper snapshots targets once, then deals damage per player without yielding.
 # The radius is dead after the query, so both roles share the slot.
 #!define augmentMeleeTargets tmp0
 #!define augmentMeleeDamage tmp1
+# Multiplier on entry, scaled reach during the query. Dead before on-hit helpers reuse tmp2.
+#!define augmentMeleeReach tmp2
 
-macro extendAugmentMeleeMacro(radius, damage):
+macro extendAugmentMeleeMacro(radius, damage, reachMultiplier):
     # Set synchronous scratch inputs after the caller's windup; no waits.
     augmentMeleeRadius = radius
     augmentMeleeDamage = damage
+    augmentMeleeReach = reachMultiplier
     extendAugmentMelee()
 
 
@@ -50,7 +53,7 @@ rule "[LONG_REACH] QUICK MELEE":
     wait(0.15, Wait.ABORT_WHEN_FALSE)
     if eventPlayer.getHero() != eventPlayer.augmentMeleeHero:
         return
-    extendAugmentMeleeMacro(TELEKINESIS_MELEE_RADIUS, 60 if eventPlayer.getHero() == Hero.ZENYATTA else 70 if eventPlayer.getHero() == Hero.VENTURE else 40)
+    extendAugmentMeleeMacro(TELEKINESIS_MELEE_RADIUS, 60 if eventPlayer.getHero() == Hero.ZENYATTA else 70 if eventPlayer.getHero() == Hero.VENTURE else 40, TELEKINESIS_QUICK_MELEE_REACH_MULTIPLIER)
 
 
 rule "[LONG_REACH] MELEE WEAPONS":
@@ -97,7 +100,7 @@ rule "[LONG_REACH] MELEE WEAPONS":
     wait(eventPlayer.augmentWeaponProfile[3], Wait.ABORT_WHEN_FALSE)
     if eventPlayer.getHero() != eventPlayer.augmentWeaponProfile[0]:
         return
-    extendAugmentMeleeMacro(eventPlayer.augmentWeaponProfile[1], eventPlayer.augmentWeaponProfile[2])
+    extendAugmentMeleeMacro(eventPlayer.augmentWeaponProfile[1], eventPlayer.augmentWeaponProfile[2], TELEKINESIS_WEAPON_REACH_MULTIPLIER)
     # Do not let releasing either attack binding shorten recovery. Ignore rule
     # condition changes until it expires, then validate the actor at the loop gate.
     # compressed() rounds to three decimals; retain Genji's exact recovery here.
@@ -120,7 +123,7 @@ rule "[LONG_REACH] CARNAGE":
 
     # Carnage is a committed ability, not a repeating primary-fire timer.
     wait(0.75, Wait.ABORT_WHEN_FALSE)
-    extendAugmentMeleeMacro(TELEKINESIS_CARNAGE_RADIUS, TELEKINESIS_CARNAGE_DAMAGE)
+    extendAugmentMeleeMacro(TELEKINESIS_CARNAGE_RADIUS, TELEKINESIS_CARNAGE_DAMAGE, TELEKINESIS_WEAPON_REACH_MULTIPLIER)
 
 
 def extendAugmentMelee():
@@ -128,7 +131,8 @@ def extendAugmentMelee():
 
     # Scale the scalar scratch once before the query, rather than per candidate.
     augmentMeleeRadius *= eventPlayer.sizeScale
-    augmentMeleeTargets = getPlayersInRadius(eventPlayer.getEyePosition(), augmentMeleeRadius * TELEKINESIS_WEAPON_REACH_MULTIPLIER + 2, Team.2, LosCheck.SURFACES).filter(lambda target: target.isAlive() and distance(eventPlayer, target) > augmentMeleeRadius and distance(eventPlayer, target) <= augmentMeleeRadius * TELEKINESIS_WEAPON_REACH_MULTIPLIER and eventPlayer.isInViewAngle(target.getEyePosition(), 30))
+    augmentMeleeReach *= augmentMeleeRadius
+    augmentMeleeTargets = getPlayersInRadius(eventPlayer.getEyePosition(), augmentMeleeReach + 2, Team.2, LosCheck.SURFACES).filter(lambda target: target.isAlive() and distance(eventPlayer, target) > augmentMeleeRadius and distance(eventPlayer, target) <= augmentMeleeReach and eventPlayer.isInViewAngle(target.getEyePosition(), 30))
     # The caller's hero snapshot is no longer read after the windup; reuse its
     # owner-only slot as a synchronous index. Each Damage receives one player.
     for eventPlayer.augmentMeleeTargetIndex in range(len(augmentMeleeTargets)):
