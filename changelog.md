@@ -5,6 +5,7 @@
 ### New
 
 - Reload + Crouch + Jump cycles through first-person, standard third-person, and the new 3P HM camera. A small message confirms the selected mode.
+- Removed the Glacial zombie mutation, including its freeze on hit and freezing death burst.
 
 ### Balance
 

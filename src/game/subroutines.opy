@@ -202,7 +202,7 @@ macro mutationsMacro():
             eventPlayer.botBiteDuration *= 1.5
             botMutationOutlineColor = Color.LIME_GREEN
         #Heavy
-        elif eventPlayer.botMutationId == 5:
+        else:
             eventPlayer.botKnockbackScale *= 0.5
             applyBotKnockbackScale()
             #Scale move speed
@@ -211,11 +211,8 @@ macro mutationsMacro():
             #Scale health
             eventPlayer.botBaseHealth /= eventPlayer.botKnockbackScale
             botMutationOutlineColor = Color.BLACK
-        #Glacial
-        else:
-            botMutationOutlineColor = Color.SKY_BLUE
         # Index 0 is reserved for unmutated bots.
-        eventPlayer.startForcingName(["None", "SPEED", "XL", "XS", "Radioactive", "Heavy", "Glacial"][eventPlayer.botMutationId])
+        eventPlayer.startForcingName(["None", "SPEED", "XL", "XS", "Radioactive", "Heavy"][eventPlayer.botMutationId])
         #Capture the color so later scratch writes cannot change this persistent outline.
         eventPlayer.startForcingOutlineFor(getAllPlayers(), true, evalOnce(botMutationOutlineColor))
     else:

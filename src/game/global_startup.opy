@@ -74,7 +74,6 @@ macro enableMutationsMacro():
         createWorkshopSettingBool("Mutations", "Size Reduction", DEFAULT_MUTATION_SIZE_REDUCTION, 2),
         createWorkshopSettingBool("Mutations", "Radioactive", DEFAULT_MUTATION_RADIOACTIVE, 3),
         createWorkshopSettingBool("Mutations", "Heavy", DEFAULT_MUTATION_HEAVY, 4),
-        createWorkshopSettingBool("Mutations", "Glacial", DEFAULT_MUTATION_GLACIAL, MUTATION_GLACIAL - 1),
     ].map(lambda enabled, i: i + 1 if enabled else 0)
     availableMutationList.remove(0)
 

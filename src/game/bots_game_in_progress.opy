@@ -183,26 +183,6 @@ rule "BOT DIES":
     eventPlayer.resurrect()
 
 
-#!define GLACIAL_BURST_RADIUS 4
-
-rule "GLACIAL ZOMBIE DEATH BURST":
-    @Event playerDied
-    @Team 2
-    @Condition isGameInProgress() == true
-    @Condition eventPlayer.botMutationId == MUTATION_GLACIAL
-
-    # Environmental respawns can move the bot before the burst.
-    eventPlayer.botGlacialDeathPosition = eventPlayer.getPosition()
-    createEffect(getAllPlayers(), Effect.SPHERE, Color.SKY_BLUE, eventPlayer.botGlacialDeathPosition, GLACIAL_BURST_RADIUS, EffectReeval.VISIBILITY)
-    eventPlayer.botGlacialWarningEffect = getLastCreatedEntity()
-    wait(1)
-    destroyEffect(eventPlayer.botGlacialWarningEffect)
-    #!define glacialBurstTargets tmp0
-    glacialBurstTargets = getPlayersInRadius(eventPlayer.botGlacialDeathPosition, GLACIAL_BURST_RADIUS, Team.1, LosCheck.SURFACES_AND_ALL_BARRIERS)
-    damage(glacialBurstTargets, eventPlayer, 100)
-    glacialBurstTargets.setStatusEffect(eventPlayer, Status.FROZEN, 1.25)
-
-
 def retireDeadBot():
     @Name "retireDeadBot"
 
@@ -483,35 +463,6 @@ rule "BOTS INFLICT DAMAGE OVER TIME (INFECTION LEVEL MANAGEMENT)":
         victim.infectionLevel += (2 if eventPlayer in bossStateList or eventPlayer in miniBossList or eventPlayer.botMutationId == 4 else 1) / ((3 if not victim.isInfected and victim.getHero() in [Hero.REINHARDT, Hero.HAZARD, Hero.VENDETTA, Hero.DMON] else 2) if victim.enhancementId != Enhancement.ZOMBIE_HYBRID else 1)
         if not victim.isInfected and victim.infectionLevel >= 1:
             victim.isInfected = true
-
-
-macro isGlacialFreezingHit():
-    # Match each special hit against a single hero. Null matches no zombie hero.
-    (
-        eventAbility == Button.MELEE
-        or eventPlayer.getHero() == (
-            Hero.REINHARDT if eventAbility == Button.PRIMARY_FIRE else
-            # Gracie's quick melee can report Secondary Fire. Scaled wound ticks fall below the impact threshold.
-            Hero.JUNKER_QUEEN if (
-                (eventAbility == Button.ABILITY_2 or (eventAbility == Button.SECONDARY_FIRE and eventPlayer.isMeleeing()))
-                and eventDamage > eventPlayer.botDamageDealtPct * 0.06
-            ) else null
-        )
-    )
-
-
-rule "GLACIAL ZOMBIE FREEZE ON HIT":
-    @Event playerDealtDamage
-    @Team 2
-    @Condition eventPlayer.botMutationId == MUTATION_GLACIAL
-    @Condition victim.getTeam() == Team.1
-    @Condition isGlacialFreezingHit() == true
-    @Condition victim.hasStatus(Status.FROZEN) == false
-
-    # A hit for 50% of max HP always freezes.
-    if random.uniform(0, 0.5) <= eventDamage / victim.getMaxHealth():
-        victim.setStatusEffect(eventPlayer, Status.FROZEN, 1)
-    wait(0.25)
 
 
 rule "BOTS RECOIL FROM DAMAGE":
