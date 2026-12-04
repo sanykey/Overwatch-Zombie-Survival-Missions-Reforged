@@ -6,6 +6,10 @@
 
 - Reload + Crouch + Jump cycles through first-person, standard third-person, and the new 3P HM camera. A small message confirms the selected mode.
 
+### Balance
+
+- Survivor Widowmaker now deals 110% of base damage, up from 94%.
+
 ## 4.0 - 2026-12-03
 
 ### New

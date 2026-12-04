@@ -98,7 +98,7 @@ macro STANDARD_TEAM1_HERO_SETTINGS = {
     "tracer": {"damageDealt%": STANDARD_TEAM1_DPS_DAMAGE_PCT},
     "vendetta": {"damageDealt%": STANDARD_TEAM1_DPS_DAMAGE_PCT},
     "venture": {"damageDealt%": STANDARD_TEAM1_DPS_DAMAGE_PCT},
-    "widowmaker": {"damageDealt%": STANDARD_TEAM1_DPS_DAMAGE_PCT}
+    "widowmaker": {"damageDealt%": 110}
 }
 
 macro STANDARD_WORKSHOP_SETTINGS = {
