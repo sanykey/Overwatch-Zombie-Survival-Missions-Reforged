@@ -11,6 +11,7 @@
 #### Buffs
 
 - Survivor Widowmaker now deals 110% of base damage, up from 94%.
+- Telekinesis's push cooldown is now 13 seconds, down from 14.
 
 #### Nerfs
 
