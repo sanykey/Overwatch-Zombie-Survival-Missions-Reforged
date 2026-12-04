@@ -8,8 +8,14 @@
 
 ### Balance
 
-- Survivor tanks now deal 80% of base damage, down from 86%.
+#### Buffs
+
 - Survivor Widowmaker now deals 110% of base damage, up from 94%.
+
+#### Nerfs
+
+- Survivor tanks now deal 80% of base damage, down from 86%.
+- Auspex Scan now increases damage taken by marked zombies, including minibosses, by 40%, down from 50%. Removed the caster's extra ultimate charge from bonus damage dealt by allies.
 
 ## 4.0 - 2026-12-03
 

@@ -121,11 +121,6 @@ rule "PLAYER DEALT DAMAGE":
     # Include damage from the hero, primary enhancement and scripted powerups.
     applySurvivalistLifesteal(eventPlayer, eventDamage)
 
-    if victim.botAuspexExpiry > getTotalTimeElapsed() and eventPlayer != victim.botAuspexOwner and entityExists(victim.botAuspexOwner):
-        # Credit this hit before Brain Killer's extra damage can kill the victim.
-        victim.botAuspexOwner.setUltCharge(victim.botAuspexOwner.getUltCharge()
-            + eventDamage * victim.botAuspexBonusFraction * AUSPEX_ULT_PCT_PER_BONUS_DAMAGE)
-
     if eventPlayer.enhancementId == Enhancement.BRAIN_KILLER and eventWasCriticalHit == true:
         applyBrainKillerCritMacro()
 

@@ -8,7 +8,6 @@ macro useAuspexScan():
     # Snapshot the visuals and consume pulse scratch before the beam cleanup wait.
     #!define auspexPlacementHit tmp0
     #!define auspexPulseTargets tmp1
-    #!define auspexMarkTargets tmp2
     auspexPlacementHit = raycastHitPosition(
         eventPlayer.getEyePosition(),
         eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * (AUSPEX_RANGE + 1),
@@ -24,9 +23,7 @@ macro useAuspexScan():
     playEffect(getAllPlayers(), DynamicEffect.BUFF_EXPLOSION_SOUND, Color.YELLOW, auspexPlacementHit, 50)
 
     auspexPulseTargets = getPlayersInRadius(auspexPlacementHit, AUSPEX_RADIUS, Team.2, LosCheck.OFF).filter(lambda zombie: zombie.isAlive())
-    auspexMarkTargets = auspexPulseTargets.filter(lambda zombie: zombie.isDummy())
-    auspexMarkTargets.botAuspexOwner = eventPlayer
-    auspexMarkTargets.botAuspexExpiry = getTotalTimeElapsed() + AUSPEX_MARK_DURATION
+    auspexPulseTargets.filter(lambda zombie: zombie.isDummy()).botAuspexExpiry = getTotalTimeElapsed() + AUSPEX_MARK_DURATION
     # Read the boss handle only in the Bosses objective; Zombie Egg reuses its slot.
     auspexPulseTargets.exclude(bossesStateList[0] if currentObjectiveType == ObjectiveType.BOSSES else null).setStatusEffect(
         eventPlayer, Status.HACKED, AUSPEX_MARK_DURATION)

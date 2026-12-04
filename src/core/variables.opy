@@ -295,7 +295,6 @@ playervar isHeroSwitchRespawn  # Player has switched heroes; prevents repeating 
 
 # Enhancements only (enhancement prefix).
 playervar enhancementId  # Selected Enhancement enum; pregame selection and runtime behavior.
-playervar botAuspexOwner  # Team 2 only: latest mark caster, read only while the mark is active.
 playervar botAuspexExpiry  # Team 2 only: absolute mark deadline; zero after expiry or death.
 
 # Human Augment storage is independent of enhancements and power-ups.
