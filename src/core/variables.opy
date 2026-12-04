@@ -788,7 +788,7 @@ playervar actorTeamSlot27  # Team 1: second barrier corner; Team 2: Auspex damag
 playervar actorTeamSlot28  # Team 2: Biomorphing resource icon IDs; Team 1 humans: camera mode.
 # Zombie Biomorphing resource icon IDs; separate from the zombie visual-effect list.
 #!define botResourceIconIdList actorTeamSlot28
-# Human camera mode: normal, third-person, or third-person selected with the native view active.
+# Human camera mode: first-person, standard third-person, or HM, with a paused state for each third-person mode.
 # Only Team 1 humans write/read this role; bot icon cleanup owns Team 2 receivers.
 # Third-person selection survives respawns and hero changes. The camera rule rereads the mode after its wait.
 #!define cameraMode actorTeamSlot28
@@ -881,5 +881,7 @@ playervar augmentBarrierHealth  # Chased Laser Barricade health; placement, dama
 playervar augmentBarrierRegenAt  # 0 when no recovery is pending, -1 during contact, otherwise the recovery deadline.
 
 playervar slimerTentacleReturnCheckIndex  # Bounds the retraction loop across its waits.
+
+playervar hmCameraAimInv  # HM camera's smoothed inverse aim depth. Retained while HM is paused and read by live camera reevaluation.
 
 #!include "immutable_variables.opy"

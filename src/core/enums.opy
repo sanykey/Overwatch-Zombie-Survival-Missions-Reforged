@@ -101,8 +101,12 @@ enum PregameState:
 
 enum CameraMode:
     NORMAL = 0,
-    THIRD_PERSON = 1,
-    THIRD_PERSON_PAUSED = 2,
+    # Paused states double as indices into the camera switch messages.
+    THIRD_PERSON_PAUSED = 1,
+    HM_PAUSED = 2,
+    # Negating a third-person state toggles between its active and paused forms.
+    THIRD_PERSON = -1,
+    HM = -2,
 
 # Fields of playerStatsList[user index] and reconnectRowSnapshot; full-row writes follow this order.
 enum ReconnectField:

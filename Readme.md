@@ -116,7 +116,7 @@ The first five mutations work as they did in the original ZSMM (786TW).
 
 ### Camera and HUD
 
-- **Reload + Crouch + Jump** switches between the standard camera and the third-person camera. Camera distance scales with hero size. Aiming temporarily restores the standard camera for **Ana, Ashe, Widowmaker, Emre, and Freja**.
+- **Reload + Crouch + Jump** cycles through **1P**, **3P**, and **3P HM**. A small message confirms the selected mode. Third-person camera distance scales with hero size. Aiming temporarily restores first-person view for **Ana, Ashe, Widowmaker, Emre, and Freja**.
 - The team HUD now shows each player's Enhancement and Augment icons.
 - The redesigned ability HUD shows charges, cooldown timers, and control hints. Ability names change color to show their current status.
 - The selected **Challenge** and **Zombie Mod** are displayed during the match.

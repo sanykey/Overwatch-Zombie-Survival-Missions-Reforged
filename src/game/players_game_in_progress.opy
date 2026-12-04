@@ -105,9 +105,9 @@ rule "PLAYER INITIALIZATION":
         updateUsers()
     # Release the pregame camera only after placement and facing, as in the original transition.
     eventPlayer.stopCamera()
-    if eventPlayer.cameraMode != CameraMode.NORMAL:
-        # Reapply the selected camera through its rule once the native view is clear.
-        eventPlayer.cameraMode = CameraMode.THIRD_PERSON_PAUSED
+    if isPlayerCameraRunning():
+        # Pause the active view while keeping its selection for the camera rule.
+        eventPlayer.cameraMode *= -1
     eventPlayer.clearStatusEffect(Status.ROOTED)
     eventPlayer.setInvisibility(Invis.NONE)
 
