@@ -57,6 +57,10 @@ macro slimerTentacleOrigin():
     eventPlayer.getEyePosition() + offsetUpHalfConst * (eventPlayer.sizeScale if eventPlayer.isInAir() else 0)
 
 
+macro bulkingSeasonMaxHealthPct():
+    min(BULKING_SEASON_MAX_HP_MULTIPLIER * 100, 100 + eventPlayer.enhancementBulkStacks * BULKING_SEASON_HP_PER_STACK_PCT)
+
+
 macro damageWithEnhancements(amount, target):
     # Single target; eventPlayer owns the damage and on-hit enhancements.
     # Consumes tmp2/tmp3 synchronously without waits; preserves tmp0/tmp1.

@@ -45,7 +45,7 @@
 #!include "objective_types/objective_type_satellite_uplink.opy"
 #!include "game/players_game_in_progress.opy"
 #!include "abilities/hero_tuning.opy"
-#!include "game/bot_barrier_interaction.opy"
+#!include "game/barrier_interaction.opy"
 #!include "game/bots_game_in_progress.opy"
 #!include "zombie_types/zombie_types.opy"
 #!include "items/supply_drops.opy"

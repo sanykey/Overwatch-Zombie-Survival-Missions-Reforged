@@ -5,7 +5,7 @@ def applyBulkingSeasonStats():
     @Name "applyBulkingSeasonStats"
 
     # Additive percentages from the native hero baseline; never compound live max health.
-    eventPlayer.setMaxHealth(min(BULKING_SEASON_MAX_HP_MULTIPLIER * 100, 100 + eventPlayer.enhancementBulkStacks * BULKING_SEASON_HP_PER_STACK_PCT))
+    eventPlayer.setMaxHealth(bulkingSeasonMaxHealthPct())
     eventPlayer.sizeScale = 1 if eventPlayer.enhancementBulkNormalSize else min(BULKING_SEASON_MAX_SIZE_MULTIPLIER, 1 + eventPlayer.enhancementBulkStacks * (BULKING_SEASON_SIZE_PER_STACK_PCT / 100))
     applyCurrentSizeScale()
     # Map capped size 1..2.5 linearly to pitch 1..0.5 (200 stacks).

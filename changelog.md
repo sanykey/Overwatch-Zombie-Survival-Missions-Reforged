@@ -15,6 +15,7 @@
 
 #### Buffs
 
+- Domina's Barrier Array panels have at least 175% of their normal health. Bulking Season stacks can make them stronger.
 - Vital Charge now gains 1 energy per 2.6 HP healed, including health packs, down from 2.7 HP.
 
 - Survivor Widowmaker now deals 110% of base damage, up from 94%.

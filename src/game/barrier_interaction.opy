@@ -34,3 +34,33 @@ macro handleBotBarrierContact():
         eventPlayer.forceButtonPress(Button.PRIMARY_FIRE if eventPlayer.getHero() == Hero.REINHARDT else Button.MELEE)
         # A pitch of -2.862 and magnitude of 20.025 give 20 back and 1 up before resistance.
         eventPlayer.applyImpulse(directionFromAngles(horizontalAngleOfDirection(botBarrierRecoilVector), -2.862), 20.025 * eventPlayer.botKnockbackScale, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
+
+
+macro isDominaBarrierCastPlayerValid():
+    eventPlayer.isAlive() and eventPlayer.getHero() == Hero.DOMINA
+
+
+rule "DOMINA BARRIER ARRAY DURABILITY":
+    @Event eachPlayer
+    @Hero domina
+    @Condition eventPlayer.isAlive() == true
+    @Condition eventPlayer.isHoldingButton(Button.SECONDARY_FIRE) == true
+    @Condition eventPlayer.getAbilityCooldown(Button.SECONDARY_FIRE) <= 0
+
+    if bulkingSeasonMaxHealthPct() > DOMINA_BARRIER_HEALTH_PCT:
+        return
+
+    waitUntil(not eventPlayer.isHoldingButton(Button.SECONDARY_FIRE), Math.INFINITY)
+    if not isDominaBarrierCastPlayerValid():
+        return
+
+    # Barrier strength uses the temporary native health scale at deployment.
+    eventPlayer.dominaHealthBeforeBarrier = eventPlayer.getHealth() if eventPlayer.enhancementId == Enhancement.BULKING_SEASON and bulkingSeasonMaxHealthPct() > DOMINA_BARRIER_HEALTH_PCT else 0
+    eventPlayer.setMaxHealth(DOMINA_BARRIER_HEALTH_PCT)
+
+    waitUntil(eventPlayer.getAbilityCooldown(Button.SECONDARY_FIRE) > 0, 0.2)
+    wait(0.08)
+    # Recompute after the waits so changes to Bulking Season stacks take effect.
+    eventPlayer.setMaxHealth(bulkingSeasonMaxHealthPct() if eventPlayer.enhancementId == Enhancement.BULKING_SEASON else 100)
+    if eventPlayer.dominaHealthBeforeBarrier > 0:
+        eventPlayer.setHealth(min(eventPlayer.dominaHealthBeforeBarrier, eventPlayer.getMaxHealth()))
