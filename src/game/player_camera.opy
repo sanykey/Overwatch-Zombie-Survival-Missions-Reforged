@@ -18,17 +18,29 @@ macro shouldPausePlayerCamera():
 
 
 #!define CAMERA_ORIGIN (eventPlayer + Vector.UP * (distance(eventPlayer.getEyePosition(), eventPlayer) + 0.5 * eventPlayer.sizeScale))
+#!define STANDARD_CAMERA_OFFSET (eventPlayer.getFacingDirection() * (-3 * eventPlayer.sizeScale))
+#!define HM_CAMERA_OFFSET (eventPlayer.getFacingDirection() * -3 * eventPlayer.sizeScale)
+# Capture the mode when Start Camera runs, while keeping position and aim live.
+#!define START_CAMERA_AS_HM evalOnce(eventPlayer.cameraMode == CameraMode.HM)
 
 macro isPlayerCameraRunning():
     eventPlayer.cameraMode <= CameraMode.THIRD_PERSON
 
 
-macro hmCameraPosition():
+macro wallClippedCameraPosition(backwardOffset):
     [CAMERA_ORIGIN].map(lambda origin: raycastHitPosition(
         origin,
-        raycastHitPosition(origin, origin + eventPlayer.getFacingDirection() * -3 * eventPlayer.sizeScale, null, eventPlayer, true),
+        raycastHitPosition(origin, origin + backwardOffset, null, eventPlayer, true),
         null, eventPlayer, true
     ))[0]
+
+
+macro hmCameraLookTarget():
+    # ZSM_RE_alt_3P_camera: reuse the wall-clipped position within each live look-target evaluation.
+    [wallClippedCameraPosition(HM_CAMERA_OFFSET)].map(lambda cameraPosition: cameraPosition + directionTowards(
+        cameraPosition,
+        eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() / eventPlayer.hmCameraAimInv
+    ) * 25)[0]
 
 
 rule "UPDATE THIRD-PERSON CAMERA":
@@ -43,27 +55,11 @@ rule "UPDATE THIRD-PERSON CAMERA":
     if not isPlayerCameraRunning():
         eventPlayer.stopCamera()
     else:
-        if eventPlayer.cameraMode == CameraMode.HM:
-            # ZSM_RE_alt_3P_camera: reuse the wall-clipped position within each live look-target evaluation.
-            eventPlayer.startCamera(
-                hmCameraPosition(),
-                [hmCameraPosition()].map(lambda cameraPosition: cameraPosition + directionTowards(
-                    cameraPosition,
-                    eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() / eventPlayer.hmCameraAimInv
-                ) * 25)[0],
-                100
-            )
-        else:
-            # ZSMM-remixed: preserve both nested wall rays and the fast tracking speed.
-            eventPlayer.startCamera(
-                [CAMERA_ORIGIN].map(lambda origin: raycastHitPosition(
-                    origin,
-                    raycastHitPosition(origin, origin + eventPlayer.getFacingDirection() * (-3 * eventPlayer.sizeScale), null, eventPlayer, true),
-                    null, eventPlayer, true
-                ))[0],
-                eventPlayer + eventPlayer.getFacingDirection() * 100,
-                100
-            )
+        eventPlayer.startCamera(
+            wallClippedCameraPosition(HM_CAMERA_OFFSET if START_CAMERA_AS_HM else STANDARD_CAMERA_OFFSET),
+            hmCameraLookTarget() if START_CAMERA_AS_HM else eventPlayer + eventPlayer.getFacingDirection() * 100,
+            100
+        )
 
     # Recheck after the next tick in case inputs change before the condition ever reads false.
     wait()
