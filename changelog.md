@@ -15,6 +15,8 @@
 
 #### Buffs
 
+- Vital Charge now gains 1 energy per 2.6 HP healed, including health packs, down from 2.7 HP.
+
 - Survivor Widowmaker now deals 110% of base damage, up from 94%.
 - Telekinesis's push cooldown is now 13 seconds, down from 14.
 - Telekinesis now extends quick melee reach to 5× its normal range, up from 3×.
