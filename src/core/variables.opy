@@ -9,7 +9,7 @@
 
 # Shared Grapnel/Wrestler targeting geometry.
 #!define augmentGrapnelCenter(player) ((player.getPosition() + player.getEyePosition()) * 0.5)
-# Native offensive + defensive assist count for Overcharge's earned-energy formula.
+# Native offensive + defensive assist count for Vital Charge's earned-energy formula.
 #!define earnedAssists(player) (player.getStatistic(Stat.OFFENSIVE_ASSISTS) + player.getStatistic(Stat.DEFENSIVE_ASSISTS))
 
 # Icon tables, indexed by their corresponding selection ID.
@@ -48,7 +48,7 @@ globalvar tmp3  # Fourth synchronous scratch value, including barricade impulse 
 # Synchronous inputs to selectBotTarget(). An empty candidate list requests fresh checks.
 #!define botTargetProbeCandidates tmp2
 #!define botTargetProbeVisible tmp3
-# applyHitEnhancements inputs for Pyrotechnic and Overcharge.
+# applyHitEnhancements inputs for Pyrotechnic and Vital Charge.
 # tmp2 is health before scripted Damage, then actual health removed in the macro.
 # Native callers supply eventDamage directly; the handler accepts positive damage.
 # The handler preserves tmp0/tmp1; consume before waits/async calls.
@@ -693,10 +693,10 @@ playervar actorTeamSlot22  # Boss gas positions on Team 2 or enhancement state o
 # Bulking Season: each credited elimination (kill/damage participation) adds one stack. Death applies BULKING_SEASON_DEATH_LOSS_PCT and rounds remaining stacks down.
 # Exclusive primary enhancement, owned by this human; safe alongside all independent Augments.
 #!define enhancementBulkStacks actorTeamSlot22
-# Overcharge: unspent energy (1 per OVERCHARGE_HEAL_ENERGY_DIVISOR HP healed, plus energy from assists), independent of an armed burst.
+# Vital Charge: unspent energy (1 per VITAL_CHARGE_HEAL_ENERGY_DIVISOR HP healed, plus energy from assists), independent of an armed burst.
 # Exclusive primary enhancement; its selected human owns the native-stat earnings,
 # charge spending and persistent balance; never write it on an enemy target.
-#!define enhancementCapacitorEnergy actorTeamSlot22
+#!define vitalChargeEnergy actorTeamSlot22
 # Bolt Strike: absolute cooldown deadline, retained across deaths and hero switches.
 #!define enhancementBoltReadyAt actorTeamSlot22
 # Auspex: absolute cooldown deadline with the same lifetime as Bolt Strike.
@@ -718,8 +718,8 @@ playervar actorTeamSlot23  # Team 2: botGasRadiusList; Team 1: enhancementStateS
 # Wrestler: absolute pull cooldown deadline, retained across deaths/hero changes.
 # Exclusive primary enhancement, human-owned; independent of carry and Augments.
 #!define enhancementPullReadyAt actorTeamSlot23
-# Overcharge: energy spent on the armed/active burst, retained across damage events and HUD reevaluation.
-#!define enhancementCapacitorCharge actorTeamSlot23
+# Vital Charge: energy spent on the armed/active burst, retained across damage events and HUD reevaluation.
+#!define vitalChargeArmedDamage actorTeamSlot23
 # Bulking Season: persistent size/pitch toggle on its human; false means stacked
 # size (default), true means native size/pitch. Exclusive primary enhancement;
 # no chase or asynchronous writer; retained across deaths and hero switches.
@@ -741,9 +741,9 @@ playervar actorTeamSlot24  # Team 2: botSpawnWaypoint; Team 1: enhancementStateS
 # unconditional cleanup wait; departure cleanup also destroys it. No spawn reset.
 # Beam endpoints are snapshots, so the global target scratch is never captured.
 #!define enhancementAttackBeamEntity actorTeamSlot24
-# Overcharge: absolute burst deadline; zero means armed but waiting for its first hit.
+# Vital Charge: absolute burst deadline; zero means armed but waiting for its first hit.
 # Set once by the first hit, read by later hits, cleared with the charge on expiry/death.
-#!define enhancementCapacitorDeadline actorTeamSlot24
+#!define vitalChargeBurstDeadline actorTeamSlot24
 # Full battery reuse cooldown used for progress scaling (10 seconds).
 #!define enhancementBatteryReuseDuration actorTeamSlot24
 # Current P.U.P. enemy target; null while idle.
@@ -760,9 +760,9 @@ playervar actorTeamSlot25  # Team 2: botCandidateTarget; Team 1: enhancementStat
 # Default zero allows the first grab; retained across death/hero changes.
 # Exclusive primary enhancement; no wait/chase/HUD owns this slot on Wrestler.
 #!define enhancementGrabReadyAt actorTeamSlot25
-# Overcharge: last credited energy total from native Healing Dealt and assists.
+# Vital Charge: last credited energy total from native Healing Dealt and assists.
 # Exclusive primary enhancement; retained across death/hero changes, no wait/chase/HUD ownership.
-#!define enhancementCapacitorStatsSnapshot actorTeamSlot25
+#!define vitalChargeStatsSnapshot actorTeamSlot25
 # Battery remaining placement cooldown.
 #!define enhancementBatteryPlacementCooldown actorTeamSlot25
 # P.U.P. freezing aura is visible.

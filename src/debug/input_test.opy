@@ -10,7 +10,7 @@
 # still rely on the hero, targets and combat events during the test.
 macro DEBUG_BUTTON_CASES = [
     # Double Crouch exercises Hybrid, Bulking, Wrestler pull, Bolt Strike,
-    # Engineer armor, Auspex Scan and Overcharge.
+    # Engineer armor, Auspex Scan and Vital Charge.
     ["Crouch (double tap)", DEBUG_BUTTON_PULSE, true, Button.CROUCH],
     # Double Jump activates Dash or Highrise.
     ["Jump (double tap)", DEBUG_BUTTON_PULSE, true, Button.JUMP],

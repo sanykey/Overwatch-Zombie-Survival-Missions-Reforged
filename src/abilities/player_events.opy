@@ -9,8 +9,8 @@ def applyHitEnhancements():
         return
     if eventPlayer.enhancementId == Enhancement.PYROTECHNIC:
         applyPyrotechnicHitMacro(enhancementHitVictim)
-    elif eventPlayer.enhancementId == Enhancement.OVERCHARGE:
-        applyOverchargeHitMacro(enhancementHitVictim)
+    elif eventPlayer.enhancementId == Enhancement.VITAL_CHARGE:
+        applyVitalChargeHitMacro(enhancementHitVictim)
 
 
 def applyDamageReceivedModifier():
@@ -130,8 +130,8 @@ rule "PLAYER DEALT DAMAGE":
 
     if eventPlayer.enhancementId == Enhancement.PYROTECHNIC:
         applyPyrotechnicHitMacro(victim)
-    elif eventPlayer.enhancementId == Enhancement.OVERCHARGE:
-        applyOverchargeHitMacro(victim)
+    elif eventPlayer.enhancementId == Enhancement.VITAL_CHARGE:
+        applyVitalChargeHitMacro(victim)
 
 
 rule "AUSPEX MARK CLEARS ON DEATH":
@@ -150,7 +150,7 @@ rule "PLAYER PICKS UP HEALTH PACK":
     # Event eligibility stays synchronous; WORKSHOP_NATIVE_UI_CORRUPTION.md.
     if (eventWasHealthPack == true):
         eventPlayer.startHealingOverTime(null, 5, 20)
-        creditOverchargeHealthPackMacro()
+        creditVitalChargeHealthPackMacro()
         # Keep discovered packs for the normal cure indicators.
         if healthpackPositionList.all(lambda x: distance(x, eventPlayer) > 5):
             healthpackPositionList.append(eventPlayer.getPosition())

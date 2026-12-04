@@ -10,7 +10,7 @@ subroutine applyBulkingSeasonStats
 #!include "enhancement_born_to_battle.opy"
 #!include "enhancement_bulking_season.opy"
 #!include "enhancement_brain_killer.opy"
-#!include "enhancement_overcharge.opy"
+#!include "enhancement_vital_charge.opy"
 #!include "enhancement_bolt_strike.opy"
 #!include "enhancement_plague_doctor.opy"
 
@@ -53,8 +53,8 @@ rule "ENHANCEMENT DOUBLE CROUCH":
         transferEngineerArmor()
     elif eventPlayer.enhancementId == Enhancement.AUSPEX_SCAN:
         useAuspexScan()
-    elif eventPlayer.enhancementId == Enhancement.OVERCHARGE:
-        armOvercharge()
+    elif eventPlayer.enhancementId == Enhancement.VITAL_CHARGE:
+        armVitalCharge()
     elif eventPlayer.enhancementId == Enhancement.ZOMBIE_HYBRID:
         useZombieHybridExplosion()
     elif eventPlayer.enhancementId == Enhancement.BULKING_SEASON:
@@ -68,10 +68,10 @@ rule "ENHANCEMENT DOUBLE CROUCH":
 macro initializePlayerEnhancement():
     if eventPlayer.enhancementId == Enhancement.NO_PREFERENCE:
         # No preference and late-join zero state roll once for the current hero.
-        # Hybrid/Bulking Season are tank-only and Plague Doctor/Overcharge are support-only.
+        # Hybrid/Bulking Season are tank-only and Plague Doctor/Vital Charge are support-only.
         eventPlayer.enhancementId = random.randint(
             Enhancement.ZOMBIE_HYBRID if eventPlayer.getHero() in getTankHeroes() else Enhancement.BRAIN_KILLER,
-            Enhancement.OVERCHARGE if eventPlayer.getHero() in getSupportHeroes() else Enhancement.AUSPEX_SCAN
+            Enhancement.VITAL_CHARGE if eventPlayer.getHero() in getSupportHeroes() else Enhancement.AUSPEX_SCAN
         )
     #Zombie Hybrid
     if eventPlayer.enhancementId == Enhancement.ZOMBIE_HYBRID:
@@ -88,8 +88,8 @@ macro initializePlayerEnhancement():
         case Enhancement.PLAGUE_DOCTOR:
             initializePlagueDoctorMacro()
             break
-        case Enhancement.OVERCHARGE:
-            initializeOverchargeMacro()
+        case Enhancement.VITAL_CHARGE:
+            initializeVitalChargeMacro()
             break
         case Enhancement.BULKING_SEASON:
             initializeBulkingSeasonMacro()

@@ -675,7 +675,7 @@ subroutines
 	97: startPupDefaultChase
 	98: resetPupColorAndBeam
 	99: applyBulkingSeasonStats
-	100: refreshOverchargeEnergy
+	100: refreshVitalChargeEnergy
 	101: clearAuspexMark
 	102: extendAugmentMelee
 	103: checkGrapnelCaster
@@ -2409,7 +2409,7 @@ rule("VARIABLE ASSIGNMENT")
 		Global.horizontalMaskConst = Left + Forward;
 		Global.enhancementNameListConst = String Split(Custom String(
 			"No Preference0Zombie Hybrid0Bulking Season0Brain Killer0Pyrotechnic0Born to Battle0Charge Battery0P.U.P.0Wrestler0Bolt Strike{0}",
-			Custom String("0Engineer0Auspex Scan0Plague Doctor0Overcharge")), First Of(Null));
+			Custom String("0Engineer0Auspex Scan0Plague Doctor0Vital Charge")), First Of(Null));
 		Global.augmentNameListConst = String Split(Custom String(
 			"No Preference0Kevlar0Dash0Highrise0Telekinesis0Ammo Pack0Grapnel Launcher0Laser Barricade0Scavenger0Survivalist0Hitchhiker"),
 			First Of(Null));
@@ -10809,7 +10809,7 @@ rule("powerUpUsage")
 			Event Player.actorTeamSlot6 = Total Time Elapsed + 30;
 			Play Effect(All Players(All Teams), Good Explosion, Color(Yellow), Event Player.actorTeamSlot15, 10);
 			Play Effect(All Players(All Teams), Buff Impact Sound, Color(Blue), Event Player.actorTeamSlot15, 50);
-			"Beacon adds 50 percentage points to permanent Plague Doctor / Overcharge bonuses."
+			"Beacon adds 50 percentage points to permanent Plague Doctor / Vital Charge bonuses."
 			Set Healing Dealt(Event Player, Event Player.enhancementId == 12 ? 185 : (Event Player.enhancementId == 13 ? 165 : 150));
 			Start Rule(healBeacon, Do Nothing);
 		Else;
@@ -11147,7 +11147,7 @@ rule("applyBulkingSeasonStats")
 	}
 }
 
-rule("OVERCHARGE STORES HEALING AND ASSISTS")
+rule("VITAL CHARGE STORES HEALING AND ASSISTS")
 {
 	event
 	{
@@ -11165,17 +11165,17 @@ rule("OVERCHARGE STORES HEALING AND ASSISTS")
 	actions
 	{
 		Wait(0.500, Abort When False);
-		Call Subroutine(refreshOverchargeEnergy);
+		Call Subroutine(refreshVitalChargeEnergy);
 		Loop;
 	}
 }
 
-rule("refreshOverchargeEnergy")
+rule("refreshVitalChargeEnergy")
 {
 	event
 	{
 		Subroutine;
-		refreshOverchargeEnergy;
+		refreshVitalChargeEnergy;
 	}
 
 	actions
@@ -11191,7 +11191,7 @@ rule("refreshOverchargeEnergy")
 	}
 }
 
-rule("OVERCHARGE CLEARS CHARGE")
+rule("VITAL CHARGE CLEARS BURST")
 {
 	event
 	{
@@ -11776,7 +11776,7 @@ rule("ENHANCEMENT DOUBLE CROUCH")
 		Else If(Event Player.enhancementId == 13);
 			Abort If(Event Player.actorTeamSlot23 != Null);
 			"Spend from the current balance even between background samples."
-			Call Subroutine(refreshOverchargeEnergy);
+			Call Subroutine(refreshVitalChargeEnergy);
 			Abort If(Event Player.actorTeamSlot22 <= Null);
 			Event Player.actorTeamSlot23 = Min(Event Player.actorTeamSlot22, 100);
 			Event Player.actorTeamSlot22 -= Event Player.actorTeamSlot23;
@@ -12897,7 +12897,7 @@ rule("PLAYER ENHANCEMENT AND AUGMENT INITIALIZATION")
 	{
 		"Initialize the enhancement before the augment's health-readiness wait."
 		Skip If(Event Player.enhancementId != Null, True);
-		"No preference and late-join zero state roll once for the current hero.\nHybrid/Bulking Season are tank-only and Plague Doctor/Overcharge are support-only."
+		"No preference and late-join zero state roll once for the current hero.\nHybrid/Bulking Season are tank-only and Plague Doctor/Vital Charge are support-only."
 		Event Player.enhancementId = Random Integer(Array Contains(All Tank Heroes, Hero Of(Event Player)) ? 1 : 3, Array Contains(
 			All Support Heroes, Hero Of(Event Player)) ? 13 : 11);
 		"Initialize the enhancement before the augment's health-readiness wait."

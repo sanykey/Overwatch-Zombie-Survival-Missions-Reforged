@@ -557,7 +557,7 @@ subroutine resetBattleAbilityCharge 96
 subroutine startPupDefaultChase 97
 subroutine resetPupColorAndBeam 98
 subroutine applyBulkingSeasonStats 99
-subroutine refreshOverchargeEnergy 100
+subroutine refreshVitalChargeEnergy 100
 subroutine clearAuspexMark 101
 subroutine extendAugmentMelee 102
 subroutine checkGrapnelCaster 103
@@ -1643,7 +1643,7 @@ rule "VARIABLE ASSIGNMENT":
     augmentIconListConst = [iconString(Icon.QUESTION_MARK), "{0}TX C0000000004F73E>".format(__holygrail___), iconString(Icon.ARROW_RIGHT), iconString(Icon.ARROW_UP), abilityIconString(Hero.DOOMFIST, Button.SECONDARY_FIRE), "{0}TX C0000000004F73A>".format(__holygrail___), iconString(Icon.DIZZY), iconString(Icon.DIAMOND), iconString(Icon.RECYCLE), iconString(Icon.ASTERISK), iconString(Icon.FLAG)]
     enhancementIconListConst = [iconString(Icon.QUESTION_MARK), iconString(Icon.POISON), "{0}TX C0000000002A9ED>".format(__holygrail___), iconString(Icon.SKULL), iconString(Icon.FIRE), "{0}TX C000000000039D7>".format(__holygrail___), iconString(Icon.SPIRAL), iconString(Icon.HAPPY), iconString(Icon.TRASHCAN), iconString(Icon.BOLT), "{0}TX C0000000005FA7F>".format(__holygrail___), iconString(Icon.EYE), iconString(Icon.PLUS), iconString(Icon.MOON)]
     horizontalMaskConst = Vector.LEFT + Vector.FORWARD
-    enhancementNameListConst = "No Preference0Zombie Hybrid0Bulking Season0Brain Killer0Pyrotechnic0Born to Battle0Charge Battery0P.U.P.0Wrestler0Bolt Strike{0}".format("0Engineer0Auspex Scan0Plague Doctor0Overcharge").split(null[0])
+    enhancementNameListConst = "No Preference0Zombie Hybrid0Bulking Season0Brain Killer0Pyrotechnic0Born to Battle0Charge Battery0P.U.P.0Wrestler0Bolt Strike{0}".format("0Engineer0Auspex Scan0Plague Doctor0Vital Charge").split(null[0])
     augmentNameListConst = "No Preference0Kevlar0Dash0Highrise0Telekinesis0Ammo Pack0Grapnel Launcher0Laser Barricade0Scavenger0Survivalist0Hitchhiker".split(null[0])
     challengeNameListConst = "No Preference0None0Swarm Shootout0Random Abilities0Insanity0Pandora's Box".split(null[0])
     zombieModeNameListConst = "No Preference0All Zombies0Classic ZSMM0New Blood0What'll it be?0Zombie Shuffle0Dinner Rush!0Ham N' Hammer!".split(null[0])
@@ -6896,7 +6896,7 @@ def powerUpUsage():
         eventPlayer.actorTeamSlot6 = getTotalTimeElapsed() + 30
         playEffect(getAllPlayers(), DynamicEffect.GOOD_EXPLOSION, Color.YELLOW, eventPlayer.actorTeamSlot15, 10)
         playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, Color.BLUE, eventPlayer.actorTeamSlot15, 50)
-        #Beacon adds 50 percentage points to permanent Plague Doctor / Overcharge bonuses.
+        #Beacon adds 50 percentage points to permanent Plague Doctor / Vital Charge bonuses.
         eventPlayer.setHealingDealt(185 if eventPlayer.enhancementId == 12 else 165 if eventPlayer.enhancementId == 13 else 150)
         startRule(healBeacon, StartRuleBehavior.NOOP)
     else:
@@ -7079,19 +7079,19 @@ def applyBulkingSeasonStats():
     eventPlayer.startModifyingVoicelinePitch((4 - eventPlayer.sizeScale) / 3, false)
 
 
-rule "OVERCHARGE STORES HEALING AND ASSISTS":
+rule "VITAL CHARGE STORES HEALING AND ASSISTS":
     @Event eachPlayer
     @Team 1
     #Native UI workaround: retain one phase/ID Condition; WORKSHOP_NATIVE_UI_CORRUPTION.md.
     @Condition (isGameplayActive and eventPlayer.enhancementId == 13) == 1
     
     wait(0.5, Wait.ABORT_WHEN_FALSE)
-    refreshOverchargeEnergy()
+    refreshVitalChargeEnergy()
     loop()
 
 
-def refreshOverchargeEnergy():
-    @Name "refreshOverchargeEnergy"
+def refreshVitalChargeEnergy():
+    @Name "refreshVitalChargeEnergy"
     
     #Sample native Healing Dealt and assists together. tmp0 is synchronous scratch.
     tmp0 = eventPlayer.getStatistic(Stat.HEALING_DEALT) / 2.7 + (10 * (eventPlayer.getStatistic(Stat.OFFENSIVE_ASSISTS) + eventPlayer.getStatistic(Stat.DEFENSIVE_ASSISTS)))
@@ -7101,7 +7101,7 @@ def refreshOverchargeEnergy():
         eventPlayer.actorTeamSlot25 = tmp0
 
 
-rule "OVERCHARGE CLEARS CHARGE":
+rule "VITAL CHARGE CLEARS BURST":
     @Event eachPlayer
     @Team 1
     @Condition eventPlayer.actorTeamSlot23 > null
@@ -7506,7 +7506,7 @@ rule "ENHANCEMENT DOUBLE CROUCH":
     elif eventPlayer.enhancementId == 13:
         __abortIf__(eventPlayer.actorTeamSlot23 != null)
         #Spend from the current balance even between background samples.
-        refreshOverchargeEnergy()
+        refreshVitalChargeEnergy()
         __abortIf__(eventPlayer.actorTeamSlot22 <= null)
         eventPlayer.actorTeamSlot23 = min(eventPlayer.actorTeamSlot22, 100)
         eventPlayer.actorTeamSlot22 -= eventPlayer.actorTeamSlot23
@@ -8240,7 +8240,7 @@ rule "PLAYER ENHANCEMENT AND AUGMENT INITIALIZATION":
     #Initialize the enhancement before the augment's health-readiness wait.
     __skipIf__(eventPlayer.enhancementId != null, true)
     #No preference and late-join zero state roll once for the current hero.
-    #Hybrid/Bulking Season are tank-only and Plague Doctor/Overcharge are support-only.
+    #Hybrid/Bulking Season are tank-only and Plague Doctor/Vital Charge are support-only.
     eventPlayer.enhancementId = random.randint(1 if eventPlayer.getHero() in getTankHeroes() else 3, 13 if eventPlayer.getHero() in getSupportHeroes() else 11)
     #Initialize the enhancement before the augment's health-readiness wait.
     if eventPlayer.enhancementId == 1:

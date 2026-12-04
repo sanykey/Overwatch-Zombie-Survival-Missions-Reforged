@@ -24,8 +24,8 @@ rule "[debug] snky buffs":
     if eventPlayer.enhancementId == Enhancement.BULKING_SEASON:
         eventPlayer.enhancementBulkStacks = 300
         applyBulkingSeasonStats()
-    elif eventPlayer.enhancementId == Enhancement.OVERCHARGE:
-        eventPlayer.enhancementCapacitorEnergy = 1000
+    elif eventPlayer.enhancementId == Enhancement.VITAL_CHARGE:
+        eventPlayer.vitalChargeEnergy = 1000
 
     # wait(0.5, Wait.ABORT_WHEN_FALSE)
     # if ruleCondition:

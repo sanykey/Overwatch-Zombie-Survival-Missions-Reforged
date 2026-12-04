@@ -202,7 +202,7 @@ Event/Team/Hero остаются прежними. Native event запускае
 |---|---|---|
 | [player_events.opy](../src/abilities/player_events.opy) | `PLAYER STARTS ULTIMATE` | Фаза и ID Charge Battery или Ammo Pack |
 | [enhancement_charge_battery.opy](../src/abilities/enhancement_charge_battery.opy) | `[CHARGE_BATTERY] USAGE AND COOLDOWNS` | Пара phase/ID |
-| [enhancement_overcharge.opy](../src/abilities/enhancement_overcharge.opy) | `OVERCHARGE STORES HEALING AND ASSISTS` | Пара phase/ID |
+| [enhancement_vital_charge.opy](../src/abilities/enhancement_vital_charge.opy) | `VITAL CHARGE STORES HEALING AND ASSISTS` | Пара phase/ID |
 | [enhancement_engineer.opy](../src/abilities/enhancement_engineer.opy) | `ENGINEER SCRAP INCOME` | Пара phase/ID |
 | enhancement_engineer.opy | `ENGINEER TURRET DEPLOY` | Пара phase/ID |
 | [augments.opy](../src/abilities/augments.opy) | `DOUBLE TAP JUMP (DASH / HIGHRISE)` | Пара phase/ID |

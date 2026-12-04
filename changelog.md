@@ -7,6 +7,10 @@
 - Reload + Crouch + Jump cycles through first-person, standard third-person, and the new 3P HM camera. A small message confirms the selected mode.
 - Removed the Glacial zombie mutation, including its freeze on hit and freezing death burst.
 
+### Fixes
+
+- The support enhancement that turns healing and assists into bonus damage is now called **Vital Charge**.
+
 ### Balance
 
 #### Buffs
@@ -99,7 +103,7 @@
 - **Buff** — Zombie deaths now grant Engineer scrap and can trigger Scavenger powerups from up to 20 meters away, up from 15.
 - **Buff** — Auspex Scan now increases damage taken by minibosses by 40%, up from 20%.
 - **Buff** — Charge Battery now grants 8 seconds of No Cooldowns at ultimate start, up from 7.
-- **Buff** — Overcharge now gains 1 energy per 2.7 HP healed, including health packs, down from 3 HP.
+- **Buff** — Vital Charge now gains 1 energy per 2.7 HP healed, including health packs, down from 3 HP.
 - **Buff** — Plague Doctor now grants +50% healing, up from +40%. The total bonus on infected targets is now +87.5%, up from +75%.
 - **Nerf** — Born to Battle grants the first ability reset on a final blow. Earn the second with three more final blows before spending the first. Spending a reset clears any partial progress toward the second.
 - **Nerf** — Wrestler no longer reduces damage taken while holding a zombie.

@@ -33,7 +33,7 @@ enum ZombieMode:
 
 # Enhancement IDs index enhancementOptionList and the start-menu tables.
 # Zero means no preference; initialization rolls a role-eligible real ID.
-# Tank-only Hybrid/Bulking Season start the random range; support-only Plague Doctor/Overcharge end it.
+# Tank-only Hybrid/Bulking Season start the random range; support-only Plague Doctor/Vital Charge end it.
 # Keep every indexed menu/HUD/icon table in this same order.
 enum Enhancement:
     NO_PREFERENCE = 0,
@@ -49,7 +49,7 @@ enum Enhancement:
     ENGINEER = 10,
     AUSPEX_SCAN = 11,
     PLAGUE_DOCTOR = 12,
-    OVERCHARGE = 13,
+    VITAL_CHARGE = 13,
 
 # Wrestler holds until Knocked Down ends; manual throws request release.
 enum WrestlerCarryState:
@@ -184,4 +184,4 @@ enum EnhancementIcon:
     BOLT_STRIKE = iconString(Icon.BOLT),
     ENGINEER = "<TX C0000000005FA7F>",
     PLAGUE_DOCTOR = iconString(Icon.PLUS),
-    OVERCHARGE = iconString(Icon.MOON),
+    VITAL_CHARGE = iconString(Icon.MOON),

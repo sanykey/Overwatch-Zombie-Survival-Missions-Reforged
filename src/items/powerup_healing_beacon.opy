@@ -6,8 +6,8 @@ macro useHealingBeaconPowerUp():
     eventPlayer.powerUpHealBeaconEndsAt = getTotalTimeElapsed() + 30
     playEffect(getAllPlayers(), DynamicEffect.GOOD_EXPLOSION, Color.YELLOW, eventPlayer.powerUpHealBeaconPosition, 10)
     playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, Color.BLUE, eventPlayer.powerUpHealBeaconPosition, 50)
-    # Beacon adds 50 percentage points to permanent Plague Doctor / Overcharge bonuses.
-    eventPlayer.setHealingDealt(150 + PLAGUE_DOCTOR_HEAL_BONUS_PCT if eventPlayer.enhancementId == Enhancement.PLAGUE_DOCTOR else 150 + OVERCHARGE_HEAL_BONUS_PCT if eventPlayer.enhancementId == Enhancement.OVERCHARGE else 150)
+    # Beacon adds 50 percentage points to permanent Plague Doctor / Vital Charge bonuses.
+    eventPlayer.setHealingDealt(150 + PLAGUE_DOCTOR_HEAL_BONUS_PCT if eventPlayer.enhancementId == Enhancement.PLAGUE_DOCTOR else 150 + VITAL_CHARGE_HEAL_BONUS_PCT if eventPlayer.enhancementId == Enhancement.VITAL_CHARGE else 150)
     startRule(healBeacon, StartRuleBehavior.NOOP)
 
 
@@ -30,5 +30,5 @@ def healBeacon():
     destroyEffect(eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.HEAL_BEACON_RING])
     destroyHudText(eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.HEAL_BEACON_HUD])
     destroyEffect(eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.HEAL_BEACON_AURA])
-    eventPlayer.setHealingDealt(100 + PLAGUE_DOCTOR_HEAL_BONUS_PCT if eventPlayer.enhancementId == Enhancement.PLAGUE_DOCTOR else 100 + OVERCHARGE_HEAL_BONUS_PCT if eventPlayer.enhancementId == Enhancement.OVERCHARGE else 100)
+    eventPlayer.setHealingDealt(100 + PLAGUE_DOCTOR_HEAL_BONUS_PCT if eventPlayer.enhancementId == Enhancement.PLAGUE_DOCTOR else 100 + VITAL_CHARGE_HEAL_BONUS_PCT if eventPlayer.enhancementId == Enhancement.VITAL_CHARGE else 100)
     eventPlayer.powerUpHealBeaconPosition = 0
