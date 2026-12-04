@@ -91,8 +91,10 @@ def pushZombiesInAimCone():
         playAugmentPushRing()
     for conePushTargetIndex in range(len(conePushTargets)):
         conePushTarget = conePushTargets[conePushTargetIndex]
-        conePushTarget.applyImpulse(directionFromAngles(eventPlayer.conePushSource.getHorizontalFacingAngle(), -15), ZOMBIE_CONE_PUSH_IMPULSE * conePushTarget.botKnockbackScale, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
-        conePushTarget.setEnvironmentalKillCreditor(eventPlayer.conePushSource)
+        # Telekinesis still damages objective bosses. Wrestler keeps its existing push.
+        if conePushTarget not in bossStateList or eventPlayer.conePushSource != eventPlayer:
+            conePushTarget.applyImpulse(directionFromAngles(eventPlayer.conePushSource.getHorizontalFacingAngle(), -15), ZOMBIE_CONE_PUSH_IMPULSE * conePushTarget.botKnockbackScale, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
+            conePushTarget.setEnvironmentalKillCreditor(eventPlayer.conePushSource)
         if eventPlayer.conePushSource == eventPlayer:
             damageWithEnhancements(ZOMBIE_CONE_PUSH_DAMAGE, conePushTarget)
         else:
