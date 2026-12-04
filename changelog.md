@@ -8,6 +8,7 @@
 
 ### Balance
 
+- Survivor tanks now deal 80% of base damage, down from 86%.
 - Survivor Widowmaker now deals 110% of base damage, up from 94%.
 
 ## 4.0 - 2026-12-03
