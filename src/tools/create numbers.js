@@ -129,9 +129,14 @@ const ammoPackMagazines = {
   WIDOWMAKER: 35, WINSTON: 120, WRECKING_BALL: 80, WUYANG: 20, ZARYA: 100, ZENYATTA: 25,
 };
 const ammoPackCapacityMultiplier = 2;
+// Keep the full zombie roster as the prefix so Workshop can recover its original order with one slice.
+const heroCatalog = [
+  ...zombieSpawnHeroes,
+  ...Object.keys(ammoPackMagazines).filter(hero => ammoPackMagazines[hero] > 0 && !zombieSpawnHeroes.includes(hero)),
+];
 numbers.push({
   offset: "NL_AMMO_PACK_OFFSET",
-  list: [0, ...Object.values(ammoPackMagazines).map(capacity => capacity * ammoPackCapacityMultiplier)],
+  list: [0, ...heroCatalog.map(hero => (ammoPackMagazines[hero] ?? 0) * ammoPackCapacityMultiplier)],
 });
 
 // Each column follows zombieSpawnHeroes. Sombra uses Anran as a baseline;
@@ -248,8 +253,7 @@ numbers.forEach(group => {
 // Workshop caps a single array at 1000 entries, including the decoded tables.
 if (numberIndex > 1000) throw new Error(`The shared numeric table has ${numberIndex} entries (Workshop limit: 1000)`);
 
-result += `  #!define ZOMBIE_SPAWN_HEROES [${zombieSpawnHeroes.map(hero => "Hero." + hero).join(", ")}]\n`;
-result += `  #!define AMMO_PACK_HEROES [${Object.keys(ammoPackMagazines).map(hero => "Hero." + hero).join(", ")}]\n`;
+result += `  #!define HERO_CATALOG [${heroCatalog.map(hero => "Hero." + hero).join(", ")}]\n`;
 result += `  #!define AMMO_PACK_CAPACITY_MULTIPLIER ${ammoPackCapacityMultiplier}\n`;
 result += `  #!define ZOMBIE_SPAWN_HERO_COUNT ${zombieSpawnHeroes.length}\n`;
 result += `  #!define NL_SPAWN_MODE_OFFSETS [${spawnModeOffsets.join(", ")}]\n`;

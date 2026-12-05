@@ -263,8 +263,8 @@ def determineZombieMode():
 def setZombieMode():
     @Name "setZombieMode"
     
-    #Bot available hero list
-    botHeroList = ZOMBIE_SPAWN_HEROES
+    # Keep the zombie prefix aligned with spawn weights and difficulty tables.
+    botHeroList = heroCatalogConst.slice(0, ZOMBIE_SPAWN_HERO_COUNT)
     #Zombie types without a boss variation
     bossesExcludedHeroList = numbersList.slice(NL_BOSS_EXCLUDED_HERO_OFFSET, NL_BOSS_EXCLUDED_HERO_LEN).map(lambda index: botHeroList[index])
     botSpawnRateList = numbersList.slice(NL_SPAWN_MODE_OFFSETS[zombieSetting], ZOMBIE_SPAWN_HERO_COUNT)

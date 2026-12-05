@@ -7,8 +7,8 @@ globalvar numbersList = compressed([ # Shared compressed numeric lookup data for
     createNumbers()
 ])
 
-# Fixed Ammo Pack roster in the same order as the compressed magazine table.
-globalvar ammoPackHeroListConst = AMMO_PACK_HEROES
+# The zombie roster is the prefix. Ammo Pack capacities follow the full catalog after a leading zero.
+globalvar heroCatalogConst = HERO_CATALOG
 
 # The shared palette starts with the Augment colors in ID order.
 globalvar augmentColorListConst = SHARED_COLOR_PALETTE

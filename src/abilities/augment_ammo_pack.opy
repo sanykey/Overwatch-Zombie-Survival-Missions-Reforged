@@ -4,7 +4,7 @@ subroutine refillAmmoPack
 
 macro ammoPackCapacity():
     # An unlisted hero has index -1 and uses the leading zero.
-    numbersList[(NL_AMMO_PACK_OFFSET + 1) + ammoPackHeroListConst.index(eventPlayer.getHero())]
+    numbersList[(NL_AMMO_PACK_OFFSET + 1) + heroCatalogConst.index(eventPlayer.getHero())]
 
 macro ammoPackClip():
     # Kunai and Thorn Volley use the second clip.
