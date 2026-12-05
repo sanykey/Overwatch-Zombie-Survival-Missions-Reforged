@@ -3,7 +3,7 @@
 
 macro useUltimateChargerPowerUp():
     eventPlayer.powerUpUltimateEndsAt = getTotalTimeElapsed() + 20
-    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, Color.RED, eventPlayer.getPosition(), 50)
+    playPowerUpBuffSound()
     startRule(ultimateCharger, StartRuleBehavior.NOOP)
 
 

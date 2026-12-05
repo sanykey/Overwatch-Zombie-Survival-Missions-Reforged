@@ -5,7 +5,7 @@ macro useHealingBeaconPowerUp():
     eventPlayer.powerUpHealBeaconPosition = eventPlayer.getPosition()
     eventPlayer.powerUpHealBeaconEndsAt = getTotalTimeElapsed() + 30
     playEffect(getAllPlayers(), DynamicEffect.GOOD_EXPLOSION, Color.YELLOW, eventPlayer.powerUpHealBeaconPosition, 10)
-    playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, Color.BLUE, eventPlayer.powerUpHealBeaconPosition, 50)
+    playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, null, eventPlayer.powerUpHealBeaconPosition, 50)
     # Beacon adds 50 percentage points to permanent Plague Doctor / Vital Charge bonuses.
     eventPlayer.setHealingDealt(150 + PLAGUE_DOCTOR_HEAL_BONUS_PCT if eventPlayer.enhancementId == Enhancement.PLAGUE_DOCTOR else 150 + VITAL_CHARGE_HEAL_BONUS_PCT if eventPlayer.enhancementId == Enhancement.VITAL_CHARGE else 150)
     startRule(healBeacon, StartRuleBehavior.NOOP)

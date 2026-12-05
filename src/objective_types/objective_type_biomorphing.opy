@@ -132,7 +132,7 @@ rule "BIOWASTE IS PICKED UP":
     del biomorphingResourceTextIdList[biowastePickupIndex]
     eventPlayer.biomorphingResourceAmount = BIOMORPHING_RESOURCE_AMOUNT
     smallMessage(eventPlayer, "  Go to the deposit area!")
-    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, Color.WHITE, eventPlayer.getPosition(), 50)
+    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 50)
     playEffect(getAllPlayers(), DynamicEffect.GOOD_EXPLOSION, Color.WHITE, eventPlayer.getPosition(), 2)
 
 
@@ -172,7 +172,7 @@ rule "PLAYER DELIVERS RESOURCE VALUE":
     if ruleCondition:
         loop()
     if eventPlayer.biomorphingResourceAmount <= 0:
-        playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, Color.WHITE, eventPlayer.getPosition(), 75)
+        playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, null, eventPlayer.getPosition(), 75)
         playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.WHITE, eventPlayer.getPosition() + offsetUpQuarterConst, 8)
         smallMessage(eventPlayer, "  Biowaste deposited!")
     objectivePlayerList.remove(eventPlayer)

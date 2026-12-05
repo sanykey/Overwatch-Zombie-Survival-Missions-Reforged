@@ -55,7 +55,7 @@ macro transferEngineerArmor():
     # an ally transfer names the donor, self-armor stays nameless.
     smallMessage(scrapArmorGrantTarget, f"+{ENGINEER_ARMOR_STACK} armor" if scrapArmorGrantTarget == eventPlayer else f"+{ENGINEER_ARMOR_STACK} armor from {eventPlayer}")
     playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.ORANGE, scrapArmorGrantTarget, 4)
-    playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, Color.WHITE, scrapArmorGrantTarget, ENGINEER_TRANSFER_RANGE)
+    playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, null, scrapArmorGrantTarget, ENGINEER_TRANSFER_RANGE)
     # Self-armor creates no beam. A transfer moves the single beam to the new
     # ally and resets its ENGINEER_BEAM_DURATION lifetime; the endpoint must be a stable player
     # variable, never scratch, because the reevaluating beam reads it every frame.

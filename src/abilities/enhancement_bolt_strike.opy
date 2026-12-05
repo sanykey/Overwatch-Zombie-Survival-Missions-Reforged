@@ -25,7 +25,7 @@ macro useBoltStrike():
     eventPlayer.enhancementAttackBeamEntity = getLastCreatedEntity()
     playEffect(boltStrikeAudience, DynamicEffect.RING_EXPLOSION, Color.YELLOW, boltStrikeTarget, BOLT_STRIKE_WAVE_RADIUS)
     # Play the cue near the caster so a distant target does not muffle it.
-    playEffect(boltStrikeAudience, DynamicEffect.RING_EXPLOSION_SOUND, Color.WHITE, eventPlayer.getEyePosition() + eventPlayer.getFacingDirection(), 100)
+    playEffect(boltStrikeAudience, DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer.getEyePosition() + eventPlayer.getFacingDirection(), 100)
     boltStrikeSplashTargets.concat(boltStrikeTarget).setStatusEffect(eventPlayer, Status.STUNNED, BOLT_STRIKE_STUN_DURATION)
     damage(boltStrikeTarget, eventPlayer, BOLT_STRIKE_DAMAGE)
     damage(boltStrikeSplashTargets, eventPlayer, BOLT_STRIKE_SPLASH_DAMAGE)

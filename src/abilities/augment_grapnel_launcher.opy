@@ -34,7 +34,7 @@ macro useGrapnelLauncherMacro():
     # body centers, retaining only this augment's player slots across the pull.
     createBeam(getAllPlayers(), Beam.GRAPPLE, augmentGrapnelCenter(eventPlayer), augmentGrapnelCenter(eventPlayer.augmentGrapnelTarget), Color.WHITE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     eventPlayer.augmentGrapnelState = [eventPlayer.getHero(), getLastCreatedEntity()]
-    playEffect(getAllPlayers(), DynamicEffect.DEBUFF_IMPACT_SOUND, Color.WHITE, eventPlayer.getPosition(), 25)
+    playEffect(getAllPlayers(), DynamicEffect.DEBUFF_IMPACT_SOUND, null, eventPlayer.getPosition(), 25)
     # Keep world/player collisions and attack inputs intact. Only an active pull
     # updates movement; every exit reaches cleanup, even after releasing the chord.
     # Teams are fixed for the match, so the locked target's team cannot change.

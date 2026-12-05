@@ -2,7 +2,7 @@
 
 def playAugmentPushRing():
     playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.RED, augmentPushRingCenter, AUGMENT_PUSH_EFFECT_RADIUS)
-    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, Color.WHITE, eventPlayer.getEyePosition() + eventPlayer.getFacingDirection(), 100)
+    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer.getEyePosition() + eventPlayer.getFacingDirection(), 100)
 
 
 #!include "augment_telekinesis.opy"

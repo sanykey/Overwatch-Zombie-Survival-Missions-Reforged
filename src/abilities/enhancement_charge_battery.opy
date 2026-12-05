@@ -43,7 +43,7 @@ rule "[CHARGE_BATTERY] PLACE BATTERY":
     #Charge Battery cooldown
     eventPlayer.enhancementBatteryPlacementCooldown = CHARGE_BATTERY_PLACEMENT_COOLDOWN
     playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.YELLOW, eventPlayer.enhancementBatteryPosition, 2)
-    playEffect(getAllPlayers(), DynamicEffect.BUFF_EXPLOSION_SOUND, Color.YELLOW, eventPlayer.enhancementBatteryPosition, 50)
+    playEffect(getAllPlayers(), DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.enhancementBatteryPosition, 50)
     smallMessage(eventPlayer, "  Battery placed!")
     eventPlayer.enhancementBatteryReuseCooldown = 0
     while eventPlayer.enhancementBatteryPlacementCooldown > 0:
@@ -68,7 +68,7 @@ rule "[CHARGE_BATTERY] USAGE AND COOLDOWNS":
     # Recheck at action time: no feedback, charge or cooldown if eligibility changed since activation.
     if batteryChargeRecipient == null:
         return
-    playEffect(batteryChargeRecipient, DynamicEffect.BUFF_IMPACT_SOUND, Color.YELLOW, batteryChargeRecipient, 50)
+    playEffect(batteryChargeRecipient, DynamicEffect.BUFF_IMPACT_SOUND, null, batteryChargeRecipient, 50)
     playEffect(batteryChargeRecipient, DynamicEffect.GOOD_EXPLOSION, Color.GRAY, eventPlayer.enhancementBatteryPosition, 3)
     playEffect(getAllPlayers(), DynamicEffect.GOOD_PICKUP_EFFECT, Color.YELLOW, batteryChargeRecipient, 1)
     batteryChargeRecipient.setUltCharge(batteryChargeRecipient.getUltCharge() + CHARGE_BATTERY_ULT_CHARGE_PCT)

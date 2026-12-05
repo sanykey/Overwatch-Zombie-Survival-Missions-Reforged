@@ -16,6 +16,6 @@ def instantRevive():
     eventPlayer.powerUpReviveTarget.setStatusEffect(null, Status.INVINCIBLE, 5)
     eventPlayer.powerUpReviveTarget.resurrect()
     waitUntil(eventPlayer.powerUpReviveTarget.isAlive(), 3)
-    playAquaPowerUpSound()
+    playPowerUpBuffSound()
     smallMessage([eventPlayer, eventPlayer.powerUpReviveTarget], "{0} {1}: \"I've got you. Now let's move!\"".format(eventPlayer, heroIcon(eventPlayer.getHero())))
     eventPlayer.activePowerUpIds.remove(PowerUpItem.REVIVE)

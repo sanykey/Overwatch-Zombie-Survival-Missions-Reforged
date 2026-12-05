@@ -49,7 +49,7 @@ macro fireSatelliteMacro():
         #!define satelliteLaserImpactPosition tmp0
         satelliteLaserImpactPosition = raycastHitPosition(satelliteLaserPosition + 2 * Vector.UP, satelliteLaserPosition + offsetDownHundredConst, satelliteLaserPlayers, satelliteLaserPlayers.filter(lambda player: player.isOnGround()), false) + 0.1 * Vector.UP
         playEffect(satelliteLaserPlayers, DynamicEffect.BAD_EXPLOSION, Color.SKY_BLUE, satelliteLaserImpactPosition, 5)
-        playEffect(satelliteLaserPlayers, DynamicEffect.RING_EXPLOSION_SOUND, Color.SKY_BLUE, satelliteLaserImpactPosition, 200)
+        playEffect(satelliteLaserPlayers, DynamicEffect.RING_EXPLOSION_SOUND, null, satelliteLaserImpactPosition, 200)
         #Damage Zombies
         damage(getPlayersInRadius(satelliteLaserImpactPosition, 5, Team.2), null, 500)
         #Damage Players
@@ -156,12 +156,12 @@ rule "PLAYERS REPAIR TERMINALS":
                     satelliteTerminalProgressList[satelliteRepairTerminalIndex] = 100
                     bigMessage(getAllPlayers(), "A terminal is back online!")
                     playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, objectiveColor, satelliteTerminalPositionList[satelliteRepairTerminalIndex], objectiveRad * 2)
-                    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, objectiveColor, satelliteTerminalPositionList[satelliteRepairTerminalIndex], 100)
+                    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, satelliteTerminalPositionList[satelliteRepairTerminalIndex], 100)
     #All terminals repaired
     if satelliteTerminalProgressList.all(lambda x: x >= 100):
         wait(1)
         bigMessage(getAllPlayers(), "All terminals are back online!")
-        playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, objectiveColor, currentObjectivePosition, 200)
+        playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, currentObjectivePosition, 200)
         fireSatelliteMacro()
         isObjectiveComplete = true
     wait(0.5)

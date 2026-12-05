@@ -43,7 +43,7 @@ rule "INCREASE OBJECTIVE CAPTURE PERCENTAGE":
     if not ruleCondition:
         return
     showdownCapturePercent += min(len(objectivePlayerList), 3) + 0.25
-    playEffect(getPlayers(Team.1), DynamicEffect.BUFF_IMPACT_SOUND, Color.WHITE, currentObjectivePosition, (0.05 * showdownCapturePercent) ** 2)
+    playEffect(getPlayers(Team.1), DynamicEffect.BUFF_IMPACT_SOUND, null, currentObjectivePosition, (0.05 * showdownCapturePercent) ** 2)
     if showdownCapturePercent >= showdownNextCheckpoint:
         showdownNextCheckpoint += 25
         playShowdownRing()

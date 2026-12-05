@@ -24,7 +24,7 @@ def stun():
         Color.SKY_BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS
     )
     eventPlayer.powerUpStunBeamId = getLastCreatedEntity()
-    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, Color.WHITE, eventPlayer.getPosition(), 30)
+    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 30)
     #Stun beam lead
     eventPlayer.powerUpStunBeamPosition = eventPlayer.getPosition() + losOffsetConst
     #Stun origin player
@@ -41,7 +41,7 @@ def stun():
         waitUntil(distance(eventPlayer.powerUpStunBeamPosition, eventPlayer.powerUpStunTarget.getPosition() + losOffsetConst) < 0.1, 3)
         eventPlayer.powerUpStunTarget.setStatusEffect(eventPlayer, Status.STUNNED, 0.5 if eventPlayer.powerUpStunTarget in bossStateList else 1.5)
         playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.WHITE, eventPlayer.powerUpStunTarget, 0.5)
-        playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, Color.WHITE, eventPlayer.powerUpStunTarget.getPosition(), 50)
+        playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, null, eventPlayer.powerUpStunTarget.getPosition(), 50)
         wait()
         #Previous target is new origin
         eventPlayer.powerUpStunOrigin = eventPlayer.powerUpStunTarget

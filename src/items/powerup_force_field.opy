@@ -7,7 +7,7 @@ macro useForceFieldPowerUp():
     eventPlayer.powerUpForceFieldPosition = eventPlayer.getPosition()
     eventPlayer.powerUpForceFieldEndsAt = getTotalTimeElapsed() + 10
     playEffect(getAllPlayers(), DynamicEffect.GOOD_EXPLOSION, Color.BLUE, eventPlayer.powerUpForceFieldPosition, 3)
-    playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, Color.BLUE, eventPlayer.powerUpForceFieldPosition, 50)
+    playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, null, eventPlayer.powerUpForceFieldPosition, 50)
     startRule(playerForceField, StartRuleBehavior.NOOP)
 
 

@@ -37,7 +37,7 @@ rule "GENERATE SUPPLY DROPS":
     waitUntil(supplyDropPosition == supplyDropLandingPosition, Math.INFINITY)
     stopChasing(supplyDropPosition)
     playEffect(getPlayers(Team.1), DynamicEffect.RING_EXPLOSION, Color.AQUA, supplyDropLandingPosition, 4)
-    playEffect(getPlayers(Team.1), DynamicEffect.RING_EXPLOSION_SOUND, Color.WHITE, supplyDropLandingPosition, 50)
+    playEffect(getPlayers(Team.1), DynamicEffect.RING_EXPLOSION_SOUND, null, supplyDropLandingPosition, 50)
     wait(10, Wait.RESTART_WHEN_TRUE)
     if len(supplyPowerUpPositionList) < 12:
         loop()
@@ -106,7 +106,7 @@ macro canOpenSupplyDrop():
 macro openSupplyDrop():
     isSupplyDropOpen = true
     playEffect(getPlayers(Team.1), DynamicEffect.GOOD_EXPLOSION, Color.AQUA, supplyDropPosition, 0.5)
-    playEffect(getPlayers(Team.1), DynamicEffect.BUFF_EXPLOSION_SOUND, Color.AQUA, supplyDropPosition, 50)
+    playEffect(getPlayers(Team.1), DynamicEffect.BUFF_EXPLOSION_SOUND, null, supplyDropPosition, 50)
     #Power ups per supply drop
     # supplyDropGeneratedItemIndex: item counter, to append the configured number of random power-up IDs.
     #!define supplyDropGeneratedItemIndex tmp0

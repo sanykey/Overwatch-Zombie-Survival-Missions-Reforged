@@ -1,7 +1,7 @@
 #!mainFile "../../main.opy"
 subroutine useWrestlerGrabOrThrow
 
-subroutine playAquaPowerUpSound
+subroutine playPowerUpBuffSound
 subroutine createTimedPowerUpHud
 
 subroutine powerUpUsage
@@ -155,10 +155,10 @@ def powerUpUsage():
     eventPlayer.powerUpItemId = PowerUpItem.NONE
 
 
-def playAquaPowerUpSound():
-    @Name "playAquaPowerUpSound"
+def playPowerUpBuffSound():
+    @Name "playPowerUpBuffSound"
 
-    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, Color.AQUA, eventPlayer.getPosition(), 50)
+    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 50)
 
 
 subroutine dropCarriedPowerUps
@@ -298,7 +298,7 @@ def dropCarriedPowerUps():
     # Spread the items so each can be aimed at independently.
     supplyPowerUpPositionList = supplyPowerUpPositionList.concat(droppedPowerUpIds.map(lambda _, index: droppedPowerUpPosition + index * 0.75 * Vector.RIGHT))
     eventPlayer.powerUpItemId = PowerUpItem.NONE
-    playEffect(eventPlayer, DynamicEffect.DEBUFF_IMPACT_SOUND, Color.WHITE, eventPlayer.getPosition(), 25)
+    playEffect(eventPlayer, DynamicEffect.DEBUFF_IMPACT_SOUND, null, eventPlayer.getPosition(), 25)
 
 
 def createTimedPowerUpHud():

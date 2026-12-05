@@ -9,7 +9,7 @@ def deploySentryTurret():
     eventPlayer.powerUpTurretDirection = null
     eventPlayer.powerUpTurretEndsAt = getTotalTimeElapsed() + 30
     playEffect(getAllPlayers(), DynamicEffect.GOOD_EXPLOSION, Color.ORANGE, eventPlayer.powerUpTurretPosition, 5)
-    playEffect(getAllPlayers(), DynamicEffect.DEBUFF_IMPACT_SOUND, Color.BLUE, eventPlayer.powerUpTurretPosition, 50)
+    playEffect(getAllPlayers(), DynamicEffect.DEBUFF_IMPACT_SOUND, null, eventPlayer.powerUpTurretPosition, 50)
     startRule(sentryTurret, StartRuleBehavior.NOOP)
 
 
@@ -55,7 +55,7 @@ def sentryTurret():
             turretShotImpactPosition = raycastHitPosition(eventPlayer.powerUpTurretPosition, eventPlayer.powerUpTurretPosition + ((directionFromAngles(random.uniform(-1, 1) + horizontalAngleOfDirection(eventPlayer.powerUpTurretDirection), random.uniform(-1, 1) + verticalAngleOfDirection(eventPlayer.powerUpTurretDirection))) * 100), turretRayTargets, turretRayIgnoredPlayers, true)
             #!define turretMuzzlePosition tmp3
             turretMuzzlePosition = eventPlayer.powerUpTurretPosition + eventPlayer.powerUpTurretDirection * 0.5
-            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, Color.ORANGE, turretMuzzlePosition, 25)
+            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, turretMuzzlePosition, 25)
             playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, turretMuzzlePosition, 0.1)
             playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, turretShotImpactPosition, 0.1)
             # The impact position has no live reevaluation readers. Reuse tmp0 for

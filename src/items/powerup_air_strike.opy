@@ -36,8 +36,8 @@ def airStrike():
         airStrikeImpactPosition = raycastHitPosition(airStrikeRayStartPosition, airStrikeRayStartPosition + -25 * Vector.UP, null, airStrikePulsePlayers, false)
         playEffect(airStrikePulsePlayers, DynamicEffect.BAD_PICKUP_EFFECT, Color.ORANGE, airStrikeImpactPosition, 2.5)
         playEffect(airStrikePulsePlayers, DynamicEffect.RING_EXPLOSION, Color.ORANGE, airStrikeImpactPosition, 5)
-        playEffect(airStrikePulsePlayers, DynamicEffect.RING_EXPLOSION_SOUND, Color.ORANGE, airStrikeImpactPosition, 100)
-        playEffect(airStrikePulsePlayers, DynamicEffect.EXPLOSION_SOUND, Color.ORANGE, airStrikeImpactPosition, 100)
+        playEffect(airStrikePulsePlayers, DynamicEffect.RING_EXPLOSION_SOUND, null, airStrikeImpactPosition, 100)
+        playEffect(airStrikePulsePlayers, DynamicEffect.EXPLOSION_SOUND, null, airStrikeImpactPosition, 100)
         # airStrikeAffectedZombieList: zombies inside this explosion's radius, to damage them and set their respawn timers.
         #!define airStrikeAffectedZombieList tmp1
         airStrikeAffectedZombieList = getPlayersInRadius(airStrikeImpactPosition, 5, Team.2)

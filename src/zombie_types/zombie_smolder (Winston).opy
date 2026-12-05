@@ -28,7 +28,7 @@ rule "SMOLDER (WINSTON) SEES PLAYER":
     if eventPlayer.botSmolderState == 2:
         return
     stopChasing(eventPlayer.botSmolderAnger)
-    playEffect(getAllPlayers(), DynamicEffect.EXPLOSION_SOUND, Color.ORANGE, eventPlayer, 50)
+    playEffect(getAllPlayers(), DynamicEffect.EXPLOSION_SOUND, null, eventPlayer, 50)
     playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.RED, eventPlayer, 1.5 * eventPlayer.sizeScale)
     wait(0.25)
     eventPlayer.clearStatusEffect(Status.UNKILLABLE)
@@ -98,7 +98,7 @@ rule "SMOLDER SUPER SLAM":
     @Condition eventPlayer.isUsingAbility1() == true
 
     playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, eventPlayer.getPosition(), 7.5 * eventPlayer.sizeScale)
-    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, Color.ORANGE, eventPlayer.getPosition(), 100)
+    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 100)
     # Share Winston's LoS origin across both synchronous target filters.
     #!define smolderShockwaveLoSOrigin tmp1
     smolderShockwaveLoSOrigin = eventPlayer.getPosition() + losOffsetConst

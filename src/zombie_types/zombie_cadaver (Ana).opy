@@ -15,7 +15,7 @@ rule "CADAVER (ANA) DETONATION":
     if not ruleCondition:
         return
     #Pre-explosion sound
-    playEffect(getAllPlayers(), DynamicEffect.DEBUFF_IMPACT_SOUND, Color.ORANGE, eventPlayer, 200)
+    playEffect(getAllPlayers(), DynamicEffect.DEBUFF_IMPACT_SOUND, null, eventPlayer, 200)
     playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.VIOLET, eventPlayer, 0.5 * eventPlayer.sizeScale)
     applyBriefBurnAndRoot()
     abilityThrowdown()

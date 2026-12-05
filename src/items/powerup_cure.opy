@@ -12,4 +12,4 @@ macro useCurePowerUp():
         eventPlayer.infectionLevel -= 1.5
         smallMessage(eventPlayer, "Your resistance to infection increased!")
     eventPlayer.startHealingOverTime(eventPlayer, 5, 20)
-    playAquaPowerUpSound()
+    playPowerUpBuffSound()

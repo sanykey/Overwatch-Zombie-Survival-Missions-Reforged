@@ -27,6 +27,7 @@ subroutine enableDisableAbilities
 subroutine setDifficulty
 subroutine botRespawnInitialization
 subroutine objectivesManagement
+subroutine playObjectiveCompletionSound
 subroutine selectTarget
 subroutine selectBotTarget
 subroutine deselectBotTarget
@@ -279,7 +280,7 @@ macro botEntityManagementMacro():
             createBeam(getAllPlayers().filter(lambda _: eventPlayer.botTentacleTargetPosition != 0), Beam.BAD, slimerTentacleOrigin(), eventPlayer.botTentaclePosition, Color.LIME_GREEN, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
             #Tentacle sound effect
-            createEffect(getAllPlayers().filter(lambda _: eventPlayer.botTentacleTargetPosition != 0), Effect.ENERGY_SOUND, Color.WHITE, eventPlayer.botTentaclePosition, 400, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+            createEffect(getAllPlayers().filter(lambda _: eventPlayer.botTentacleTargetPosition != 0), Effect.ENERGY_SOUND, null, eventPlayer.botTentaclePosition, 400, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
             #Tentacle end visual effect
             createEffect(getAllPlayers().filter(lambda _: eventPlayer.botTentacleTargetPosition != 0), Effect.GOOD_AURA, Color.LIME_GREEN, eventPlayer.botTentaclePosition, 0.1, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
@@ -603,6 +604,15 @@ def enableDisableAbilities():
         eventPlayer.enableHeroHud()
 
 
+def playObjectiveCompletionSound():
+    # Kill Zone's center can move during the objective.
+    playEffect(
+        getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null,
+        killZoneCenter if currentObjectiveType == ObjectiveType.KILL_ZONE else currentObjectivePosition,
+        200
+    )
+
+
 def objectivesManagement():
     @Name "objectivesManagement"
 
@@ -612,25 +622,25 @@ def objectivesManagement():
         isSmolderEventActive = false
         objectiveNextCheckpoint = 0
         isBiomorphingGoalPending = false
-        #Checks if current objective is showdown
+        # Keep each objective's sound in its original order relative to the visual effects.
         if currentObjectiveType == ObjectiveType.SHOWDOWN:
             playShowdownRing()
-            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, Color.ORANGE, currentObjectivePosition, 200)
+            playObjectiveCompletionSound()
         elif currentObjectiveType == ObjectiveType.BIOMORPHING:
             playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.GREEN, currentObjectivePosition, objectiveRad)
-            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, Color.ROSE, currentObjectivePosition, 200)
+            playObjectiveCompletionSound()
         elif currentObjectiveType == ObjectiveType.SURVIVOR_RESCUE:
             playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.VIOLET, currentObjectivePosition, objectiveRad)
-            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, Color.VIOLET, currentObjectivePosition, 200)
+            playObjectiveCompletionSound()
         elif currentObjectiveType == ObjectiveType.KILL_ZONE:
-            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, Color.RED, killZoneCenter, 200)
+            playObjectiveCompletionSound()
             playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.RED, killZoneCenter, objectiveRad * 2)
         elif currentObjectiveType == ObjectiveType.ZOMBIE_EGG:
-            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, Color.LIME_GREEN, currentObjectivePosition, 200)
+            playObjectiveCompletionSound()
             playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.LIME_GREEN, currentObjectivePosition, objectiveRad * 2)
             playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.LIME_GREEN, currentObjectivePosition, 3)
         elif currentObjectiveType == ObjectiveType.SATELLITE_UPLINK:
-            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, Color.LIME_GREEN, currentObjectivePosition, 200)
+            playObjectiveCompletionSound()
         # Objective IDs 1..7 are contiguous; unsupported IDs previously produced no completion message.
         if currentObjectiveType >= ObjectiveType.SHOWDOWN and currentObjectiveType <= ObjectiveType.SATELLITE_UPLINK:
             bigMessage(getAllPlayers(), ["Showdown Conquered!", "Giant zombie eliminated!", "Biomorphing completed!", "The survivors have been rescued!", "The kill zone has been cleared!", "The egg has been destroyed!", "Firing sequence complete!"][currentObjectiveType - 1])
@@ -876,9 +886,9 @@ def explosionSequence():
     #!define explosionSoundRadius tmp1
     explosionSoundRadius = 150 * eventPlayer.explosionScale
     #Scaled
-    playEffect(explosionAudience, DynamicEffect.EXPLOSION_SOUND, Color.YELLOW, eventPlayer.getPosition(), explosionSoundRadius)
+    playEffect(explosionAudience, DynamicEffect.EXPLOSION_SOUND, null, eventPlayer.getPosition(), explosionSoundRadius)
     #Scaled
-    playEffect(explosionAudience, DynamicEffect.RING_EXPLOSION_SOUND, Color.YELLOW, eventPlayer.getPosition(), explosionSoundRadius)
+    playEffect(explosionAudience, DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer.getPosition(), explosionSoundRadius)
     wait(0.25)
 
 
@@ -913,7 +923,7 @@ def playPlacementWindupFeedback():
         eventPlayer.getHorizontalFacingAngle() + random.uniform(-5, 5),
         eventPlayer.getVerticalFacingAngle() + random.uniform(-5, 5)
     ) * 1.5, 0.1)
-    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, placementWindupColor, eventPlayer.getPosition(), 75)
+    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 75)
 
 
 def applyScaledMoveSpeed():

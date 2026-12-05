@@ -96,4 +96,4 @@ def spawnGasCloud():
     eventPlayer.botGasPositionList.append(eventPlayer.botGasProjectilePosition)
     eventPlayer.botGasRadiusList.append(0)
     playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.LIME_GREEN, eventPlayer.botGasProjectilePosition, 0.4 * eventPlayer.sizeScale)
-    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, Color.LIME_GREEN, eventPlayer.botGasProjectilePosition, 75)
+    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer.botGasProjectilePosition, 75)
