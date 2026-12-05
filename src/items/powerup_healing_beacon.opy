@@ -18,7 +18,8 @@ def healBeacon():
     eventPlayer.powerUpHealBeaconLightShaftId = getLastCreatedEntity()
     createEffect(getAllPlayers(), Effect.RING, Color.YELLOW, eventPlayer.powerUpHealBeaconPosition, 10, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.HEAL_BEACON_RING] = getLastCreatedEntity()
-    hudHeader(eventPlayer, "Beacon of Healing: {0}s".format(powerUpSecondsRemaining(eventPlayer.powerUpHealBeaconEndsAt)), HudPosition.RIGHT, 0.2, Color.YELLOW, HudReeval.VISIBILITY_AND_STRING)
+    powerUpTimerHudIndex = PowerUpTimerHud.HEALING_BEACON
+    createTimedPowerUpHud()
     eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.HEAL_BEACON_HUD] = getLastCreatedText()
     createEffect(getAllPlayers(), Effect.BAD_AURA, Color.YELLOW, eventPlayer, PLAYER_BUFF_AURA_RADIUS, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.HEAL_BEACON_AURA] = getLastCreatedEntity()

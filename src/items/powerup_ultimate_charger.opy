@@ -10,7 +10,8 @@ macro useUltimateChargerPowerUp():
 def ultimateCharger():
     @Name "ultimateCharger (90-99)"
 
-    hudHeader(eventPlayer, "Ultimate Charger: {0}s".format(powerUpSecondsRemaining(eventPlayer.powerUpUltimateEndsAt)), HudPosition.RIGHT, 0.2, Color.RED, HudReeval.VISIBILITY_AND_STRING)
+    powerUpTimerHudIndex = PowerUpTimerHud.ULTIMATE_CHARGER
+    createTimedPowerUpHud()
     eventPlayer.powerUpUltimateChargerHudId = getLastCreatedText()
     while true:
         while getTotalTimeElapsed() < eventPlayer.powerUpUltimateEndsAt:

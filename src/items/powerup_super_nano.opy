@@ -9,7 +9,8 @@ def activateSuperNano():
         applyScaledMoveSpeed()
         createEffect(getAllPlayers(), Effect.BAD_AURA, Color.RED, eventPlayer, PLAYER_BUFF_AURA_RADIUS, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         eventPlayer.powerUpSuperNanoAuraId = getLastCreatedEntity()
-        hudHeader(eventPlayer, "Super Nano: {0}s".format(powerUpSecondsRemaining(eventPlayer.powerUpSuperNanoEndsAt)), HudPosition.RIGHT, 0.2, Color.RED, HudReeval.VISIBILITY_AND_STRING)
+        powerUpTimerHudIndex = PowerUpTimerHud.SUPER_NANO
+        createTimedPowerUpHud()
         eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.SUPER_NANO_HUD] = getLastCreatedText()
         startDamageModification(getPlayers(Team.2), eventPlayer, 200)
         eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.SUPER_NANO_DAMAGE_DEALT_MODIFICATION] = getLastDamageModification()

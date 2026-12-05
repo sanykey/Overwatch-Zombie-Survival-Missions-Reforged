@@ -16,7 +16,7 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
         # state). Visibility reevaluates alongside the viewer's strings/colors.
         localPlayer if localPlayer.enhancementId != Enhancement.NO_PREFERENCE else null,
         ENHANCEMENT_ICONS[localPlayer.enhancementId],
-        [
+        padLeftHudText([
             " ",
             f"Explosion: {ceil(localPlayer.enhancementHybridCooldown)}s CD" if localPlayer.enhancementHybridCooldown > 0 else f"2x [{inputBindingString(Button.CROUCH)}]: explode for {floor(localPlayer.infectionLevel * ZOMBIE_HYBRID_DAMAGE_PER_LEVEL)} dmg" if localPlayer.infectionLevel >= 1 else "Build infection",
             f"Stacks: {localPlayer.enhancementBulkStacks} | +{min((BULKING_SEASON_MAX_HP_MULTIPLIER - 1) * 100, localPlayer.enhancementBulkStacks * BULKING_SEASON_HP_PER_STACK_PCT)}% HP | Size: {round(localPlayer.sizeScale * 100) / 100}x | 2x [{inputBindingString(Button.CROUCH)}]: toggle size",
@@ -31,9 +31,9 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
             f"Scan: {ceil(localPlayer.enhancementAuspexReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.enhancementAuspexReadyAt else f"2x [{inputBindingString(Button.CROUCH)}]: scan",
             f"Infection removed: {round(localPlayer.enhancementPlagueCureTotal)}",
             "{0} | {1}".format(f"Energy: {floor(localPlayer.vitalChargeEnergy)}", f"Armed: +{floor(localPlayer.vitalChargeArmedDamage)} dmg/hit" if localPlayer.vitalChargeArmedDamage > 0 else f"2x [{inputBindingString(Button.CROUCH)}]: arm")
-        ][localPlayer.enhancementId],
+        ][localPlayer.enhancementId]),
         ENHANCEMENT_NAMES[localPlayer.enhancementId],
-        HudPosition.ACTUALLY_LEFT, 97, Color.WHITE, Color.WHITE,
+        HudPosition.LEFT, 97, Color.WHITE, Color.WHITE,
         [
             Color.WHITE,
             Color.RED if localPlayer.enhancementHybridCooldown > 0 else Color.GREEN if localPlayer.infectionLevel >= 1 else Color.WHITE,
@@ -55,31 +55,52 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
         HudReeval.VISIBILITY_STRING_AND_COLOR
     )
 
-    # One table-driven call replaces the per-player generic and Laser Barricade
-    # HUD cases; subtitle/color expressions reevaluate per viewer exactly as the
-    # previous per-player calls did. Read live owned state directly: no temporary
-    # may be captured by color reevaluation.
+    # Both tables follow Augment ID order. Keep player state and cooldowns live for each viewer.
     hudText(
         # Gate on the same viewer-owned ID that selects the HUD contents.
         localPlayer if localPlayer.augmentId != Augment.NO_PREFERENCE else null,
         AUGMENT_ICONS[localPlayer.augmentId],
-        "{0}{1}".format(f"Hold [{inputBindingString(Button.CROUCH)}]+[{inputBindingString(Button.INTERACT)}]: aim; release [{inputBindingString(Button.INTERACT)}]: place | " if localPlayer.augmentBarrierPlacementCooldown <= 0 else "", "{0}{1}".format(f"{ceil(localPlayer.augmentBarrierHealth)} HP | " if localPlayer.augmentBarrierHealth > 0 else "", f"Place: {localPlayer.augmentBarrierPlacementCooldown}s CD" if localPlayer.augmentBarrierPlacementCooldown > 0 else iconString(Icon.CHECKMARK))) if localPlayer.augmentId == Augment.LASER_BARRICADE else (
+        padLeftHudText([
+            " ",
+            f"+{AUGMENT_KEVLAR_ARMOR} armor | {AUGMENT_KEVLAR_RANGED_DMG_RESIST}% ranged/ability dmg resist",
             "{0}{1}".format(
                 f"Dash: {localPlayer.augmentDashCharges}/{DASH_MAX_CHARGES} | 2x [{inputBindingString(Button.JUMP)}] + Move",
                 f" | {ceil(localPlayer.augmentDashReadyAt - getTotalTimeElapsed())}s CD" if localPlayer.augmentDashCharges < DASH_MAX_CHARGES else ""
-            ) if localPlayer.augmentId == Augment.DASH else
-            (f"Launch: {ceil(localPlayer.augmentMovementReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else f"2x [{inputBindingString(Button.JUMP)}]: launch") if localPlayer.augmentId == Augment.HIGHRISE else
+            ),
+            (f"Launch: {ceil(localPlayer.augmentMovementReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else f"2x [{inputBindingString(Button.JUMP)}]: launch"),
             "{0} | {1}".format(
-                f"Extended melee reach | [{inputBindingString(Button.CROUCH)}]+[{inputBindingString(Button.JUMP)}]: push forward" if localPlayer.augmentId == Augment.TELEKINESIS else f"[{inputBindingString(Button.CROUCH)}]+[{inputBindingString(Button.JUMP)}]: grapple | {AUGMENT_GRAPNEL_MIN_RANGE}-{AUGMENT_GRAPNEL_RANGE}m",
+                f"Extended melee reach | [{inputBindingString(Button.CROUCH)}]+[{inputBindingString(Button.JUMP)}]: push forward",
                 f"{ceil(localPlayer.augmentMovementReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else iconString(Icon.CHECKMARK)
-            ) if localPlayer.augmentId in [Augment.TELEKINESIS, Augment.GRAPNEL_LAUNCHER] else
-            f"Backpack: {len(localPlayer.augmentScavengerBackpack)}/{SCAVENGER_BACKPACK_CAPACITY} | [{inputBindingString(Button.CROUCH)}]+[{inputBindingString(Button.INTERACT)}]: store/swap | Hold [{inputBindingString(Button.RELOAD)}]: drop all" if localPlayer.augmentId == Augment.SCAVENGER else
-            f"[{inputBindingString(Button.CROUCH)}]+[{inputBindingString(Button.JUMP)}]: {'detach' if localPlayer.hitchhikerAttached else 'attach near ally'}" if localPlayer.augmentId == Augment.HITCHHIKER else
-            [" ", f"+{AUGMENT_KEVLAR_ARMOR} armor | {AUGMENT_KEVLAR_RANGED_DMG_RESIST}% ranged/ability dmg resist", " ", " ", " ", f"{AMMO_PACK_CAPACITY_MULTIPLIER}x magazine | Reload or ult to refill", " ", " ", " ", f"{SURVIVALIST_LIFESTEAL_PCT}% lifesteal | +{SURVIVALIST_BONUS_HP} HP"][localPlayer.augmentId]
-        ),
+            ),
+            f"{AMMO_PACK_CAPACITY_MULTIPLIER}x magazine | Reload or ult to refill",
+            "{0} | {1}".format(
+                f"[{inputBindingString(Button.CROUCH)}]+[{inputBindingString(Button.JUMP)}]: grapple | {AUGMENT_GRAPNEL_MIN_RANGE}-{AUGMENT_GRAPNEL_RANGE}m",
+                f"{ceil(localPlayer.augmentMovementReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else iconString(Icon.CHECKMARK)
+            ),
+            "{0}{1}{2}".format(
+                f"Hold [{inputBindingString(Button.CROUCH)}]+[{inputBindingString(Button.INTERACT)}]: aim; release [{inputBindingString(Button.INTERACT)}]: place | " if localPlayer.augmentBarrierPlacementCooldown <= 0 else "",
+                f"{ceil(localPlayer.augmentBarrierHealth)} HP | " if localPlayer.augmentBarrierHealth > 0 else "",
+                f"Place: {localPlayer.augmentBarrierPlacementCooldown}s CD" if localPlayer.augmentBarrierPlacementCooldown > 0 else iconString(Icon.CHECKMARK)
+            ),
+            f"Backpack: {len(localPlayer.augmentScavengerBackpack)}/{SCAVENGER_BACKPACK_CAPACITY} | [{inputBindingString(Button.CROUCH)}]+[{inputBindingString(Button.INTERACT)}]: store/swap | Hold [{inputBindingString(Button.RELOAD)}]: drop all",
+            f"{SURVIVALIST_LIFESTEAL_PCT}% lifesteal | +{SURVIVALIST_BONUS_HP} HP",
+            f"[{inputBindingString(Button.CROUCH)}]+[{inputBindingString(Button.JUMP)}]: {'detach' if localPlayer.hitchhikerAttached else 'attach near ally'}",
+        ][localPlayer.augmentId]),
         AUGMENT_NAMES[localPlayer.augmentId],
-        HudPosition.ACTUALLY_LEFT, 98, Color.WHITE, Color.WHITE,
-        (Color.RED if localPlayer.augmentBarrierPlacementCooldown > 0 else Color.GREEN) if localPlayer.augmentId == Augment.LASER_BARRICADE else ([Color.RED, Color.SKY_BLUE, Color.GREEN][localPlayer.augmentDashCharges] if localPlayer.augmentId == Augment.DASH else (Color.RED if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else Color.GREEN)) if localPlayer.augmentId in [Augment.DASH, Augment.HIGHRISE, Augment.TELEKINESIS, Augment.GRAPNEL_LAUNCHER] else ([Color.WHITE, Color.SKY_BLUE, Color.GREEN][len(localPlayer.augmentScavengerBackpack)] if localPlayer.augmentId == Augment.SCAVENGER else Color.WHITE),
+        HudPosition.LEFT, 98, Color.WHITE, Color.WHITE,
+        [
+            Color.WHITE,
+            Color.WHITE,
+            [Color.RED, Color.SKY_BLUE, Color.GREEN][localPlayer.augmentDashCharges],
+            Color.RED if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else Color.GREEN,
+            Color.RED if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else Color.GREEN,
+            Color.WHITE,
+            Color.RED if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else Color.GREEN,
+            Color.RED if localPlayer.augmentBarrierPlacementCooldown > 0 else Color.GREEN,
+            [Color.WHITE, Color.SKY_BLUE, Color.GREEN][len(localPlayer.augmentScavengerBackpack)],
+            Color.WHITE,
+            Color.WHITE,
+        ][localPlayer.augmentId],
         HudReeval.VISIBILITY_STRING_AND_COLOR
     )
 

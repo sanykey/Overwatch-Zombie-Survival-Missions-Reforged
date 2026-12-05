@@ -10,4 +10,11 @@ globalvar dummyHoldingPositionConst = vect(500, 500, 500)  # Off-map holding pos
 globalvar offsetDownHundredConst = -100 * Vector.UP       # Downward offset of 100 m for raycasts, hidden effects and dead-player storage. Source uses: 7 (excluding declaration).
 globalvar offsetUpOneAndHalfConst = 1.5 * Vector.UP       # Vertical offset of 1.5 m for the pregame camera and player labels. Source uses: 6 (excluding declaration).
 globalvar offsetUpQuarterConst = 0.25 * Vector.UP         # Vertical offset of 0.25 m for impulses, power-up drops and effects. Source uses: 5 (excluding declaration).
+
+# Match OverPy's ACTUALLY_LEFT padding by appending it to the subheader of a LEFT HUD.
+globalvar leftHudPaddingConst = Math.LOTS_OF_SPACES
+
+macro padLeftHudText(text):
+    f"{text}{leftHudPaddingConst}"
+
 # Match state and configuration.

@@ -7,7 +7,7 @@ macro createStartMenuEnhancementHud():
             ENHANCEMENT_NAMES[localPlayer.enhancementId],
             f" {enhancementOptionList[localPlayer.enhancementId]}" if localPlayer.enhancementId > Enhancement.NO_PREFERENCE else ""
         ),
-        [
+        padLeftHudText([
             " ",
             f"Faster infection. Spend infection: {ZOMBIE_HYBRID_DAMAGE_PER_LEVEL} dmg/lvl explosion",
             f"On elimination: +{compactHudNumber(BULKING_SEASON_HP_PER_STACK_PCT)}% max HP ({compactHudNumber(BULKING_SEASON_MAX_HP_MULTIPLIER)}x max), +{compactHudNumber(BULKING_SEASON_SIZE_PER_STACK_PCT)}% size ({compactHudNumber(BULKING_SEASON_MAX_SIZE_MULTIPLIER)}x max). Lose {BULKING_SEASON_DEATH_LOSS_PCT}% of stacks on death",
@@ -22,9 +22,9 @@ macro createStartMenuEnhancementHud():
             f"Hack & amplify dmg taken ({AUSPEX_MARK_DURATION}s): +{AUSPEX_BONUS_DAMAGE * 100}% (+{AUSPEX_BOSS_BONUS_DAMAGE * 100}% objective bosses & Egg). {AUSPEX_RADIUS}m pulse through walls. {AUSPEX_COOLDOWN}s CD",
             f"+{PLAGUE_DOCTOR_HEAL_BONUS_PCT}% heal. Healing reduces infection in self & allies. Attached Hitchhiker: no self/carrier cure",
             f"+{VITAL_CHARGE_HEAL_BONUS_PCT}% heal. Gain 1 energy/{VITAL_CHARGE_HEAL_ENERGY_DIVISOR} healing (incl. packs) +{VITAL_CHARGE_ENERGY_PER_ASSIST}/assist. Spend up to {VITAL_CHARGE_MAX_CHARGE} for bonus dmg/hit"
-        ][localPlayer.enhancementId],
+        ][localPlayer.enhancementId]),
         "Change Selection (Press [{0}])".format(inputBindingString(Button.MELEE)),
-        HudPosition.ACTUALLY_LEFT,
+        HudPosition.LEFT,
         3,
         startMenuEnhancementColorList[localPlayer.enhancementId],
         startMenuEnhancementColorList[localPlayer.enhancementId],

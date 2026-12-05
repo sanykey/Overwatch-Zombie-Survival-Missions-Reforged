@@ -115,16 +115,16 @@ rule "EFFECTS/TEXTS":
     hudText(
         getPlayers(Team.1),
         f"Challenge: {challengeNameListConst[localPlayer.pregameChallengeVote]}",
-        [
+        padLeftHudText([
             " ",
             " ",
             "Zombies fire their guns!",
             "Non-boss zombies use abilities",
             "Faster, stronger, and deadlier",
             "All challenges at Once!"
-        ][localPlayer.pregameChallengeVote],
+        ][localPlayer.pregameChallengeVote]),
         "Change Vote (Press [{0}])".format(inputBindingString(Button.ULTIMATE)) if isVoting or localPlayer.pregameChallengeVote == Challenge.NO_PREFERENCE else [],
-        HudPosition.ACTUALLY_LEFT,
+        HudPosition.LEFT,
         0,
         startMenuChallengeTitleColorList[localPlayer.pregameChallengeVote],
         [Color.AQUA, null, Color.LIME_GREEN, Color.ORANGE, Color.WHITE, Color.WHITE][localPlayer.pregameChallengeVote],
@@ -136,7 +136,7 @@ rule "EFFECTS/TEXTS":
     hudText(
         getPlayers(Team.1),
         f"Zombie Mode: {zombieModeNameListConst[localPlayer.pregameZombieVote]}",
-        [
+        padLeftHudText([
             "",
             "Normal game featuring all zombie types",
             "Original zombie roster and spawn weights from ZSMM (786TW)",
@@ -145,9 +145,9 @@ rule "EFFECTS/TEXTS":
             "The zombie spawn rates twist and turn with wild abandon!",
             "Only zombies with mobility abilities will spawn",
             "Only Reinhardt {0} and Wrecking Ball {1} zombies will spawn".format(heroIcon(Hero.REINHARDT), heroIcon(Hero.WRECKING_BALL))
-        ][localPlayer.pregameZombieVote],
+        ][localPlayer.pregameZombieVote]),
         "Change Vote (Press [{0}])".format(inputBindingString(Button.ABILITY_1)) if isVoting or localPlayer.pregameZombieVote == 0 else [],
-        HudPosition.ACTUALLY_LEFT,
+        HudPosition.LEFT,
         1,
         startMenuZombieColorList[localPlayer.pregameZombieVote],
         startMenuZombieColorList[localPlayer.pregameZombieVote],
@@ -170,7 +170,7 @@ rule "EFFECTS/TEXTS":
             null,
             "Objective Type: Mixed Objectives {0}".format(iconString(Icon.SPIRAL))
         ][localPlayer.pregameObjectiveVote],
-        [
+        padLeftHudText([
             " ",
             "Players must contest a point against zombies",
             "Spawns giant versions of zombies",
@@ -181,9 +181,9 @@ rule "EFFECTS/TEXTS":
             "Survivors must repair terminals to communicate with a satellite",
             " ",
             "Randomly assigns all types of objectives"
-        ][localPlayer.pregameObjectiveVote],
+        ][localPlayer.pregameObjectiveVote]),
         "Change Vote (Press [{0}])".format(inputBindingString(Button.ABILITY_2)) if isVoting or localPlayer.pregameObjectiveVote == 0 else [],
-        HudPosition.ACTUALLY_LEFT,
+        HudPosition.LEFT,
         2,
         startMenuObjectiveColorList[localPlayer.pregameObjectiveVote],
         startMenuObjectiveColorList[localPlayer.pregameObjectiveVote],

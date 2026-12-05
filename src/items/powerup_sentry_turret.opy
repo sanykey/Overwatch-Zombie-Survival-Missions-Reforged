@@ -25,7 +25,8 @@ def sentryTurret():
         eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.SENTRY_TURRET_LEG_1 + turretLegVisualIndex] = getLastCreatedEntity()
     createBeam(getAllPlayers(), Beam.GRAPPLE, eventPlayer.powerUpTurretPosition, eventPlayer.powerUpTurretPosition + ((eventPlayer.powerUpTurretDirection if eventPlayer.powerUpTurretDirection != null else eventPlayer.getFacingDirection()) * 0.5), Color.WHITE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.SENTRY_TURRET_BARREL] = getLastCreatedEntity()
-    hudHeader(eventPlayer, "Sentry Turret: {0}s".format(powerUpSecondsRemaining(eventPlayer.powerUpTurretEndsAt)), HudPosition.RIGHT, 0.2, Color.ORANGE, HudReeval.VISIBILITY_AND_STRING)
+    powerUpTimerHudIndex = PowerUpTimerHud.SENTRY_TURRET
+    createTimedPowerUpHud()
     eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.SENTRY_TURRET_HUD] = getLastCreatedText()
     while getTotalTimeElapsed() < eventPlayer.powerUpTurretEndsAt:
         # One visible-target snapshot per shot check, consumed before tmp0 becomes the impact.

@@ -16,7 +16,8 @@ def playerForceField():
 
     createEffect(getAllPlayers(), Effect.SPHERE, Color.BLUE, eventPlayer.powerUpForceFieldPosition, 7.5, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     eventPlayer.powerUpForceFieldSphereId = getLastCreatedEntity()
-    hudHeader(eventPlayer, "Force Field: {0}s".format(powerUpSecondsRemaining(eventPlayer.powerUpForceFieldEndsAt)), HudPosition.RIGHT, 0.2, Color.BLUE, HudReeval.VISIBILITY_AND_STRING)
+    powerUpTimerHudIndex = PowerUpTimerHud.FORCE_FIELD
+    createTimedPowerUpHud()
     eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.FORCE_FIELD_HUD] = getLastCreatedText()
     while getTotalTimeElapsed() < eventPlayer.powerUpForceFieldEndsAt:
         # Snapshot nearby living zombies once per tick. All scratch reads finish before the wait.

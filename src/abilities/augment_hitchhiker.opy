@@ -6,14 +6,14 @@ macro createHitchhikerHudMacro():
     # passenger back-reference instead of scanning for it.
     hudSubheader(
         getPlayers(Team.1).filter(lambda player: player.hitchhikerAttached),
-        f"Attached to {heroIcon(localPlayer.hitchhikerCarrier.getHero())} {localPlayer.hitchhikerCarrier}",
-        HudPosition.ACTUALLY_LEFT, 98.5, Color.WHITE, HudReeval.VISIBILITY_AND_STRING
+        padLeftHudText(f"Attached to {heroIcon(localPlayer.hitchhikerCarrier.getHero())} {localPlayer.hitchhikerCarrier}"),
+        HudPosition.LEFT, 98.5, Color.WHITE, HudReeval.VISIBILITY_AND_STRING
     )
     hudSubheader(
         getPlayers(Team.1).filter(lambda player: player.hitchhikerPassenger != null
             and player.hitchhikerPassenger.hitchhikerAttached),
-        f"{heroIcon(localPlayer.hitchhikerPassenger.getHero())} {localPlayer.hitchhikerPassenger} is attached",
-        HudPosition.ACTUALLY_LEFT, 98.5, Color.WHITE, HudReeval.VISIBILITY_AND_STRING
+        padLeftHudText(f"{heroIcon(localPlayer.hitchhikerPassenger.getHero())} {localPlayer.hitchhikerPassenger} is attached"),
+        HudPosition.LEFT, 98.5, Color.WHITE, HudReeval.VISIBILITY_AND_STRING
     )
 
 

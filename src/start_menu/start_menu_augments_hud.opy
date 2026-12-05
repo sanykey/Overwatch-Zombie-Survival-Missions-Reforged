@@ -4,7 +4,7 @@ macro createStartMenuAugmentHud():
     hudText(
         getPlayers(Team.1),
         f"Augment: {AUGMENT_NAMES[localPlayer.augmentId]} {AUGMENT_ICONS[localPlayer.augmentId] if localPlayer.augmentId != Augment.NO_PREFERENCE else ''}",
-        [
+        padLeftHudText([
             " ",
             f"+{AUGMENT_KEVLAR_ARMOR} armor, +{AUGMENT_KEVLAR_KNOCKBACK_RESIST}% knockback resist. +{AUGMENT_KEVLAR_RANGED_DMG_RESIST}% ranged/ability dmg resist",
             f"Dash in move direction ({compactHudNumber(DASH_PHASE_DURATION)}s invuln). {DASH_MAX_CHARGES} charges, {DASH_COOLDOWN}s/charge",
@@ -16,8 +16,8 @@ macro createStartMenuAugmentHud():
             f"+{SCAVENGER_BACKPACK_CAPACITY} powerup slots. Zombie deaths in {ENGINEER_COLLECTION_RANGE}m: {SCAVENGER_LOOT_CHANCE}% chance for powerup (fills active slot, then bag)",
             f"{SURVIVALIST_LIFESTEAL_PCT}% lifesteal. +{SURVIVALIST_BONUS_HP} recoverable HP",
             "Ride nearby ally and share combined HP"
-        ][localPlayer.augmentId],
+        ][localPlayer.augmentId]),
         "Change Selection (Press [{0}])".format(inputBindingString(Button.INTERACT)),
-        HudPosition.ACTUALLY_LEFT, 4, AUGMENT_COLORS[localPlayer.augmentId], AUGMENT_COLORS[localPlayer.augmentId], AUGMENT_COLORS[localPlayer.augmentId],
+        HudPosition.LEFT, 4, AUGMENT_COLORS[localPlayer.augmentId], AUGMENT_COLORS[localPlayer.augmentId], AUGMENT_COLORS[localPlayer.augmentId],
         HudReeval.VISIBILITY_STRING_AND_COLOR
     )

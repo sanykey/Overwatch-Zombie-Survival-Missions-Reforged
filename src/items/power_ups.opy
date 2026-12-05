@@ -2,6 +2,7 @@
 subroutine useWrestlerGrabOrThrow
 
 subroutine playAquaPowerUpSound
+subroutine createTimedPowerUpHud
 
 subroutine powerUpUsage
 subroutine playerForceField
@@ -19,6 +20,17 @@ subroutine removeGroundPowerUp
 #!define GROUND_POWER_UP_LIMIT 35
 # Synchronous removal index shared by pickup and eviction.
 #!define groundPowerUpRemovalIndex tmp1
+
+# Rows in createTimedPowerUpHud follow this order.
+enum PowerUpTimerHud:
+    FORCE_FIELD = 0,
+    HEALING_BEACON = 1,
+    SENTRY_TURRET = 2,
+    SUPER_NANO = 3,
+    ULTIMATE_CHARGER = 4,
+
+# Synchronous timer type. Only its captured selection can outlive the call.
+#!define powerUpTimerHudIndex tmp0
 
 # Render the shared expiry without writing a countdown on every worker tick.
 macro powerUpSecondsRemaining(deadline):
@@ -214,7 +226,7 @@ rule "EFFECT/TEXT (PERMANENT)":
             "Ultimate Charger",
             "Stun"
         ][localPlayer.powerUpItemId - 1],
-        "Hold [{0}] to drop your power up".format(inputBindingString(Button.RELOAD)),
+        padLeftHudText("Hold [{0}] to drop your power up".format(inputBindingString(Button.RELOAD))),
         "{0} [{1}] {2}".format(
             "Look at a teammate and hold" if localPlayer.powerUpItemId == PowerUpItem.REVIVE else "Hold",
             inputBindingString(Button.INTERACT),
@@ -232,7 +244,7 @@ rule "EFFECT/TEXT (PERMANENT)":
                 "to stun nearby enemies"
             ][localPlayer.powerUpItemId - 1]
         ),
-        HudPosition.ACTUALLY_LEFT,
+        HudPosition.LEFT,
         100,
         powerUpColorListConst[localPlayer.powerUpItemId - 1],
         powerUpColorListConst[localPlayer.powerUpItemId - 1],
@@ -287,3 +299,23 @@ def dropCarriedPowerUps():
     supplyPowerUpPositionList = supplyPowerUpPositionList.concat(droppedPowerUpIds.map(lambda _, index: droppedPowerUpPosition + index * 0.75 * Vector.RIGHT))
     eventPlayer.powerUpItemId = PowerUpItem.NONE
     playEffect(eventPlayer, DynamicEffect.DEBUFF_IMPACT_SOUND, Color.WHITE, eventPlayer.getPosition(), 25)
+
+
+def createTimedPowerUpHud():
+    # Capture the timer type at creation. Reevaluate the owning player's deadline so refreshes extend the timer.
+    hudHeader(
+        eventPlayer,
+        "{0}: {1}s".format(
+            evalOnce(["Force Field", "Beacon of Healing", "Sentry Turret", "Super Nano", "Ultimate Charger"][powerUpTimerHudIndex]),
+            powerUpSecondsRemaining([
+                eventPlayer.powerUpForceFieldEndsAt,
+                eventPlayer.powerUpHealBeaconEndsAt,
+                eventPlayer.powerUpTurretEndsAt,
+                eventPlayer.powerUpSuperNanoEndsAt,
+                eventPlayer.powerUpUltimateEndsAt,
+            ][evalOnce(powerUpTimerHudIndex)])
+        ),
+        HudPosition.RIGHT, 0.2,
+        [Color.BLUE, Color.YELLOW, Color.ORANGE, Color.RED, Color.RED][powerUpTimerHudIndex],
+        HudReeval.VISIBILITY_AND_STRING
+    )
