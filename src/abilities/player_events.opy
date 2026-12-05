@@ -3,7 +3,7 @@
 def applyHitEnhancements():
     @Name "applyHitEnhancements"
 
-    # Scripted hit inputs: tmp3 is the target, tmp2 is actual health lost.
+    # tmp3 is the target. tmp2 is native event damage or health lost to scripted damage.
     # No waits/async calls; tmp0/tmp1 (Telekinesis targets/damage) survive.
     if enhancementHitDamage <= 0:
         return
@@ -71,8 +71,7 @@ rule "PLAYER DEALT FINAL BLOW":
             if killZoneEliminationScore >= ELIMINATIONS_NEEDED_PER_OBJECTIVE:
                 isObjectiveComplete = true
                 #Give all bots a long respawn time
-                getPlayers(Team.2).botRespawnDelay = 12
-                botSpawnTimeList = botSpawnTimeList.map(lambda _: getTotalTimeElapsed() + 12)
+                delayObjectiveZombieRespawns()
         #Adjust Kill Zone Positions
         killZoneCenter += 0.5 * directionTowards(killZoneCenter, victim)
 
@@ -128,10 +127,10 @@ rule "PLAYER DEALT DAMAGE":
     if eventAbility == null:
         return
 
-    if eventPlayer.enhancementId == Enhancement.PYROTECHNIC:
-        applyPyrotechnicHitMacro(victim)
-    elif eventPlayer.enhancementId == Enhancement.VITAL_CHARGE:
-        applyVitalChargeHitMacro(victim)
+    if eventPlayer.enhancementId in [Enhancement.PYROTECHNIC, Enhancement.VITAL_CHARGE]:
+        enhancementHitDamage = eventDamage
+        enhancementHitVictim = victim
+        applyHitEnhancements()
 
 
 rule "AUSPEX MARK CLEARS ON DEATH":

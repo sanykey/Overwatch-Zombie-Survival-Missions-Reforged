@@ -39,7 +39,7 @@ rule "[CHARGE_BATTERY] PLACE BATTERY":
     checkEnhancementPlacement()
     if isEnhancementPlacementInvalid:
         return
-    eventPlayer.enhancementBatteryPosition = raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, getAllPlayers(), false)
+    eventPlayer.enhancementBatteryPosition = enhancementPlacementPosition
     #Charge Battery cooldown
     eventPlayer.enhancementBatteryPlacementCooldown = CHARGE_BATTERY_PLACEMENT_COOLDOWN
     playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.YELLOW, eventPlayer.enhancementBatteryPosition, 2)

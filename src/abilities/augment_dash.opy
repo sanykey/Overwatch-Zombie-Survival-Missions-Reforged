@@ -6,6 +6,8 @@
 
 # Dash samples movement on the second Jump press. Reuse the same scratch for
 # the velocity correction. Both values are consumed before any wait.
+subroutine clearDashProtectionSmoke
+
 #!define augmentDashDirection tmp0
 #!define augmentDashVelocityDelta tmp0
 
@@ -74,8 +76,7 @@ rule "[DASH] SMOKE FADE":
 
     # No waits: cleanup and activation cannot retain a stale entity/deadline.
     # Clearing the handle also rearms this rule for the next window.
-    destroyEffect(eventPlayer.augmentDashSmokeEntity)
-    eventPlayer.augmentDashSmokeEntity = null
+    clearDashProtectionSmoke()
     # Recompute intake exactly with the aura's removal: a Super Nano or
     # ultimate resist active underneath must survive the dash window.
     applyDamageReceivedModifier()
@@ -96,6 +97,10 @@ macro clearDashProtectionOnDeath():
         # A death inside the resist window must not carry the 0% damage intake
         # or the knockback immunity into the next life before the deadline passes.
         if eventPlayer.augmentDashSmokeEntity != null:
-            destroyEffect(eventPlayer.augmentDashSmokeEntity)
-            eventPlayer.augmentDashSmokeEntity = null
+            clearDashProtectionSmoke()
             eventPlayer.setKnockbackReceived(100)
+
+
+def clearDashProtectionSmoke():
+    destroyEffect(eventPlayer.augmentDashSmokeEntity)
+    eventPlayer.augmentDashSmokeEntity = null

@@ -27,8 +27,7 @@ macro useWrestlerPull():
         wrestlerPullTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(wrestlerPullTarget, eventPlayer)), -15), distance(wrestlerPullTarget, eventPlayer) * WRESTLER_PULL_FORCE_MULTIPLIER, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
     # Always clean up, including release, death, hero change or end of gameplay.
     wait(WRESTLER_PULL_BEAM_DURATION, Wait.IGNORE_CONDITION)
-    destroyEffect(eventPlayer.enhancementAttackBeamEntity)
-    eventPlayer.enhancementAttackBeamEntity = null
+    clearEnhancementAttackBeam()
 
 
 def useWrestlerGrabOrThrow():

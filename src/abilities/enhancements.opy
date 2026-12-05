@@ -4,6 +4,7 @@ subroutine resetBattleAbilityCharge
 subroutine startPupDefaultChase
 subroutine resetPupColorAndBeam
 subroutine applyBulkingSeasonStats
+subroutine clearEnhancementAttackBeam
 
 #!include "enhancement_zombie_hybrid.opy"
 #!include "enhancement_pyrotechnic.opy"
@@ -15,12 +16,20 @@ subroutine applyBulkingSeasonStats
 #!include "enhancement_plague_doctor.opy"
 
 def checkEnhancementPlacement():
-    # Synchronous output only: no waits, asynchronous work or nested calls before the caller reads tmp0.
-    # Keep the 31 m validation ray separate from each caller's 30 m placement ray and its player filters.
-    # The caller must return on rejection; returning here alone would not cancel placement.
+    # Synchronous outputs in tmp0 and tmp1. Callers must check validity before reading the position.
+    # Keep the 31 m validation ray and 30 m placement ray separate: their player filters differ.
     isEnhancementPlacementInvalid = distance(eventPlayer.getEyePosition(), raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 31, null, null, false)) > 30 or eventPlayer.isDead()
+    if not isEnhancementPlacementInvalid:
+        enhancementPlacementPosition = raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, getAllPlayers(), false)
+
 
 #!include "enhancement_pup.opy"
+
+
+def clearEnhancementAttackBeam():
+    destroyEffect(eventPlayer.enhancementAttackBeamEntity)
+    eventPlayer.enhancementAttackBeamEntity = null
+
 
 rule "ENHANCEMENT ATTACK BEAM DISCONNECT CLEANUP":
     @Event playerLeft

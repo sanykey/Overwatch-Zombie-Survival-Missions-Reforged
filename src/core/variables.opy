@@ -2,8 +2,9 @@
 
 #!include "enums.opy"
 
-# Synchronous placement helper output; consume before waits or asynchronous work.
+# Synchronous placement helper outputs; consume before waits or asynchronous work.
 #!define isEnhancementPlacementInvalid tmp0
+#!define enhancementPlacementPosition tmp1
 
 #!define healthpacksCureNormally (difficultySetting < Difficulty.EXPERT or getMatchTime() > matchEndTime)
 

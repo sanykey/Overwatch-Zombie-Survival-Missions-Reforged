@@ -136,7 +136,8 @@ rule "BOSS DIES (ALL BOSS OBJECTIVES)":
         if attacker.getTeam() == getOppositeTeam(eventPlayer.getTeam()):
             eventPlayer.botBossHealth = eventDamage - BOSS_ENVIRONMENT_DAMAGE
             # Only the scripted health loss counts, capped by remaining HP.
-            applySurvivalistLifesteal(attacker, min(eventDamage, BOSS_ENVIRONMENT_DAMAGE))
+            creditedEnvironmentDamage = min(eventDamage, BOSS_ENVIRONMENT_DAMAGE)
+            applyEnvironmentLifesteal()
         else:
             eventPlayer.botBossHealth = eventDamage
         if eventPlayer.botBossHealth > 0:

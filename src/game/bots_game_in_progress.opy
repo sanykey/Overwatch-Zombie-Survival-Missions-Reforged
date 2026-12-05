@@ -147,7 +147,8 @@ rule "BOT DIES":
     # Environmental deaths do not grant normal damage-event lifesteal.
     # Heal the credited survivor before any death-handler waits.
     if eventWasEnvironment and attacker.getTeam() == Team.1:
-        applySurvivalistLifesteal(attacker, eventDamage)
+        creditedEnvironmentDamage = eventDamage
+        applyEnvironmentLifesteal()
     # Engineer/Scavenger collection: synchronous, before any death-handler waits.
     collectNearbyZombieLoot()
 

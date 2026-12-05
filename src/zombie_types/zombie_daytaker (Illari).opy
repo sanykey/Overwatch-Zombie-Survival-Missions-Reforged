@@ -31,8 +31,7 @@ rule "DAYTAKER (ILLARI) BURST":
         lbl_0:
         stopChasing(eventPlayer.botDaytakerCharge)
         eventPlayer.botDaytakerCharge = 0
-        detachAbilityTarget()
-        eventPlayer.botAbilityTarget.isAttached = false
+        detachZombieAbilityTarget()
         goto lbl_1
     #Abort
     if eventPlayer.isDead():
@@ -50,8 +49,7 @@ rule "DAYTAKER (ILLARI) BURST":
     eventPlayer.startThrottleInDirection(Vector.FORWARD, 1, Relativity.TO_PLAYER, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE)
     #Eject zombies
     if eventPlayer.isAlive() and eventPlayer.botAbilityTarget.isAlive():
-        detachAbilityTarget()
-        eventPlayer.botAbilityTarget.isAttached = false
+        detachZombieAbilityTarget()
         #Boss Collision
         if eventPlayer in bossStateList:
             eventPlayer.botIsWallPhaseAllowed = false
@@ -59,10 +57,13 @@ rule "DAYTAKER (ILLARI) BURST":
         eventPlayer.forceButtonPress(Button.ABILITY_1)
         wait(0.2)
         playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, eventPlayer.botAbilityTarget.getPosition(), 1.5 * eventPlayer.botAbilityTarget.sizeScale)
-        if eventPlayer.botTarget != null:
-            eventPlayer.botAbilityTarget.applyImpulse(directionTowards(eventPlayer.botAbilityTarget, eventPlayer.botTarget.getEyePosition() + (3 * eventPlayer.botTarget.sizeScale) * Vector.UP), 20 + 9 * eventPlayer.sizeScale, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
-        else:
-            eventPlayer.botAbilityTarget.applyImpulse(directionFromAngles(eventPlayer.getHorizontalFacingAngle(), -35), 20 + 9 * eventPlayer.sizeScale, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
+        eventPlayer.botAbilityTarget.applyImpulse(
+            directionTowards(
+                eventPlayer.botAbilityTarget,
+                eventPlayer.botTarget.getEyePosition() + (3 * eventPlayer.botTarget.sizeScale) * Vector.UP
+            ) if eventPlayer.botTarget != null else directionFromAngles(eventPlayer.getHorizontalFacingAngle(), -35),
+            20 + 9 * eventPlayer.sizeScale, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION
+        )
     eventPlayer.botAbilityTarget = null
     lbl_1:
     wait(0.1)

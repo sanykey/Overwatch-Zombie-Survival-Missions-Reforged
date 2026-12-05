@@ -28,7 +28,7 @@ macro placeLaserBarricadeAugmentMacro():
     eventPlayer.augmentBarrierRegenAt = 0
     eventPlayer.augmentBarrierHealth = 10000
     #Barrier center point
-    eventPlayer.augmentBarrierPosition = raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, getAllPlayers(), false)
+    eventPlayer.augmentBarrierPosition = enhancementPlacementPosition
     # Compute the rotated half-width once and use it for both corners before any wait.
     #!define barrierCornerOffset tmp0
     barrierCornerOffset = worldVector((0.5 * LASER_BARRICADE_AUGMENT_WIDTH) * Vector.LEFT, eventPlayer, Transform.ROTATION)

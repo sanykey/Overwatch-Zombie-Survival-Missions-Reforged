@@ -29,8 +29,7 @@ macro useAuspexScan():
         eventPlayer, Status.HACKED, AUSPEX_MARK_DURATION)
 
     wait(0.5, Wait.IGNORE_CONDITION)
-    destroyEffect(eventPlayer.enhancementAttackBeamEntity)
-    eventPlayer.enhancementAttackBeamEntity = null
+    clearEnhancementAttackBeam()
 
 
 def clearAuspexMark():

@@ -47,7 +47,8 @@ rule "DOMINA BARRIER ARRAY DURABILITY":
     @Condition eventPlayer.isHoldingButton(Button.SECONDARY_FIRE) == true
     @Condition eventPlayer.getAbilityCooldown(Button.SECONDARY_FIRE) <= 0
 
-    if bulkingSeasonMaxHealthPct() > DOMINA_BARRIER_HEALTH_PCT:
+    calculateBulkingHealthScale()
+    if bulkingHealthScalePct > DOMINA_BARRIER_HEALTH_PCT:
         return
 
     waitUntil(not eventPlayer.isHoldingButton(Button.SECONDARY_FIRE), Math.INFINITY)
@@ -55,12 +56,14 @@ rule "DOMINA BARRIER ARRAY DURABILITY":
         return
 
     # Barrier strength uses the temporary native health scale at deployment.
-    eventPlayer.dominaHealthBeforeBarrier = eventPlayer.getHealth() if eventPlayer.enhancementId == Enhancement.BULKING_SEASON and bulkingSeasonMaxHealthPct() > DOMINA_BARRIER_HEALTH_PCT else 0
+    calculateBulkingHealthScale()
+    eventPlayer.dominaHealthBeforeBarrier = eventPlayer.getHealth() if eventPlayer.enhancementId == Enhancement.BULKING_SEASON and bulkingHealthScalePct > DOMINA_BARRIER_HEALTH_PCT else 0
     eventPlayer.setMaxHealth(DOMINA_BARRIER_HEALTH_PCT)
 
     waitUntil(eventPlayer.getAbilityCooldown(Button.SECONDARY_FIRE) > 0, 0.2)
     wait(0.08)
     # Recompute after the waits so changes to Bulking Season stacks take effect.
-    eventPlayer.setMaxHealth(bulkingSeasonMaxHealthPct() if eventPlayer.enhancementId == Enhancement.BULKING_SEASON else 100)
+    calculateBulkingHealthScale()
+    eventPlayer.setMaxHealth(bulkingHealthScalePct if eventPlayer.enhancementId == Enhancement.BULKING_SEASON else 100)
     if eventPlayer.dominaHealthBeforeBarrier > 0:
         eventPlayer.setHealth(min(eventPlayer.dominaHealthBeforeBarrier, eventPlayer.getMaxHealth()))

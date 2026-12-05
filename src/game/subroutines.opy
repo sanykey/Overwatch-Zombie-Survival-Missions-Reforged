@@ -1,4 +1,7 @@
 #!mainFile "../../main.opy"
+subroutine delayObjectiveZombieRespawns
+subroutine calculateBulkingHealthScale
+subroutine detachZombieAbilityTarget
 subroutine detachAbilityTarget
 subroutine detachHitchhikerPassenger
 
@@ -57,8 +60,12 @@ macro slimerTentacleOrigin():
     eventPlayer.getEyePosition() + offsetUpHalfConst * (eventPlayer.sizeScale if eventPlayer.isInAir() else 0)
 
 
-macro bulkingSeasonMaxHealthPct():
-    min(BULKING_SEASON_MAX_HP_MULTIPLIER * 100, 100 + eventPlayer.enhancementBulkStacks * BULKING_SEASON_HP_PER_STACK_PCT)
+# Recompute immediately before use. The caller must consume this output before waiting.
+#!define bulkingHealthScalePct tmp0
+
+
+def calculateBulkingHealthScale():
+    bulkingHealthScalePct = min(BULKING_SEASON_MAX_HP_MULTIPLIER * 100, 100 + eventPlayer.enhancementBulkStacks * BULKING_SEASON_HP_PER_STACK_PCT)
 
 
 macro damageWithEnhancements(amount, target):
@@ -878,8 +885,7 @@ def explosionSequence():
 def illariUlt():
     @Name "DAYTAKER'S REVENGE (BOSS)"
     
-    detachAbilityTarget()
-    eventPlayer.botAbilityTarget.isAttached = false
+    detachZombieAbilityTarget()
     eventPlayer.botAbilityTarget = null
     eventPlayer.setAbilityCooldown(Button.ABILITY_1, 10)
     eventPlayer.setUltCharge(100)
@@ -988,8 +994,19 @@ def detachAbilityTarget():
     eventPlayer.botAbilityTarget.detach()
 
 
+def detachZombieAbilityTarget():
+    # Daytaker marks its target as attached. Sigma uses detachAbilityTarget alone.
+    eventPlayer.botAbilityTarget.detach()
+    eventPlayer.botAbilityTarget.isAttached = false
+
+
 def useChargedUltimate():
     @Name "useChargedUltimate"
 
     eventPlayer.setUltCharge(100)
     eventPlayer.forceButtonPress(Button.ULTIMATE)
+
+
+def delayObjectiveZombieRespawns():
+    getPlayers(Team.2).botRespawnDelay = 12
+    botSpawnTimeList = botSpawnTimeList.map(lambda _: getTotalTimeElapsed() + 12)

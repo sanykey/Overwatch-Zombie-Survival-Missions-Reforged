@@ -31,5 +31,4 @@ macro useBoltStrike():
     damage(boltStrikeSplashTargets, eventPlayer, BOLT_STRIKE_SPLASH_DAMAGE)
 
     wait(BOLT_STRIKE_BEAM_DURATION, Wait.IGNORE_CONDITION)
-    destroyEffect(eventPlayer.enhancementAttackBeamEntity)
-    eventPlayer.enhancementAttackBeamEntity = null
+    clearEnhancementAttackBeam()
