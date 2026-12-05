@@ -10,6 +10,7 @@
 ### Fixes
 
 - The support enhancement that turns healing and assists into bonus damage is now called **Vital Charge**.
+- Survivor Sombra now drops out of zombie targeting after a confirmed Translocator activation, for up to 6.8 seconds instead of 6.5.
 
 ### Balance
 

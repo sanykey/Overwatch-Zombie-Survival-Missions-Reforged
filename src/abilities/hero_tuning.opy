@@ -18,10 +18,11 @@ rule "SOMBRA USES TRANSLOCATOR":
     @Event eachPlayer
     @Team 1
     @Hero sombra
-    @Condition eventPlayer.getAbilityCooldown(Button.ABILITY_2)
+    @Condition eventPlayer.isUsingAbility2() == true
     
+    wait(0.1, Wait.ABORT_WHEN_FALSE)
     eventPlayer.invisibilityCount++
-    waitUntil(eventPlayer.isUsingUltimate() or [Button.PRIMARY_FIRE, Button.ABILITY_1, Button.MELEE].any(lambda x: eventPlayer.isHoldingButton(x) and not eventPlayer.getAbilityCooldown(x)), 6.5)
+    waitUntil(eventPlayer.isUsingUltimate() or [Button.PRIMARY_FIRE, Button.ABILITY_1, Button.MELEE].any(lambda x: eventPlayer.isHoldingButton(x) and not eventPlayer.getAbilityCooldown(x)), 6.8)
     eventPlayer.invisibilityCount--
 
 
