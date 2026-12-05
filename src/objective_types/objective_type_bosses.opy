@@ -73,8 +73,7 @@ rule "BOT BECOMES BOSS":
     eventPlayer.setHealth(eventPlayer.getMaxHealth())
     eventPlayer.stopThrottleInDirection()
     eventPlayer.setStatusEffect(null, Status.ROOTED, Math.INFINITY)
-    eventPlayer.disableEnvironmentCollision(false)
-    eventPlayer.botIsWallCollisionEnabled = false
+    disableBotWallCollision()
     eventPlayer.botPotentialTargetList = []
     eventPlayer.stopForcingButton(Button.SECONDARY_FIRE)
     eventPlayer.setKnockbackReceived(50)
@@ -88,8 +87,7 @@ rule "BOT BECOMES BOSS":
     eventPlayer.clearStatusEffect(Status.ROOTED)
     bossesStateList[1] = distance(eventPlayer, eventPlayer.getEyePosition())
     wait(1)
-    eventPlayer.enableEnvironmentCollision()
-    eventPlayer.botIsWallCollisionEnabled = true
+    enableBotWallCollision()
 
 
 rule "BOSS STUCK":
@@ -107,8 +105,7 @@ rule "BOSS STUCK":
     eventPlayer.botIsWallCollisionEnabled = false
     eventPlayer.disableEnvironmentCollision(false)
     wait(3)
-    eventPlayer.enableEnvironmentCollision()
-    eventPlayer.botIsWallCollisionEnabled = true
+    enableBotWallCollision()
     if ruleCondition:
         loop()
 
@@ -189,8 +186,7 @@ rule "BOSS TAKES KNOCKBACK":
     @Condition eventPlayer.botIsWallCollisionEnabled == false
     @Condition eventPlayer in bossesStateList == true
     
-    eventPlayer.enableEnvironmentCollision()
-    eventPlayer.botIsWallCollisionEnabled = true
+    enableBotWallCollision()
 
 
 rule "BOSS TELEPORT TO TARGET IF NOT USED":

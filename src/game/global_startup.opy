@@ -201,8 +201,7 @@ rule "VARIABLE ASSIGNMENT":
     initializeImmutableVariables()
     if getCurrentGamemode() == Gamemode.CTF:
         attackSpawnRooms = sorted(getSpawnPoints(Team.2), lambda x: distance(x, getFlagPosition(Team.2)))[0]
-    elif getCurrentGamemode() == Gamemode.TDM:
-    else:
+    elif getCurrentGamemode() != Gamemode.TDM:
         matchEndTime = 0.1
     #Determines if current game mode is base or arcade
     isSpecialGameMode = true if getCurrentGamemode() in [Gamemode.TDM, Gamemode.CTF, Gamemode.PUSH, Gamemode.CONTROL] else false

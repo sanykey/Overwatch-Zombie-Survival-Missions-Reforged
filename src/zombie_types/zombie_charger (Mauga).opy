@@ -16,8 +16,7 @@ rule "CHARGER (MAUGA) CHARGE":
 
     wait(0.25, Wait.ABORT_WHEN_FALSE)
     eventPlayer.botIsWallPhaseAllowed = false
-    eventPlayer.enableEnvironmentCollision()
-    eventPlayer.botIsWallCollisionEnabled = true
+    enableBotWallCollision()
     eventPlayer.botIsFacingOverridden = true
     eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 1500 if eventPlayer.botIsAttached else 0 if eventPlayer.botIsCrowdControlled else 100)
     eventPlayer.botIsThrottleOverridden = true

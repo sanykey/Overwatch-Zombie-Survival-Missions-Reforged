@@ -2,6 +2,8 @@
 subroutine delayObjectiveZombieRespawns
 subroutine calculateBulkingHealthScale
 subroutine detachZombieAbilityTarget
+subroutine enableBotWallCollision
+subroutine disableBotWallCollision
 subroutine detachAbilityTarget
 subroutine detachHitchhikerPassenger
 
@@ -753,17 +755,18 @@ def selectBotTarget():
     eventPlayer.botPotentialTargetList = botSelectionCandidateList
     # botSelectionCandidateIndex: candidate-target index, to select the first target visible to this bot.
     #!define botSelectionCandidateIndex tmp0
-    # Only a candidate that passed line of sight may become the search result.
-    eventPlayer.botCandidateTarget = null
+    # No waits during the search. Publish the first visible candidate, or clear the slot on exhaustion.
     for botSelectionCandidateIndex in range(len(botSelectionCandidateList)):
-        if botSelectionCandidateList[botSelectionCandidateIndex] in botTargetProbeCandidates:
-            if not botSelectionCandidateList[botSelectionCandidateIndex] in botTargetProbeVisible:
+        eventPlayer.botCandidateTarget = botSelectionCandidateList[botSelectionCandidateIndex]
+        if eventPlayer.botCandidateTarget in botTargetProbeCandidates:
+            if not eventPlayer.botCandidateTarget in botTargetProbeVisible:
                 continue
         # Priority candidates outside the periodic probe still get a fresh check.
-        elif not isInLoS(botSelectionCandidateList[botSelectionCandidateIndex].getEyePosition(), eventPlayer.getPosition() + losOffsetConst):
+        elif not isInLoS(eventPlayer.botCandidateTarget.getEyePosition(), eventPlayer.getPosition() + losOffsetConst):
             continue
-        eventPlayer.botCandidateTarget = botSelectionCandidateList[botSelectionCandidateIndex]
-        break
+        goto botTargetSearchDone
+    eventPlayer.botCandidateTarget = null
+    botTargetSearchDone:
     if DEBUG_BOT_AI_LOGS_ACTIVE and eventPlayer.botCandidateTarget == null:
         debugBotTargetMisses++
     if eventPlayer.isAlive():
@@ -811,8 +814,7 @@ def botRespawnInitialization():
         eventPlayer.startModifyingVoicelinePitch(0.5 + (1 / (eventPlayer.sizeScale + 1)) + 0.25 * (sinDeg(getTotalTimeElapsed() * evalOnce(random.uniform(360, 720)))))
     eventPlayer.stopForcingButton(Button.CROUCH)
     eventPlayer.stopForcingButton(Button.PRIMARY_FIRE)
-    eventPlayer.enableEnvironmentCollision()
-    eventPlayer.botIsWallCollisionEnabled = true
+    enableBotWallCollision()
     eventPlayer.enablePlayerCollision()
     eventPlayer.botIsAttached = false
     eventPlayer.botIsFacingOverridden = false
@@ -830,10 +832,8 @@ def botRespawnInitialization():
             minibossMutationMacro()
             wait(2)
     botStatManagementMacro()
-    if eventPlayer in miniBossList == true:
-        goto lbl_0
-    mutationsMacro()
-    lbl_0:
+    if eventPlayer not in miniBossList:
+        mutationsMacro()
     applyCurrentSizeScale()
     botEntityManagementMacro()
     waitUntil(eventPlayer.getHealth() >= eventPlayer.botBaseHealth, 5)
@@ -1020,3 +1020,13 @@ def useChargedUltimate():
 def delayObjectiveZombieRespawns():
     getPlayers(Team.2).botRespawnDelay = 12
     botSpawnTimeList = botSpawnTimeList.map(lambda _: getTotalTimeElapsed() + 12)
+
+
+def enableBotWallCollision():
+    eventPlayer.enableEnvironmentCollision()
+    eventPlayer.botIsWallCollisionEnabled = true
+
+
+def disableBotWallCollision():
+    eventPlayer.disableEnvironmentCollision(false)
+    eventPlayer.botIsWallCollisionEnabled = false

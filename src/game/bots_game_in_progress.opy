@@ -91,11 +91,9 @@ rule "BOT INITIALIZATION":
     wait(1, Wait.ABORT_WHEN_FALSE)
     eventPlayer.startHealingOverTime(null, Math.INFINITY, 9999)
     eventPlayer.botRespawnDelay = 0
-    if customTeleportPositionList != []:
-        eventPlayer.botCustomTeleportPosition = customTeleportPositionList[0]
-        del customTeleportPositionList[0]
-    else:
-        eventPlayer.botCustomTeleportPosition = null
+    # An empty queue yields a null-equivalent first element.
+    eventPlayer.botCustomTeleportPosition = customTeleportPositionList[0]
+    del customTeleportPositionList[0]
     eventPlayer.botIsTeleportAllowed = false
     #Damage over time duration
     chaseAtRate(eventPlayer.damageOverTimeRemaining, -1, 0.95, ChaseRateReeval.NONE)
@@ -128,10 +126,7 @@ rule "KILL BOTS THAT ARE STUCK OR ARE NOT MOVING":
     @Condition (not magnitude(eventPlayer.getThrottle()) or eventPlayer.getHorizontalSpeed() < 1 * eventPlayer.botThrottleSpeed * eventPlayer.movementSpeedScale) == true
     @Condition playerTargetList.all(lambda x: distance(eventPlayer, x) > 2.1 * eventPlayer.sizeScale) == true
     
-    if eventPlayer.botTarget != null:
-        wait(random.uniform(7.5, 12.5), Wait.ABORT_WHEN_FALSE)
-    else:
-        wait(5, Wait.ABORT_WHEN_FALSE)
+    wait(random.uniform(7.5, 12.5) if eventPlayer.botTarget != null else 5, Wait.ABORT_WHEN_FALSE)
     eventPlayer.teleport(-500 * Vector.UP)
     if ruleCondition:
         loop()
@@ -176,7 +171,7 @@ rule "BOT DIES":
         miniBossList.remove(eventPlayer)
         retireDeadBot()
         return
-    elif eventWasEnvironment and magnitude((eventPlayer.getPosition() - eventPlayer.botTeleportPosition) * horizontalMaskConst) < 10:
+    if magnitude((eventPlayer.getPosition() - eventPlayer.botTeleportPosition) * horizontalMaskConst) < 10:
         eventPlayer.botIsTeleportConfirmed = false
     eventPlayer.botIsTeleporting = true
     eventPlayer.teleport(vect(500, 50, 500))
@@ -395,16 +390,14 @@ rule "BOTS MOVE THROUGH SPAWN DOORS":
     )) == true
     
     wait(0.125, Wait.ABORT_WHEN_FALSE)
-    eventPlayer.disableEnvironmentCollision(false)
-    eventPlayer.botIsWallCollisionEnabled = false
+    disableBotWallCollision()
     if eventPlayer in bossStateList:
         wait(2, Wait.RESTART_WHEN_TRUE)
     else:
         wait(1)
     if ruleCondition:
         loop()
-    eventPlayer.enableEnvironmentCollision()
-    eventPlayer.botIsWallCollisionEnabled = true
+    enableBotWallCollision()
     if not eventPlayer in bossStateList:
         wait(5)
 
@@ -498,10 +491,10 @@ def enterExitTeleport():
             # Use the same synchronous lookup for the cache hit and its waypoint.
             #!define teleportExitSpawnIndex tmp0
             teleportExitSpawnIndex = botSpawnPointList.index(eventPlayer.botTeleportPosition)
-            if teleportExitSpawnIndex != -1:
-                eventPlayer.startThrottleInDirection(directionTowards(eventPlayer, botSpawnWaypointList[teleportExitSpawnIndex]), eventPlayer.botThrottleSpeed, Relativity.TO_WORLD, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE)
-            else:
-                eventPlayer.startThrottleInDirection(directionFromAngles(random.randint(-90, 90) + horizontalAngleOfDirection(directionTowards(eventPlayer, sorted(getLivingPlayers(Team.1).filter(lambda player: player.hasSpawned()), lambda x: distance(eventPlayer, x))[0])), 0), eventPlayer.botThrottleSpeed, Relativity.TO_WORLD, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE)
+            eventPlayer.startThrottleInDirection(
+                directionTowards(eventPlayer, botSpawnWaypointList[teleportExitSpawnIndex]) if teleportExitSpawnIndex != -1 else directionFromAngles(random.randint(-90, 90) + horizontalAngleOfDirection(directionTowards(eventPlayer, sorted(getLivingPlayers(Team.1).filter(lambda player: player.hasSpawned()), lambda x: distance(eventPlayer, x))[0])), 0),
+                eventPlayer.botThrottleSpeed, Relativity.TO_WORLD, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE
+            )
         else:
             startRule(restoreDefaultFacingMovement, StartRuleBehavior.NOOP)
 
