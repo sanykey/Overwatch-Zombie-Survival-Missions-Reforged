@@ -509,13 +509,14 @@ playervar actorAbilitySlot1  # Existing per-zombie ability state or Team 1 Rescu
 
 playervar objectiveTypeSnapshot  # Last objective type whose per-actor visuals were initialized; used on both teams.
 
-playervar visualEntityIdList  # Zombie effects or Team 1 objective icons retained for yielding cleanup.
+playervar visualEntityIdList  # Team 2 effects retained for yielding cleanup; Team 1 human camera mode.
 # Per-zombie effects created by bot entity management/mutations.
 #!define botVisualEntityIdList visualEntityIdList
-# Team 1 objective icons removed by player objective visual management.
-#!define playerObjectiveIconIdList visualEntityIdList
+# Human camera mode, including paused states. It survives respawns and hero changes.
+# The camera rule rereads it after its wait.
+#!define cameraMode visualEntityIdList
 
-playervar visualCleanupIndex  # Per-actor effect/icon cleanup index; the loops yield and cannot use global scratch.
+playervar visualCleanupIndex  # Per-zombie effect cleanup index; the loop yields and cannot use global scratch.
 
 playervar actorLoopSlot  # Team 2 Ensnarer melee index / Team 1 D.Mon shield-down time.
 # Repeated Hazard boss ultimate index.
@@ -780,13 +781,8 @@ playervar actorTeamSlot27  # Team 1: second barrier corner; Team 2: Auspex damag
 # Fraction of the amplified damage contributed by Auspex, cleared with the mark deadline.
 #!define botAuspexBonusFraction actorTeamSlot27
 
-playervar actorTeamSlot28  # Team 2: Biomorphing resource icon IDs; Team 1 humans: camera mode.
-# Zombie Biomorphing resource icon IDs; separate from the zombie visual-effect list.
-#!define botResourceIconIdList actorTeamSlot28
-# Human camera mode: first-person, standard third-person, or HM, with a paused state for each third-person mode.
-# Only Team 1 humans write/read this role; bot icon cleanup owns Team 2 receivers.
-# Third-person selection survives respawns and hero changes. The camera rule rereads the mode after its wait.
-#!define cameraMode actorTeamSlot28
+playervar actorTeamSlot28  # One Biomorphing resource icon ID per actor, on either team.
+#!define objectiveResourceIconId actorTeamSlot28
 
 playervar team1PositionSlot  # Team 1: humans' Pregame/extraction position or Rescue NPC path origin. No chase owns this slot.
 # Per-player position in the pregame hero-selection scene.
