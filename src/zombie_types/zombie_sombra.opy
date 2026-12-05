@@ -79,16 +79,21 @@ rule "SOMBRA HACKS SURVIVOR AFTER MELEE HIT":
     smallMessage(victim, "Sombra hacked you! Damage her to break free!")
     createBeam(getAllPlayers(), Beam.BAD, eventPlayer, victim, Color.RED, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     eventPlayer.botSombraHackBeam = getLastCreatedEntity()
-    while (
-        getTotalTimeElapsed() < eventPlayer.botSombraHackEndsAt
-        and isGameplayActive
-        and eventPlayer.isAlive() and not eventPlayer.botIsTeleporting
-        and not eventPlayer.isCrowdControlled and not eventPlayer.hasStatus(Status.HACKED)
-        and entityExists(victim) and victim.getTeam() == Team.1 and victim.isAlive()
-        and not victim.hasStatus(Status.INVINCIBLE) and not victim.hasStatus(Status.PHASED_OUT)
-        and distance(eventPlayer, victim) < 11
-        and isInLoS(eventPlayer.getEyePosition(), victim.getEyePosition(), BarrierLos.BLOCKED_BY_ALL_BARRIERS)
-    ):
+    # Keep the barrier-aware line-of-sight check outside the array.
+    while [
+        getTotalTimeElapsed() < eventPlayer.botSombraHackEndsAt,
+        isGameplayActive,
+        eventPlayer.isAlive(),
+        not eventPlayer.botIsTeleporting,
+        not eventPlayer.isCrowdControlled,
+        not eventPlayer.hasStatus(Status.HACKED),
+        entityExists(victim),
+        victim.getTeam() == Team.1,
+        victim.isAlive(),
+        not victim.hasStatus(Status.INVINCIBLE),
+        not victim.hasStatus(Status.PHASED_OUT),
+        distance(eventPlayer, victim) < 11,
+    ].all() and isInLoS(eventPlayer.getEyePosition(), victim.getEyePosition(), BarrierLos.BLOCKED_BY_ALL_BARRIERS):
         # Short overlapping pulses expire on release without clearing other sources' statuses.
         victim.setStatusEffect(eventPlayer, Status.ROOTED, 0.256)
         victim.setStatusEffect(eventPlayer, Status.HACKED, 0.256)
