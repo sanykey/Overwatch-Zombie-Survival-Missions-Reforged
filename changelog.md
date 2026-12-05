@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 4.1 - 2026-12-05
+
 ### New
 
 - Reload + Crouch + Jump cycles through first-person, standard third-person, and the new 3P HM camera. A small message confirms the selected mode.
