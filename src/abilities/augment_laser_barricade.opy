@@ -91,6 +91,7 @@ macro pushLaserBarricadeContacts():
     # barrierPushReferencePointList: both push reference points, reconstructed from saved geometry and consumed before wait.
     #!define barrierPushReferencePointList tmp1
     barrierPushReferencePointList = [eventPlayer.augmentBarrierPosition + eventPlayer.augmentBarrierFacing, eventPlayer.augmentBarrierPosition + eventPlayer.augmentBarrierFacing * -1]
+    barrierPushDirectionsTmp = barrierPushReferencePointList.map(lambda point: directionTowards(eventPlayer.augmentBarrierPosition, point))
     # barrierCollisionTargetIndex: barricade target index, to damage and push each zombie crossing the barrier.
     #!define barrierCollisionTargetIndex tmp0
     for barrierCollisionTargetIndex in range(len(eventPlayer.augmentBarrierTargetList)):
@@ -120,15 +121,16 @@ macro pushLaserBarricadeContacts():
         )
         if not magnitude(barrierCollisionTarget.getThrottle()):
             # Choose the nearer side. A tie keeps the first reference point.
-            barrierCollisionTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer.augmentBarrierPosition, barrierPushReferencePointList[
+            barrierCollisionTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(barrierPushDirectionsTmp[
                 1 if distance(barrierCollisionTarget, barrierPushReferencePointList[1]) < distance(barrierCollisionTarget, barrierPushReferencePointList[0]) else 0
-            ])), barrierImpulseVertical), 1, Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
+            ]), barrierImpulseVertical), 1, Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
         else:
+            barrierPushThrottleTmp = worldVector(barrierCollisionTarget.getThrottle(), barrierCollisionTarget, Transform.ROTATION)
             # Choose the side with the larger angle to the movement input. A tie keeps the last reference point.
-            barrierCollisionTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer.augmentBarrierPosition, barrierPushReferencePointList[
-                0 if angleBetweenVectors(worldVector(barrierCollisionTarget.getThrottle(), barrierCollisionTarget, Transform.ROTATION), directionTowards(eventPlayer.augmentBarrierPosition, barrierPushReferencePointList[0]))
-                > angleBetweenVectors(worldVector(barrierCollisionTarget.getThrottle(), barrierCollisionTarget, Transform.ROTATION), directionTowards(eventPlayer.augmentBarrierPosition, barrierPushReferencePointList[1])) else 1
-            ])), barrierImpulseVertical), 10, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
+            barrierCollisionTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(barrierPushDirectionsTmp[
+                0 if angleBetweenVectors(barrierPushThrottleTmp, barrierPushDirectionsTmp[0])
+                > angleBetweenVectors(barrierPushThrottleTmp, barrierPushDirectionsTmp[1]) else 1
+            ]), barrierImpulseVertical), 10, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
 
 
 rule "[LASER_BARRICADE AUGMENT] BLOCKS ZOMBIES":

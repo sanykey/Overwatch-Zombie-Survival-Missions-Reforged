@@ -98,7 +98,7 @@ rule "PLAYER SELECTS/RESELECTS HERO":
         return
     #Set invisiblity status to 0 each time hero is selected/reselected
     eventPlayer.invisibilityCount = 0
-    eventPlayer.setFacing(directionTowards(eventPlayer.pregamePosition, vect(startCamPos.x, eventPlayer.pregamePosition.y, startCamPos.z)), Relativity.TO_WORLD)
+    eventPlayer.setFacing(normalize((startCamPos - eventPlayer.pregamePosition) * horizontalMaskConst), Relativity.TO_WORLD)
     wait()
     eventPlayer.pregameState = PregameState.HERO_SELECTED
     wait()

@@ -72,7 +72,7 @@ rule "GLOBAL MENU INITIALIZATION":
                 for menuVisibilityAngleOffset in range(-26, 27, 2):
                     # Both sight checks use the same point in this iteration, before any wait.
                     #!define menuVisibilityPoint tmp1
-                    menuVisibilityPoint = startCamPos + -0.75 * Vector.UP + ((directionFromAngles(horizontalAngleOfDirection(directionTowards(startCamPos, startPos)) + menuVisibilityAngleOffset, 0)) * START_CAM_DISTANCE)
+                    menuVisibilityPoint = startCamPos - offsetUpThreeQuartersConst + ((directionFromAngles(horizontalAngleOfDirection(directionTowards(startCamPos, startPos)) + menuVisibilityAngleOffset, 0)) * START_CAM_DISTANCE)
                     if not isInLoS(startCamPos, menuVisibilityPoint) or not isInLoS(menuVisibilityPoint, startCamPos):
                         startPos = null
                         break
