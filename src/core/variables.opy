@@ -744,8 +744,6 @@ playervar actorTeamSlot24  # Team 2: botSpawnWaypoint; Team 1: enhancementStateS
 # Vital Charge: absolute burst deadline; zero means armed but waiting for its first hit.
 # Set once by the first hit, read by later hits, cleared with the charge on expiry/death.
 #!define vitalChargeBurstDeadline actorTeamSlot24
-# Full battery reuse cooldown used for progress scaling (10 seconds).
-#!define enhancementBatteryReuseDuration actorTeamSlot24
 # Current P.U.P. enemy target; null while idle.
 #!define enhancementPupTarget actorTeamSlot24
 # Engineer's live beam endpoint; the reevaluating beam reads this slot

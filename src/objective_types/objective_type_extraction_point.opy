@@ -99,6 +99,8 @@ rule "WIN/LOSS CONDITIONS":
     bigMessage(getPlayers(Team.1).filter(lambda player: playerTargetList > 0 and not player in objectivePlayerList), "You were left behind!")
     getPlayers(Team.1).setStatusEffect(null, Status.ROOTED, Math.INFINITY)
     getPlayers(Team.1).setStatusEffect(null, Status.PHASED_OUT, Math.INFINITY)
+    # Assign the winning team after each branch's final wait and consume it synchronously.
+    #!define extractionWinningTeam tmp0
     if not hasExtractionSurvivors():
         getPlayers(Team.1).teleport(500 * Vector.UP)
         getAllPlayers().setInvisibility(Invis.ALL)
@@ -107,15 +109,7 @@ rule "WIN/LOSS CONDITIONS":
         getPlayers(Team.1).startCamera(mapGridList + ((directionFromAngles(localPlayer.getHorizontalFacingAngle() * -2 + getTotalTimeElapsed() * -7.5, -30)) * 200), mapGridList, 10)
         startRule(nukeMap, StartRuleBehavior.NOOP)
         wait(8)
-        declareTeamVictory(Team.2)
-        setTeamScore(Team.2, 9)
-        if DEBUG_ENABLE_INSPECTOR:
-            logToInspector("declareRoundVictory Team 2")
-        # Original author: Flashpoint needs multiple round-victory declarations to force the victory screen.
-        # Keep all five calls; the loop replaces repeated actions to reduce the Workshop element count.
-        #!define lossRoundVictoryIndex tmp0
-        for lossRoundVictoryIndex in range(5):
-            declareRoundVictory(Team.2)
+        extractionWinningTeam = Team.2
     else:
         getPlayers(Team.1).filter(lambda player: player.hasSpawned() and magnitude((currentObjectivePosition - player.getPosition()) * horizontalMaskConst) < objectiveRad).resurrect()
         getAllPlayers().enableKillFeed()
@@ -132,15 +126,15 @@ rule "WIN/LOSS CONDITIONS":
         startRule(nukeMap, StartRuleBehavior.NOOP)
         extractionFlightSpeed = 50
         wait(8)
-        declareTeamVictory(Team.1)
-        setTeamScore(Team.1, 9)
-        if DEBUG_ENABLE_INSPECTOR:
-            logToInspector("declareRoundVictory Team 1")
-        # Original author: Flashpoint needs multiple round-victory declarations to force the victory screen.
-        # Keep all five calls; the loop replaces repeated actions to reduce the Workshop element count.
-        #!define winRoundVictoryIndex tmp0
-        for winRoundVictoryIndex in range(5):
-            declareRoundVictory(Team.1)
+        extractionWinningTeam = Team.1
+    declareTeamVictory(extractionWinningTeam)
+    setTeamScore(extractionWinningTeam, 9)
+    if DEBUG_ENABLE_INSPECTOR:
+        logToInspector(f"declareRoundVictory {extractionWinningTeam}")
+    # Flashpoint needs all five round-victory declarations to force the victory screen.
+    #!define extractionRoundVictoryIndex tmp1
+    for extractionRoundVictoryIndex in range(5):
+        declareRoundVictory(extractionWinningTeam)
     getAllPlayers().enableHeroHud()
     getAllPlayers().enableGamemodeHud()
 

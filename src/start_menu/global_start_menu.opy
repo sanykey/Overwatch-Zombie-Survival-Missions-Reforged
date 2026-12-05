@@ -9,6 +9,7 @@ subroutine setZombieMode
 subroutine determineObjectiveType
 subroutine setObjectiveType
 subroutine selectVoteWinner
+subroutine countModeVotes
 
 #!define PREGAME_MAX_DROP_BELOW_OBJECTIVE 3
 
@@ -239,18 +240,17 @@ rule "MUSIC/ANNOUNCER CONTROL":
 #!define voteWinnerCounts tmp1
 #!define voteWinnerResult tmp2
 #!define voteWinnerIndex tmp0
+#!define isZombieModeVote tmp3
 
 def determineZombieMode():
     @Name "determineZombieMode"
     
     zombieSetting = ZombieMode.NO_PREFERENCE
     # The no-preference menu entry is enabled, but must count as zero votes.
-    zombieVoteList[0] = 0
-    # zombieModeVoteIndex: zombie-mode vote index, to count active players voting for each enabled mode.
-    #!define zombieModeVoteIndex tmp0
-    for zombieModeVoteIndex in range(1, len(zombieVoteList)):
-        zombieVoteList[zombieModeVoteIndex] = len(getPlayers(Team.1).filter(lambda player: player.isPlayerActive and player.pregameZombieVote == zombieModeVoteIndex)) if zombieVoteList[zombieModeVoteIndex] else -1
     voteWinnerCounts = zombieVoteList
+    isZombieModeVote = true
+    countModeVotes()
+    zombieVoteList = voteWinnerCounts
     selectVoteWinner()
     zombieSetting = voteWinnerResult
     # Default to All Zombies when no enabled mode received votes.
@@ -308,12 +308,10 @@ def determineObjectiveType():
     
     objectiveTypeSetting = ObjectiveType.NO_PREFERENCE
     # The no-preference menu entry is enabled, but must count as zero votes.
-    objectiveTypeVoteList[ObjectiveType.NO_PREFERENCE] = 0
-    # objectiveTypeVoteIndex: objective-type vote index, to count active players voting for each enabled objective type.
-    #!define objectiveTypeVoteIndex tmp0
-    for objectiveTypeVoteIndex in range(ObjectiveType.SHOWDOWN, len(objectiveTypeVoteList)):
-        objectiveTypeVoteList[objectiveTypeVoteIndex] = len(getPlayers(Team.1).filter(lambda player: player.isPlayerActive and player.pregameObjectiveVote == objectiveTypeVoteIndex)) if objectiveTypeVoteList[objectiveTypeVoteIndex] else -1
     voteWinnerCounts = objectiveTypeVoteList
+    isZombieModeVote = false
+    countModeVotes()
+    objectiveTypeVoteList = voteWinnerCounts
     selectVoteWinner()
     objectiveTypeSetting = voteWinnerResult
     # Default to Mixed Objectives when enabled; otherwise pick an enabled type.
@@ -325,6 +323,16 @@ def determineObjectiveType():
                 objectiveTypeSetting = random.randint(ObjectiveType.SHOWDOWN, len(objectiveTypeVoteList) - 1)
     isVoting = false
     startRule(setObjectiveType)
+
+
+def countModeVotes():
+    # The no-preference entry is enabled in the menu but always counts as zero.
+    voteWinnerCounts[0] = 0
+    for voteWinnerIndex in range(1, len(voteWinnerCounts)):
+        voteWinnerCounts[voteWinnerIndex] = len(getPlayers(Team.1).filter(
+            lambda player: player.isPlayerActive
+            and (player.pregameZombieVote if isZombieModeVote else player.pregameObjectiveVote) == voteWinnerIndex
+        )) if voteWinnerCounts[voteWinnerIndex] else -1
 
 
 def selectVoteWinner():
