@@ -60,9 +60,7 @@ def useWrestlerGrabOrThrow():
     wrestlerGrabTarget.setStatusEffect(
         eventPlayer,
         Status.KNOCKED_DOWN,
-        WRESTLER_BOSS_GRAB_DURATION if wrestlerGrabTarget in bossStateList else
-        WRESTLER_MINIBOSS_GRAB_DURATION if wrestlerGrabTarget in miniBossList else
-        WRESTLER_GRAB_DURATION
+        WRESTLER_BOSS_GRAB_DURATION if wrestlerGrabTarget in bossStateList or wrestlerGrabTarget in miniBossList else WRESTLER_GRAB_DURATION
     )
     # Attachment offsets are local; use eye height to follow hero size changes.
     wrestlerGrabTarget.attachTo(eventPlayer, localVector(eventPlayer.getEyePosition(), eventPlayer, Transform.ROTATION_AND_TRANSLATION) + vect(0, 0.6, 1))

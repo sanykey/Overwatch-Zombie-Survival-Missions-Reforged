@@ -21,12 +21,14 @@
 - Survivor Widowmaker now deals 110% of base damage, up from 94%.
 - Telekinesis's push cooldown is now 13 seconds, down from 14.
 - Telekinesis now extends quick melee reach to 5× its normal range, up from 3×.
+- Wrestler's throw now pushes nearby zombies within 12 meters, up from 10.
 
 #### Nerfs
 
 - Survivor tanks now deal 80% of base damage, down from 86%.
 - Auspex Scan now increases damage taken by marked zombies, including minibosses, by 40%, down from 50%. Removed the caster's extra ultimate charge from bonus damage dealt by allies.
 - Objective bosses take damage from Telekinesis without being knocked back. Telekinesis still pushes minibosses.
+- Wrestler now holds regular zombies for 3.5 seconds, down from 4, and minibosses for 0.7 seconds, down from 1. Bosses and minibosses now have the same grab duration.
 
 ## 4.0 - 2026-12-03
 
