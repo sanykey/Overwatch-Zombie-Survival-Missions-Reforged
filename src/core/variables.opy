@@ -240,11 +240,7 @@ globalvar mustReviveTime          # Allowed rescue time; starts at 60 and decrea
 # Shared zombie stats, mutations and boss state.
 globalvar botHeroList            # Zombie hero order used to index spawn weights and all per-hero stat tables.
 globalvar botSpawnRateList       # Per-hero spawn weights; Zombie Shuffle can reorder them during gameplay.
-globalvar botBiteDamageList      # Per-hero bite damage selected for the current difficulty.
-globalvar botBiteDurationList    # Per-hero bite damage-over-time durations selected for the current difficulty.
-globalvar botDamageDealtList     # Per-hero damage percentages, also used to calibrate bite damage.
-globalvar botHealthList          # Per-hero maximum health values selected for the current difficulty.
-globalvar botThrottleSpeedList   # Per-hero movement throttle values selected for the current difficulty.
+globalvar botDifficultyStatList  # Selected stat table, with a zero fallback row before the hero rows.
 globalvar availableMutationList  # Enabled mutation IDs configured through Workshop settings.
 globalvar miniBossList           # Current miniboss membership, independent of the large objective boss/egg.
 globalvar bossStateList          # Shared Bosses/Zombie Egg state: boss player at index 0, head-height measurement at index 1.

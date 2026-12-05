@@ -132,16 +132,18 @@ def refreshBotDamageReceived():
 
 
 macro botStatManagementMacro():
-    # botStatHeroIndex: current bot hero's table index, to look up bite, movement and damage settings without repeating the hero search.
-    #!define botStatHeroIndex tmp0
-    botStatHeroIndex = botHeroList.index(eventPlayer.getHero())
-    eventPlayer.botDamageDealtPct = botDamageDealtList[botStatHeroIndex]
-    eventPlayer.botBiteDamage = botBiteDamageList[botStatHeroIndex]
+    # Miniboss transformations can change the hero before this read.
+    #!define botCurrentStatRow tmp0
+    botCurrentStatRow = botDifficultyStatList.slice(
+        (botHeroList.index(eventPlayer.getHero()) + 1) * BOT_STAT_ROW_SIZE, BOT_STAT_ROW_SIZE
+    )
+    eventPlayer.botDamageDealtPct = botCurrentStatRow[BOT_STAT_DAMAGE_DEALT]
+    eventPlayer.botBiteDamage = botCurrentStatRow[BOT_STAT_BITE_DAMAGE]
     #Re-calibrate bite damage
     eventPlayer.botBiteDamage *= 100 / eventPlayer.botDamageDealtPct
-    eventPlayer.botBiteDuration = botBiteDurationList[botStatHeroIndex]
+    eventPlayer.botBiteDuration = botCurrentStatRow[BOT_STAT_BITE_DURATION]
     #Range from 0 to 1 in terms of throttle
-    eventPlayer.botThrottleSpeed = botThrottleSpeedList[botStatHeroIndex]
+    eventPlayer.botThrottleSpeed = botCurrentStatRow[BOT_STAT_THROTTLE]
     eventPlayer.setDamageDealt(eventPlayer.botDamageDealtPct)
     eventPlayer.botBlasterResistPct = 0
     if eventPlayer.botAuspexExpiry > 0:
@@ -521,74 +523,16 @@ def setDifficulty():
     @Name "setDifficulty"
 
     difficultySetting = len(getPlayers(Team.1).filter(lambda player: player.hasSpawned()))
-    #Difficulty: Insanity
-    if challengeSetting >= Challenge.INSANITY:
-        #Bot Health Values
-        botHealthList = numbersList.slice(NL_BOT_HEALTH_INSANITY_OFFSET, NL_BOT_HEALTH_INSANITY_LEN)
-        #Bot bite damage
-        botBiteDamageList = numbersList.slice(NL_BITE_DAMAGE_INSANITY_OFFSET, NL_BITE_DAMAGE_INSANITY_LEN)
-        #Bot bite durations
-        botBiteDurationList = numbersList.slice(NL_BITE_DURATIONS_INSANITY_OFFSET, NL_BITE_DURATIONS_INSANITY_LEN)
-        #Bot throttle speeds
-        botThrottleSpeedList = []
-        # The Insanity throttle table ends before the final (Kiriko) slot.
-        #!define insanityThrottleHeroIndex tmp0
-        for insanityThrottleHeroIndex in range(ZOMBIE_SPAWN_HERO_COUNT - 1):
-            botThrottleSpeedList.append(1)
-        #Bot damage dealt
-        botDamageDealtList = numbersList.slice(NL_DAMAGE_DEALT_INSANITY_OFFSET, NL_DAMAGE_DEALT_INSANITY_LEN)
-    else:
-        #Message does not play if server is not 70 seconds old, this is a bad fix but I'm struggling to find a simple one.
-        if getTotalTimeElapsed() < 100:
-            goto lbl_0
+    if challengeSetting < Challenge.INSANITY and getTotalTimeElapsed() >= 100:
         smallMessage(getAllPlayers(), " Difficulty adjusted for player count, change affects new zombies. ")
-        lbl_0:
-        #Shared HP for 1-4 players; only Winston (index 18) changes below.
-        botHealthList = numbersList.slice(NL_BOT_HEALTH_BASE_OFFSET, NL_BOT_HEALTH_BASE_LEN)
-        #Shared bite durations for 3+ players; 1 and 2 players override them.
-        botBiteDurationList = numbersList.slice(NL_BITE_DURATIONS_BASE_OFFSET, NL_BITE_DURATIONS_BASE_LEN)
-        #Difficulty: 1 Player "Normal"
-        if difficultySetting == Difficulty.NORMAL:
-            #Bot bite damage
-            botBiteDamageList = numbersList.slice(NL_BITE_DAMAGE_NORMAL_OFFSET, NL_BITE_DAMAGE_NORMAL_LEN)
-            #Bot bite durations
-            botBiteDurationList = numbersList.slice(NL_BITE_DURATIONS_NORMAL_OFFSET, NL_BITE_DURATIONS_NORMAL_LEN)
-            #Bot throttle speeds
-            botThrottleSpeedList = numbersList.slice(NL_THROTTLE_SPEEDS_NORMAL_OFFSET, NL_THROTTLE_SPEEDS_NORMAL_LEN)
-            #Bot damage dealt
-            botDamageDealtList = numbersList.slice(NL_DAMAGE_DEALT_NORMAL_OFFSET, NL_DAMAGE_DEALT_NORMAL_LEN)
-        #Difficulty: 2 Player "Hard"
-        elif difficultySetting == Difficulty.HARD:
-            #Bot Health Values
-            botHealthList[18] = 750
-            #Bot bite damage
-            botBiteDamageList = numbersList.slice(NL_BITE_DAMAGE_HARD_OFFSET, NL_BITE_DAMAGE_HARD_LEN)
-            #Bot bite durations
-            botBiteDurationList = numbersList.slice(NL_BITE_DURATIONS_HARD_OFFSET, NL_BITE_DURATIONS_HARD_LEN)
-            #Bot throttle speeds
-            botThrottleSpeedList = numbersList.slice(NL_THROTTLE_SPEEDS_HARD_OFFSET, NL_THROTTLE_SPEEDS_HARD_LEN)
-            #Bot damage dealt
-            botDamageDealtList = numbersList.slice(NL_DAMAGE_DEALT_HARD_OFFSET, NL_DAMAGE_DEALT_HARD_LEN)
-        #Difficulty: 5+ Player "Legendary"
-        elif difficultySetting >= Difficulty.LEGENDARY:
-            #Bot Health Values
-            botHealthList = numbersList.slice(NL_BOT_HEALTH_LEGENDARY_OFFSET, NL_BOT_HEALTH_LEGENDARY_LEN)
-            #Bot bite damage
-            botBiteDamageList = numbersList.slice(NL_BITE_DAMAGE_LEGENDARY_OFFSET, NL_BITE_DAMAGE_LEGENDARY_LEN)
-            #Bot throttle speeds
-            botThrottleSpeedList = numbersList.slice(NL_THROTTLE_SPEEDS_LEGENDARY_OFFSET, NL_THROTTLE_SPEEDS_LEGENDARY_LEN)
-            #Bot damage dealt
-            botDamageDealtList = numbersList.slice(NL_DAMAGE_DEALT_LEGENDARY_OFFSET, NL_DAMAGE_DEALT_LEGENDARY_LEN)
-        #Difficulty: 3-4 Player "Expert"
-        else:
-            #Bot Health Values
-            botHealthList[18] = 1000
-            #Bot bite damage
-            botBiteDamageList = numbersList.slice(NL_BITE_DAMAGE_EXPERT_OFFSET, NL_BITE_DAMAGE_EXPERT_LEN)
-            #Bot throttle speeds
-            botThrottleSpeedList = numbersList.slice(NL_THROTTLE_SPEEDS_EXPERT_OFFSET, NL_THROTTLE_SPEEDS_EXPERT_LEN)
-            #Bot damage dealt
-            botDamageDealtList = numbersList.slice(NL_DAMAGE_DEALT_EXPERT_OFFSET, NL_DAMAGE_DEALT_EXPERT_LEN)
+    # Player counts 0, 3 and 4 use Expert. The last entry covers all counts from 5 upward.
+    botDifficultyStatList = numbersList.slice(
+        NL_BOT_STATS_INSANITY_OFFSET if challengeSetting >= Challenge.INSANITY else [
+            NL_BOT_STATS_EXPERT_OFFSET, NL_BOT_STATS_NORMAL_OFFSET, NL_BOT_STATS_HARD_OFFSET,
+            NL_BOT_STATS_EXPERT_OFFSET, NL_BOT_STATS_EXPERT_OFFSET, NL_BOT_STATS_LEGENDARY_OFFSET,
+        ][min(difficultySetting, Difficulty.LEGENDARY)],
+        NL_BOT_STAT_TABLE_LEN
+    )
 
 
 def setPrematchTimer():
@@ -845,7 +789,7 @@ def botRespawnInitialization():
     else:
         eventPlayer.enableNameplatesFor(getAllPlayers())
         eventPlayer.sizeScale = ZOMBIE_BASE_SIZE
-        eventPlayer.botBaseHealth = botHealthList[botHeroList.index(eventPlayer.getHero())]
+        eventPlayer.botBaseHealth = botDifficultyStatList[(botHeroList.index(eventPlayer.getHero()) + 1) * BOT_STAT_ROW_SIZE + BOT_STAT_HEALTH]
         #Scale zombie voice lines with size
         eventPlayer.startModifyingVoicelinePitch(0.5 + (1 / (eventPlayer.sizeScale + 1)) + 0.25 * (sinDeg(getTotalTimeElapsed() * evalOnce(random.uniform(360, 720)))))
     eventPlayer.stopForcingButton(Button.CROUCH)

@@ -6,6 +6,8 @@
 #!setupTags
 #!optimizeForSize
 #!optimizeForSizeAggressive
+# Decode the packed numeric tables with one shared alphabet.
+#!useVariableForCompressionAlphabet
 #!debugElementCount
 #!postCompileHook "src/tools/build_metadata.js"
 #!writeToOutputFile
