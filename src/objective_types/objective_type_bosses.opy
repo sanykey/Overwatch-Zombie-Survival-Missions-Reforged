@@ -69,7 +69,7 @@ rule "BOT BECOMES BOSS":
     eventPlayer.botThrottleSpeed = 0.9 if eventPlayer.getHero() == Hero.REINHARDT else 0.65
     #Health pool size as boss
     applyObjectiveBossBaseStats()
-    eventPlayer.startScalingSize(eventPlayer.sizeScale + 1 if eventPlayer.getHero() == Hero.EMRE else eventPlayer.sizeScale, false)
+    eventPlayer.startScalingSize(eventPlayer.sizeScale + (eventPlayer.getHero() == Hero.EMRE), false)
     #Scale zombie voice lines with size
     eventPlayer.startModifyingVoicelinePitch(0.5 + (1 / (eventPlayer.sizeScale + 1)), false)
     eventPlayer.stopAllDamageOverTime()
