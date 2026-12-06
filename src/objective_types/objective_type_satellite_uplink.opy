@@ -142,9 +142,11 @@ rule "PLAYERS REPAIR TERMINALS":
     #!define satelliteRepairTerminalIndex tmp0
     # satelliteRepairPlayerCount: players within the current terminal's repair radius for this tick.
     #!define satelliteRepairPlayerCount tmp1
+    #!define satelliteRepairTerminalPosition tmp2
     for satelliteRepairTerminalIndex in range(len(satelliteTerminalPositionList)):
         if satelliteTerminalProgressList[satelliteRepairTerminalIndex] < 100:
-            satelliteRepairPlayerCount = len(objectivePlayerList.filter(lambda x: distance(satelliteTerminalPositionList[satelliteRepairTerminalIndex], x) < objectiveRad))
+            satelliteRepairTerminalPosition = satelliteTerminalPositionList[satelliteRepairTerminalIndex]
+            satelliteRepairPlayerCount = len(objectivePlayerList.filter(lambda x: distance(satelliteRepairTerminalPosition, x) < objectiveRad))
             if satelliteRepairPlayerCount:
                 if satelliteRepairPlayerCount > 1:
                     #2 or more players on the terminal
@@ -155,8 +157,8 @@ rule "PLAYERS REPAIR TERMINALS":
                 if satelliteTerminalProgressList[satelliteRepairTerminalIndex] >= 100:
                     satelliteTerminalProgressList[satelliteRepairTerminalIndex] = 100
                     bigMessage(getAllPlayers(), "A terminal is back online!")
-                    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, objectiveColor, satelliteTerminalPositionList[satelliteRepairTerminalIndex], objectiveRad * 2)
-                    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, satelliteTerminalPositionList[satelliteRepairTerminalIndex], 100)
+                    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, objectiveColor, satelliteRepairTerminalPosition, objectiveRad * 2)
+                    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, satelliteRepairTerminalPosition, 100)
     #All terminals repaired
     if satelliteTerminalProgressList.all(lambda x: x >= 100):
         wait(1)
