@@ -64,9 +64,8 @@ macro fireSatelliteMacro():
 
 
 rule "SET UP TERMINAL POSITIONS":
-    @Condition currentObjectiveType == ObjectiveType.SATELLITE_UPLINK
+    @Condition incompleteObjectiveType == ObjectiveType.SATELLITE_UPLINK
     @Condition isGameplayActive == true
-    @Condition isObjectiveComplete == false
     @Condition (len(satelliteTerminalProgressList) != len(satelliteTerminalPositionList) or satelliteTerminalPositionList.any(lambda x: x.x == null)) == true
     
     wait(0.016, Wait.ABORT_WHEN_FALSE)
@@ -80,7 +79,7 @@ rule "SET UP TERMINAL POSITIONS":
     ))
     # Spacing retries cannot help if the base pool cannot fill all terminal slots.
     if len(satelliteTerminalCandidatePositionList) < len(satelliteTerminalProgressList):
-        isObjectiveComplete = true
+        markObjectiveComplete()
         return
 
     if satelliteMinTerminalSpacing > 0:
@@ -100,7 +99,7 @@ rule "SET UP TERMINAL POSITIONS":
         del satelliteTerminalPositionList[len(satelliteTerminalPositionList) - 1]
         satelliteMinTerminalSpacing = max(0, satelliteMinTerminalSpacing - 5)
     else:
-        isObjectiveComplete = true
+        markObjectiveComplete()
         return
 
     if len(satelliteTerminalPositionList) > 3:
@@ -113,8 +112,7 @@ rule "SET UP TERMINAL POSITIONS":
 rule "PLAYERS AT TERMINALS CONTROLS":
     @Event eachPlayer
     @Team 1
-    @Condition currentObjectiveType == ObjectiveType.SATELLITE_UPLINK
-    @Condition isObjectiveComplete == false
+    @Condition incompleteObjectiveType == ObjectiveType.SATELLITE_UPLINK
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.hasSpawned() == true
     @Condition eventPlayer.invisibilityCount != true
@@ -133,8 +131,7 @@ rule "PLAYERS AT TERMINALS CONTROLS":
 
 
 rule "PLAYERS REPAIR TERMINALS":
-    @Condition currentObjectiveType == ObjectiveType.SATELLITE_UPLINK
-    @Condition isObjectiveComplete == false
+    @Condition incompleteObjectiveType == ObjectiveType.SATELLITE_UPLINK
     @Condition objectivePlayerList != []
     
     #Check each terminal
@@ -165,7 +162,7 @@ rule "PLAYERS REPAIR TERMINALS":
         bigMessage(getAllPlayers(), "All terminals are back online!")
         playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, currentObjectivePosition, 200)
         fireSatelliteMacro()
-        isObjectiveComplete = true
+        markObjectiveComplete()
     waitHalfSecond()
     if ruleCondition:
         loop()

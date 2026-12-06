@@ -11,8 +11,7 @@ macro canSpawnAsObjectiveBoss(player):
 
 
 rule "SPAWN BOSS":
-    @Condition currentObjectiveType == ObjectiveType.BOSSES
-    @Condition isObjectiveComplete == false
+    @Condition incompleteObjectiveType == ObjectiveType.BOSSES
     @Condition not bossesStateList.any(lambda x: entityExists(x))
     @Condition getLivingPlayers(Team.2).any(lambda player: canSpawnAsObjectiveBoss(player)) == true
     #Keeps amount of different bots within the max limit.
@@ -39,8 +38,7 @@ rule "SPAWN BOSS":
 rule "BOT BECOMES BOSS":
     @Event eachPlayer
     @Team 2
-    @Condition currentObjectiveType == ObjectiveType.BOSSES
-    @Condition isObjectiveComplete == false
+    @Condition incompleteObjectiveType == ObjectiveType.BOSSES
     @Condition eventPlayer.isMissionBoss == true
     
     eventPlayer.isActiveMiniboss = false
@@ -246,5 +244,5 @@ def completeBossObjective():
     # Keep ownership until objectivesManagement clears the slot. BOT DIES excludes it.
     eventPlayer.botRespawnDelay = 10
     eventPlayer.stopAllDamageOverTime()
-    isObjectiveComplete = true
+    markObjectiveComplete()
     startRule(retireDeadBot, StartRuleBehavior.NOOP)

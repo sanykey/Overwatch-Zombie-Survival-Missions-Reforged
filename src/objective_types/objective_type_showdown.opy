@@ -27,15 +27,14 @@ rule "PLAYERS ON OBJECTIVE CONTROL":
 
 
 rule "INCREASE OBJECTIVE CAPTURE PERCENTAGE":
-    @Condition currentObjectiveType == ObjectiveType.SHOWDOWN
+    @Condition incompleteObjectiveType == ObjectiveType.SHOWDOWN
     @Condition objectivesRemaining > 0
     @Condition objectivePlayerList != []
-    @Condition isObjectiveComplete == false
     
     #Proceed to next objective
     if showdownCapturePercent >= 100:
         stopChasing(objectiveRad)
-        isObjectiveComplete = true
+        markObjectiveComplete()
         showdownContestingZombieList = []
         objectivePlayerList = []
         return
@@ -57,10 +56,9 @@ rule "INCREASE OBJECTIVE CAPTURE PERCENTAGE":
 
 
 rule "DECREASES CAPTURE PERCENTAGE":
-    @Condition currentObjectiveType == ObjectiveType.SHOWDOWN
+    @Condition incompleteObjectiveType == ObjectiveType.SHOWDOWN
     @Condition objectivesRemaining > 0
     @Condition showdownContestingZombieList != []
-    @Condition isObjectiveComplete == false
     @Condition showdownCapturePercent > showdownNextCheckpoint - 25
     
     wait(1, Wait.RESTART_WHEN_TRUE)

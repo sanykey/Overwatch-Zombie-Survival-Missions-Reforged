@@ -2,9 +2,8 @@
 
 
 rule "SPAWN SURVIVOR TO BE RESCUED OR COMPLETE OBJECTIVE":
-    @Condition currentObjectiveType == ObjectiveType.SURVIVOR_RESCUE
+    @Condition incompleteObjectiveType == ObjectiveType.SURVIVOR_RESCUE
     @Condition isGameplayActive == true
-    @Condition isObjectiveComplete == false
     @Condition (rescueSurvivor == null or not entityExists(rescueSurvivor)) == true
     
     waitQuarterSecondWhileActive()
@@ -16,7 +15,7 @@ rule "SPAWN SURVIVOR TO BE RESCUED OR COMPLETE OBJECTIVE":
         rescueNearbySpawnDistances = sorted(rescueSpawnDistances.filter(lambda spawnDistance: spawnDistance < 120))
         if not rescueNearbySpawnDistances:
             # Use the existing objective completion path when no spawn is possible.
-            isObjectiveComplete = true
+            markObjectiveComplete()
             return
 
         # The farthest eligible point identifies the first nonempty band in the old
@@ -33,7 +32,7 @@ rule "SPAWN SURVIVOR TO BE RESCUED OR COMPLETE OBJECTIVE":
         rescueSurvivor = getLastCreatedEntity()
     else:
         rescueSurvivor = null
-        isObjectiveComplete = true
+        markObjectiveComplete()
     wait(1)
     if ruleCondition:
         loop()
@@ -203,8 +202,7 @@ rule "SURVIVOR JUMP":
 
 
 rule "SURVIVOR REACHES EXTRACTION SITE":
-    @Condition currentObjectiveType == ObjectiveType.SURVIVOR_RESCUE
-    @Condition isObjectiveComplete == false
+    @Condition incompleteObjectiveType == ObjectiveType.SURVIVOR_RESCUE
     @Condition rescueSurvivor.hasSpawned() == true
     @Condition distance(rescueSurvivor, currentObjectivePosition) < 5
     

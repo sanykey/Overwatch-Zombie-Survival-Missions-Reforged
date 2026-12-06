@@ -181,6 +181,7 @@ globalvar objectiveProgressSlot          # Shared progress storage; generic rese
 #!define satelliteTerminalProgressList objectiveProgressSlot
 globalvar objectiveDescription           # Current task description displayed by the global match HUD.
 globalvar objectiveColor                 # Shared objective visual color, including Showdown progress-loss flashes.
+globalvar incompleteObjectiveType        # Queue head while the objective is incomplete, otherwise No Preference.
 globalvar isObjectiveComplete            # Requests objective advancement and coordinates objective/player recovery rules.
 globalvar objectivePlayerList            # Players currently capturing, repairing, depositing resources or extracting.
 globalvar objectiveEntityIdList          # Global objective effect/text/icon/progress-bar IDs retained for cleanup.

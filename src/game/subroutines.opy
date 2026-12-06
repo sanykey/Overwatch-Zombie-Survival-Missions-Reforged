@@ -1,5 +1,6 @@
 #!mainFile "../../main.opy"
 subroutine chooseAimSortedEyeTarget
+subroutine markObjectiveComplete
 subroutine applyObjectiveBossBaseStats
 subroutine waitTenthSecond
 subroutine waitEighthSecond
@@ -637,6 +638,11 @@ macro isStandardMissionObjective():
     abs(currentObjectiveType - (ObjectiveType.SHOWDOWN + ObjectiveType.SATELLITE_UPLINK) / 2) <= (ObjectiveType.SATELLITE_UPLINK - ObjectiveType.SHOWDOWN) / 2
 
 
+def markObjectiveComplete():
+    isObjectiveComplete = true
+    incompleteObjectiveType = ObjectiveType.NO_PREFERENCE
+
+
 def objectivesManagement():
     @Name "objectivesManagement"
 
@@ -724,6 +730,7 @@ def objectivesManagement():
     #Updates global objective entities
     globalObjectiveEntityManagementMacro()
     isObjectiveComplete = false
+    incompleteObjectiveType = currentObjectiveType
     if DEBUG_ENABLE_INSPECTOR:
         logToInspector(f"[objective] Started {currentObjectiveType}")
 
@@ -963,6 +970,8 @@ def refreshCurrentObjectiveType():
     @Name "refreshCurrentObjectiveType"
 
     currentObjectiveType = objectiveTypeList[0]
+    if not isObjectiveComplete:
+        incompleteObjectiveType = currentObjectiveType
 
 
 def faceCurrentThrottle():

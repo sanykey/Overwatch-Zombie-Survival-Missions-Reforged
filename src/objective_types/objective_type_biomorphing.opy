@@ -32,8 +32,7 @@ macro biowasteAssignmentMacro():
 
 
 rule "BIOMORPHING GOAL START":
-    @Condition currentObjectiveType == ObjectiveType.BIOMORPHING
-    @Condition isObjectiveComplete == false
+    @Condition incompleteObjectiveType == ObjectiveType.BIOMORPHING
     @Condition isBiomorphingGoalPending == true
     @Condition isGameplayActive == true
     
@@ -80,8 +79,7 @@ rule "BIOMORPHING GOAL START":
 
 
 rule "ZOMBIE GETS RESOURCE VALUE/OBJECTIVE GIVES POWERUPS":
-    @Condition currentObjectiveType == ObjectiveType.BIOMORPHING
-    @Condition isObjectiveComplete == false
+    @Condition incompleteObjectiveType == ObjectiveType.BIOMORPHING
     @Condition (len(biomorphingResourcePositionList) + (len(getLivingPlayers(Team.ALL).filter(lambda player: player.biomorphingResourceAmount > 0))) < 3 or biomorphingCapturePercent >= 100) == true
     @Condition isGameplayActive == true
     @Condition (biomorphingGoalQueueList[0] != 3 or biomorphingCapturePercent >= 100) == true
@@ -102,16 +100,15 @@ rule "ZOMBIE GETS RESOURCE VALUE/OBJECTIVE GIVES POWERUPS":
         for biomorphingRewardItemIndex in range(4):
             supplyPowerUpIdList.append(random.randint(PowerUpItem.CURE, PowerUpItem.STUN))
             supplyPowerUpPositionList.append(currentObjectivePosition + directionFromAngles(90 * biomorphingRewardItemIndex, 0))
-        isObjectiveComplete = true
+        markObjectiveComplete()
     if ruleCondition:
         loop()
 
 
 rule "BIOWASTE IS PICKED UP":
     @Event eachPlayer
-    @Condition currentObjectiveType == ObjectiveType.BIOMORPHING
+    @Condition incompleteObjectiveType == ObjectiveType.BIOMORPHING
     @Condition isGameplayActive == true
-    @Condition isObjectiveComplete == false
     @Condition eventPlayer.biomorphingResourceAmount <= 0
     @Condition eventPlayer.hasSpawned() == true
     @Condition eventPlayer.isAlive() == true

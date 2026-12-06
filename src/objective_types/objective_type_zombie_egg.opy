@@ -2,8 +2,7 @@
 
 
 rule "ASSIGN ZOMBIE TO BECOME EGG":
-    @Condition currentObjectiveType == ObjectiveType.ZOMBIE_EGG
-    @Condition isObjectiveComplete == false
+    @Condition incompleteObjectiveType == ObjectiveType.ZOMBIE_EGG
     @Condition entityExists(missionBossActor) == false
     @Condition (getLivingPlayers(Team.2).any(lambda player: not player.botIsTeleporting and not player.botTarget)) == true
     @Condition len(botHeroList.filter(lambda x: getNumberOfHeroes(x, Team.2))) < UNIQUE_HERO_SKIN_CAP - max(getNumberOfSlots(Team.1), getNumberOfPlayers(Team.1))
@@ -20,8 +19,7 @@ rule "ASSIGN ZOMBIE TO BECOME EGG":
 rule "BOT BECOMES ZOMBIE EGG":
     @Event eachPlayer
     @Team 2
-    @Condition currentObjectiveType == ObjectiveType.ZOMBIE_EGG
-    @Condition isObjectiveComplete == false
+    @Condition incompleteObjectiveType == ObjectiveType.ZOMBIE_EGG
     @Condition missionBossActor == eventPlayer
     
     eventPlayer.teleport(dummyHoldingPositionConst)
@@ -57,8 +55,7 @@ rule "BOT BECOMES ZOMBIE EGG":
 rule "BOTS TELEPORT TO THE EGG":
     @Event eachPlayer
     @Team 2
-    @Condition currentObjectiveType == ObjectiveType.ZOMBIE_EGG
-    @Condition isObjectiveComplete != true
+    @Condition incompleteObjectiveType == ObjectiveType.ZOMBIE_EGG
     @Condition eventPlayer.botIsInitializing != true
     @Condition eventPlayer.botIsTeleporting != true
     @Condition eventPlayer.botIsTeleportConfirmed != true

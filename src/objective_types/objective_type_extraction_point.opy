@@ -10,10 +10,9 @@ subroutine startExtractionAscent
 rule "PLAYERS IN EXTRACTION POINT CONTROL":
     @Event eachPlayer
     @Team 1
-    @Condition isObjectiveComplete == false
     @Condition isGameplayActive == true
     @Condition eventPlayer.hasSpawned() == true
-    @Condition currentObjectiveType == ObjectiveType.SHOWDOWN
+    @Condition incompleteObjectiveType == ObjectiveType.SHOWDOWN
     @Condition not objectivesRemaining
     @Condition currentObjectivePosition.y - eventPlayer.getEyePosition().y < 2
     @Condition magnitude((currentObjectivePosition - eventPlayer.getPosition()) * horizontalMaskConst) < objectiveRad

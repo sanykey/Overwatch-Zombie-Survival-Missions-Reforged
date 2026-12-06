@@ -69,7 +69,7 @@ rule "PLAYER DEALT FINAL BLOW":
             victim.botRespawnDelay = 2
             killZoneEliminationScore += ceil(victim.botBaseHealth / 280)
             if killZoneEliminationScore >= ELIMINATIONS_NEEDED_PER_OBJECTIVE:
-                isObjectiveComplete = true
+                markObjectiveComplete()
                 #Give all bots a long respawn time
                 delayObjectiveZombieRespawns()
         #Adjust Kill Zone Positions
