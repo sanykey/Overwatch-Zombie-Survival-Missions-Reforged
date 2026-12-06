@@ -220,7 +220,7 @@ rule "SURVIVOR REACHES EXTRACTION SITE":
     rescueSurvivor.startForcingPosition(rescueSurvivor.rescueExtractionPosition)
     waitHalfSecond()
     chaseAtRate(rescueSurvivor.rescueExtractionPosition, rescueSurvivor.getPosition() + 100 * Vector.UP, 3, ChaseRateReeval.NONE)
-    wait(2)
+    waitTwoSeconds()
     chaseAtRate(rescueSurvivor.rescueExtractionPosition, rescueSurvivor.getPosition() + 100 * Vector.UP, 10, ChaseRateReeval.NONE)
     wait(3)
     destroyDummy(Team.1, rescueSurvivor.getSlot())

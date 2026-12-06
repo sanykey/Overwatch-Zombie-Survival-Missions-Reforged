@@ -19,7 +19,7 @@ rule "DOWNFALLEN (SIGMA) FIRES":
         wait(0.1)
         if not eventPlayer.botIsDownfallenGrabbing:
             eventPlayer.cancelPrimaryAction()
-    wait(2)
+    waitTwoSeconds()
     if ruleCondition:
         loop()
 

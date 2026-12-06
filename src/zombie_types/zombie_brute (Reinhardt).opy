@@ -18,7 +18,7 @@ rule "BRUTE KNOCKDOWN":
     wait(0.35)
     eventPlayer.setGravity(100)
     eventPlayer.zombieGravityActive = false
-    wait(2)
+    waitTwoSeconds()
 
 
 rule "BRUTE FIRE STRIKE (BOSS)":

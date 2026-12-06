@@ -3,7 +3,7 @@
 macro fireSatelliteMacro():
     wait(1)
     smallMessage(getAllPlayers(), "Connecting to satellite...")
-    wait(2)
+    waitTwoSeconds()
     smallMessage(getAllPlayers(), "Connection established!")
     satelliteLaserPosition = currentObjectivePosition
     #Terminal connection beams

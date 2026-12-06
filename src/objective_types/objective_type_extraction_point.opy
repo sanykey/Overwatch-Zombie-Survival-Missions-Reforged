@@ -125,7 +125,7 @@ rule "WIN/LOSS CONDITIONS":
         extractionFlightSpeed = 10
         wait(5)
         extractionFlightSpeed = 2
-        wait(2)
+        waitTwoSeconds()
         startRule(nukeMap, StartRuleBehavior.NOOP)
         extractionFlightSpeed = 50
         wait(8)

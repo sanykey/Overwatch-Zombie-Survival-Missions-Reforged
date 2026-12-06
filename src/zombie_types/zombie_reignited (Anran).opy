@@ -101,6 +101,6 @@ rule "ZOMBIES SPAWN AT REIGNITED":
     eventPlayer.botReigniteRisePosition = eventPlayer.botReigniteDestination - 2 * Vector.UP
     eventPlayer.startForcingPosition(eventPlayer.botReigniteRisePosition)
     chaseOverTime(eventPlayer.botReigniteRisePosition, eventPlayer.botReigniteDestination, 1.5)
-    wait(2)
+    waitTwoSeconds()
     eventPlayer.botReigniteDestination = false
     eventPlayer.stopForcingPosition()

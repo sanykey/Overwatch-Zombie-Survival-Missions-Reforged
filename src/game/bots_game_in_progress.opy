@@ -293,7 +293,7 @@ rule "BOT TAKES DAMAGE AND SWITCHES TARGETS":
     @Condition attacker.getTeam() != victim.getTeam()
     
     startRule(selectTarget, StartRuleBehavior.NOOP)
-    wait(2)
+    waitTwoSeconds()
 
 
 rule "DESELECT BOT TARGET":

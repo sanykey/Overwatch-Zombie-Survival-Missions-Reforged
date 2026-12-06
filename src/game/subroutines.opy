@@ -1,4 +1,5 @@
 #!mainFile "../../main.opy"
+subroutine waitTwoSeconds
 subroutine waitQuarterSecondWhileActive
 subroutine waitHalfSecond
 subroutine waitQuarterSecond
@@ -847,7 +848,7 @@ def botRespawnInitialization():
     if difficultySetting >= Difficulty.EXPERT and eventPlayer in bossStateList == false and not miniBossList.any(lambda x: entityExists(x)):
         if random.randint(1, 27 if currentObjectiveType == ObjectiveType.SHOWDOWN else 189) == 1:
             minibossMutationMacro()
-            wait(2)
+            waitTwoSeconds()
     botStatManagementMacro()
     if eventPlayer not in miniBossList:
         mutationsMacro()
@@ -1103,3 +1104,7 @@ def applyBotAuspexFraction():
 
 def waitQuarterSecondWhileActive():
     wait(0.25, Wait.ABORT_WHEN_FALSE)
+
+
+def waitTwoSeconds():
+    wait(2, Wait.IGNORE_CONDITION)

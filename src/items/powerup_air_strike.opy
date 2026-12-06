@@ -20,7 +20,7 @@ def airStrike():
     eventPlayer.powerUpAirStrikeRingId = getLastCreatedEntity()
     createEffect(getAllPlayers(), Effect.CLOUD, Color.RED, eventPlayer.powerUpAirStrikePosition, 0.5, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.AIR_STRIKE_CLOUD] = getLastCreatedEntity()
-    wait(2)
+    waitTwoSeconds()
     #Count up to max radius. Number of explosions = Max radius / step size
     for eventPlayer.powerUpAirStrikeIndex in range(50):
         #Random position in ring

@@ -17,7 +17,7 @@ rule "CARRION (JETPACK CAT) ABILITIES":
         wait(1)
         pressPrimaryFire()
     eventPlayer.startForcingButton(Button.SECONDARY_FIRE)
-    wait(2)
+    waitTwoSeconds()
     eventPlayer.stopForcingButton(Button.SECONDARY_FIRE)
 
 
