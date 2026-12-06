@@ -21,7 +21,7 @@ macro cycleScavengerBackpack():
     # active slot. Reuses the aimed-items scratch from PLAYER INTERACT.
     #!define scavCycleItemId tmp0
     scavCycleItemId = eventPlayer.powerUpItemId
-    if len(eventPlayer.augmentScavengerBackpack) > 0:
+    if eventPlayer.augmentScavengerBackpack:
         eventPlayer.powerUpItemId = eventPlayer.augmentScavengerBackpack[0]
         del eventPlayer.augmentScavengerBackpack[0]
         if scavCycleItemId != PowerUpItem.NONE:
