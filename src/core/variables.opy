@@ -883,3 +883,6 @@ playervar barrierPushThrottle  # Contact-loop scratch. Written and consumed befo
 playervar isBarricadeAiming  # Laser Barricade placement owns the aim latch through release, death or cancellation.
 
 playervar grapnelBeamEntity  # Grapnel beam remains owned by the player until cleanup.
+
+# Scratch for synchronous vote counting and tie resolution.
+globalvar modeVoteMargin
