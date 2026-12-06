@@ -35,7 +35,7 @@ rule "PLAYER INITIALIZATION":
     eventPlayer.movementSpeedScale = 1
     applyScaledMoveSpeed()
     eventPlayer.isAfk = false
-    if eventPlayer.isHeroSwitchRespawn == true:
+    if eventPlayer.isHeroSwitchRespawn:
         return
     eventPlayer.disableMessages()
     eventPlayer.disableGamemodeInWorldUi()

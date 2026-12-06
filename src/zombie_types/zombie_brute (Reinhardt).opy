@@ -8,7 +8,7 @@ rule "BRUTE KNOCKDOWN":
 
     attacker.setUltCharge(attacker.getUltCharge() + 25)
     eventPlayer.applyImpulse(directionTowards(attacker, eventPlayer) + offsetUpQuarterConst, 15 * attacker.sizeScale, Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
-    if eventPlayer.isCrowdControlCooldownActive == true:
+    if eventPlayer.isCrowdControlCooldownActive:
         goto lbl_0
     eventPlayer.isCrowdControlCooldownActive = true
     eventPlayer.setStatusEffect(null, Status.KNOCKED_DOWN, 0.5)

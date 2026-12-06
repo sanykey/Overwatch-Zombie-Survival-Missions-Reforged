@@ -152,7 +152,7 @@ rule "SKIP ASSEMBLING HEROES":
         setMatchTime(0)
         isPregameSetup = true
         waitQuarterSecond()
-    if (isSpecialGameMode == true or getCurrentGamemode() == Gamemode.FLASHPOINT) and isInSetup():
+    if (isSpecialGameMode or getCurrentGamemode() == Gamemode.FLASHPOINT) and isInSetup():
         setMatchTime(0)
         waitQuarterSecond()
     setMatchTime(3599)

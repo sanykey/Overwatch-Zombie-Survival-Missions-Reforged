@@ -27,7 +27,7 @@ rule "DAYTAKER (ILLARI) BURST":
     waitUntil(eventPlayer.isDead() or eventPlayer.botIsCrowdControlled == true or eventPlayer.botDaytakerCharge >= 2, Math.INFINITY)
     #Finish charging
     stopChasing(eventPlayer.botDaytakerCharge)
-    if eventPlayer.botIsCrowdControlled == true:
+    if eventPlayer.botIsCrowdControlled:
         lbl_0:
         stopChasing(eventPlayer.botDaytakerCharge)
         eventPlayer.botDaytakerCharge = 0

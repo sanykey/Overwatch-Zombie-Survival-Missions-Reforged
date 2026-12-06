@@ -150,7 +150,7 @@ macro minibossMutationMacro():
     eventPlayer.startForcingOutlineFor(getAllPlayers(), true, Color.ORANGE)
     eventPlayer.startForcingName("Contestor")
     #Skull Icon
-    createIcon(getAllPlayers().filter(lambda _: eventPlayer.botIsInitializing == false and eventPlayer in bossStateList == false), eventPlayer.getEyePosition() + Vector.UP, Icon.SKULL, IconReeval.VISIBILITY_AND_POSITION, Color.ORANGE)
+    createIcon(getAllPlayers().filter(lambda _: not eventPlayer.botIsInitializing and eventPlayer in bossStateList == false), eventPlayer.getEyePosition() + Vector.UP, Icon.SKULL, IconReeval.VISIBILITY_AND_POSITION, Color.ORANGE)
     eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
 
 
@@ -873,7 +873,7 @@ def abilityPlacement():
     @Name "abilityPlacement"
     
     waitHalfSecond()
-    if eventPlayer.botIsCrowdControlled == true:
+    if eventPlayer.botIsCrowdControlled:
         return
     pressPrimaryFire()
     eventPlayer.setStatusEffect(null, Status.ROOTED, 1.6)
