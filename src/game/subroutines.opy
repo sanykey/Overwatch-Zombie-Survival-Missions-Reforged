@@ -12,6 +12,7 @@ subroutine enableBotWallCollision
 subroutine disableBotWallCollision
 subroutine startForwardBotDash
 subroutine waitUntilBotLandsFromDash
+subroutine applyScriptedHitEnhancements
 subroutine detachAbilityTarget
 subroutine detachHitchhikerPassenger
 
@@ -87,6 +88,10 @@ macro damageWithEnhancements(amount, target):
     enhancementHitVictim = target
     enhancementHitHealthBefore = enhancementHitVictim.getHealth()
     damage(enhancementHitVictim, eventPlayer, amount)
+    applyScriptedHitEnhancements()
+
+
+def applyScriptedHitEnhancements():
     # The pre-hit snapshot is dead; its slot now holds actual health removed.
     enhancementHitDamage -= enhancementHitVictim.getHealth()
     applyHitEnhancements()
