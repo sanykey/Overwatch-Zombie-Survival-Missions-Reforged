@@ -27,7 +27,7 @@ rule "STALKER (MOIRA) FADE":
         eventPlayer.movementSpeedScale *= 2
         applyScaledMoveSpeed()
         pressAbility1()
-        wait(0.125)
+        waitEighthSecond()
         waitUntil(not eventPlayer.isUsingAbility1(), 2)
         eventPlayer.setAbilityCooldown(Button.ABILITY_1, 0)
         eventPlayer.movementSpeedScale /= 2
@@ -35,7 +35,7 @@ rule "STALKER (MOIRA) FADE":
         if eventPlayer.isDead() or eventPlayer.botIsCrowdControlled or eventPlayer.hasStatus(Status.HACKED):
             break
         if eventPlayer in bossStateList:
-            wait(0.125)
+            waitEighthSecond()
             useChargedUltimate()
             eventPlayer.setStatusEffect(null, Status.ROOTED, 1)
             waitUntil(not eventPlayer.isUsingUltimate(), 1.3)

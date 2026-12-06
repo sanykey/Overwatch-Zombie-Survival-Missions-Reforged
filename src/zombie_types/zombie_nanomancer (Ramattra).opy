@@ -70,7 +70,7 @@ rule "NANOMANCER TRANSFORMS":
     waitUntil(eventPlayer.isUsingAbility1() or eventPlayer.isDead(), 0.25)
     if eventPlayer.isUsingAbility1():
         waitUntil(not eventPlayer.isUsingAbility1() or eventPlayer.isDead(), Math.INFINITY)
-        wait(0.125)
+        waitEighthSecond()
     # Reuse the phase state across recasts and retries.
     if ruleCondition:
         loop()

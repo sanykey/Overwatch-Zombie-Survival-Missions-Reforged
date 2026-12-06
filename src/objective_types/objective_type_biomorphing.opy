@@ -149,7 +149,7 @@ rule "PLAYER DELIVERS RESOURCE VALUE":
     eventPlayer.clearStatusEffect(Status.PHASED_OUT)
     if not eventPlayer in objectivePlayerList:
         objectivePlayerList.append(eventPlayer)
-    wait(0.125)
+    waitEighthSecond()
     # biowasteDepositTimeDivisor: deposit-time divisor for ordinary biowaste, used to calculate this tick's progress.
     #!define biowasteDepositTimeDivisor tmp0
     biowasteDepositTimeDivisor = 8.9

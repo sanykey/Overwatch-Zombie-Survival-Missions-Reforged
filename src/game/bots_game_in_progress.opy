@@ -240,7 +240,7 @@ rule "BOT STUN MANAGEMENT":
     
     # Preserve the bot flag's polling window and restore it after bot initialization.
     eventPlayer.botIsCrowdControlled = true
-    wait(0.125)
+    waitEighthSecond()
     if ruleCondition:
         loop()
     eventPlayer.botIsCrowdControlled = false

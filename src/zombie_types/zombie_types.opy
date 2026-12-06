@@ -16,7 +16,6 @@ subroutine smolderBoost
 subroutine spawnGasCloud
 subroutine abilityThrowdown
 subroutine entityFloat
-subroutine explosionWarning
 subroutine selectIndexedAbilityTarget
 
 # Include the Seismic Slam before shared alternate attack control to preserve Workshop rule order.

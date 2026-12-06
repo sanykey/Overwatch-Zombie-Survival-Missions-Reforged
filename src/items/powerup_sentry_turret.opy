@@ -69,7 +69,7 @@ def sentryTurret():
             damage(turretShotVictim, eventPlayer, 20)
         elif eventPlayer.powerUpTurretDirection != null:
             eventPlayer.powerUpTurretDirection = null
-        wait(0.125)
+        waitEighthSecond()
     # turretCleanupEffectIndex: turret-effect slot 50-54, to destroy the sphere, legs and barrel when the turret expires.
     #!define turretCleanupEffectIndex tmp0
     for turretCleanupEffectIndex in range(PowerUpEntitySlot.SENTRY_TURRET_BODY, PowerUpEntitySlot.SENTRY_TURRET_BARREL + 1):

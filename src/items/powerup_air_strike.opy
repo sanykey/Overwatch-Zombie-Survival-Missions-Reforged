@@ -43,7 +43,7 @@ def airStrike():
         airStrikeAffectedZombieList = getPlayersInRadius(airStrikeImpactPosition, 5, Team.2)
         damage(airStrikeAffectedZombieList, eventPlayer, 150)
         airStrikeAffectedZombieList.botRespawnDelay = 10
-        wait(0.125)
+        waitEighthSecond()
     destroyEffect(eventPlayer.powerUpAirStrikeRingId)
     destroyEffect(eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.AIR_STRIKE_CLOUD])
     eventPlayer.activePowerUpIds.remove(PowerUpItem.AIR_STRIKE)

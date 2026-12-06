@@ -44,7 +44,7 @@ rule "EXTRACTION ZONE INFECTION INCREASE":
     #Kick players out of the spawn room if dome is closing in.
     while eventPlayer.isInSpawnRoom():
         eventPlayer.teleport(nearestWalkablePosition(eventPlayer.getPosition() + directionTowards(eventPlayer, currentObjectivePosition) * 10))
-        wait(0.125)
+        waitEighthSecond()
     loop()
 
 

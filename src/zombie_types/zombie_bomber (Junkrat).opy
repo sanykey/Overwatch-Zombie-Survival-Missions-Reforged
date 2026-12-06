@@ -12,20 +12,14 @@ rule "BOMBER (JUNKRAT) SELF DESTRUCT":
 
     waitQuarterSecondWhileActive()
     eventPlayer.botIsBomberPrimed = true
-    explosionWarning()
-    if ruleCondition:
-        loop()
-
-def explosionWarning():
-    @Name "explosionWarning"
-
     #Pre-explosion sound
     playReignitedWarningPair()
     eventPlayer.explosionScale = eventPlayer.sizeScale
     applyBriefBurnAndRoot()
     waitHalfSecond()
     eventPlayer.botIsBomberPrimed = false
-    if eventPlayer.isDead():
-        return
-    kill(eventPlayer, eventPlayer)
-    explosionSequence()
+    if not eventPlayer.isDead():
+        kill(eventPlayer, eventPlayer)
+        explosionSequence()
+    if ruleCondition:
+        loop()

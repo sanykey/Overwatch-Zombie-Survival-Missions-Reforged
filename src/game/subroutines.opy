@@ -1,4 +1,5 @@
 #!mainFile "../../main.opy"
+subroutine waitEighthSecond
 subroutine waitFiveSeconds
 subroutine waitTwoSeconds
 subroutine waitQuarterSecondWhileActive
@@ -1118,3 +1119,7 @@ def waitFiveSeconds():
 
 def refillUltimateCharge():
     eventPlayer.setUltCharge(100)
+
+
+def waitEighthSecond():
+    wait(0.125, Wait.IGNORE_CONDITION)
