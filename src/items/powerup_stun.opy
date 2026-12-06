@@ -3,7 +3,7 @@
 
 macro useStunPowerUp():
     #Check if their are targets nearby and in view angle
-    if getLivingPlayers(getOppositeTeam(eventPlayer.getTeam())).any(lambda player: distance(eventPlayer, player) < 15 * eventPlayer.sizeScale and angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), player.getEyePosition())) < 45):
+    if getLivingPlayers(Team.2).any(lambda player: distance(eventPlayer, player) < 15 * eventPlayer.sizeScale and angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), player.getEyePosition())) < 45):
         eventPlayer.activePowerUpIds.append(PowerUpItem.STUN)
         startRule(stun, StartRuleBehavior.NOOP)
     else:
