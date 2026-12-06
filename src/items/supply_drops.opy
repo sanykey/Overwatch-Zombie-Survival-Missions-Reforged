@@ -1,5 +1,6 @@
 #!mainFile "../../main.opy"
 
+subroutine resolveSupplyDropAnchor
 #!define SUPPLY_DROP_SEARCH_LIMIT 12
 
 
@@ -8,7 +9,7 @@ macro findSupplyDropLandingPosition():
     # synchronous scratch, consumed before the next wait.
     #!define supplyDropClosestPlayer tmp0
     #!define supplyDropCandidatePosition tmp1
-    supplyDropClosestPlayer = sorted(playerTargetList, lambda player: distance(player, currentObjectivePosition))[0]
+    resolveSupplyDropAnchor()
     # The open 20–35 m band has midpoint 27.5 m and half-width 7.5 m.
     supplyDropSearchCandidates = random.shuffle(mapGridList.filter(
         lambda point: abs(distance(supplyDropClosestPlayer, point) - 27.5) < 7.5
@@ -18,7 +19,7 @@ macro findSupplyDropLandingPosition():
         if playerTargetList.all(lambda player: distance(supplyDropCandidatePosition, player) > 20):
             # Players or the objective can move during the search. Recheck the
             # current anchor's range before grounding a point from the snapshot.
-            supplyDropClosestPlayer = sorted(playerTargetList, lambda player: distance(player, currentObjectivePosition))[0]
+            resolveSupplyDropAnchor()
             if distance(supplyDropClosestPlayer, supplyDropCandidatePosition) < 35:
                 supplyDropLandingPosition = raycastHitPosition(supplyDropCandidatePosition + 2 * Vector.UP, supplyDropCandidatePosition + vect(0, 0, 0), getAllPlayers(), getAllPlayers(), false)
                 if supplyDropLandingPosition != null:
@@ -113,3 +114,7 @@ macro openSupplyDrop():
     #!define supplyDropItemAngleOffset tmp0
     for supplyDropItemAngleOffset in range(-60, 61, 120 / (supplyDropPowerUpCount - 1)):
         supplyPowerUpPositionList.append(supplyDropLandingPosition + ((directionFromAngles(horizontalAngleOfDirection(directionTowards(supplyDropLandingPosition, eventPlayer)) + supplyDropItemAngleOffset, 0)) * 2))
+
+
+def resolveSupplyDropAnchor():
+    supplyDropClosestPlayer = sorted(playerTargetList, lambda player: distance(player, currentObjectivePosition))[0]
