@@ -30,7 +30,7 @@ rule "SLIMER (MERCY) TENTACLE GRAB":
         # Snapshot the eye position for this step's raycast and both distances.
         #!define slimerRayOrigin tmp1
         slimerRayOrigin = eventPlayer.getEyePosition()
-        if distance(slimerRayOrigin, raycastHitPosition(slimerRayOrigin, eventPlayer.botTentacleTargetPosition, getLivingPlayers(Team.1), getAllPlayers(), true)) <= distance(slimerRayOrigin, eventPlayer.botTentaclePosition):
+        if distance(slimerRayOrigin, raycastHitPosition(slimerRayOrigin, eventPlayer.botTentacleTargetPosition, null, null, true)) <= distance(slimerRayOrigin, eventPlayer.botTentaclePosition):
             break
         # Select and grab the same player. Scratch expires before the next wait.
         #!define slimerTentacleCandidate tmp0
