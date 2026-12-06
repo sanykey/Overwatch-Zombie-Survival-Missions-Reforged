@@ -204,7 +204,7 @@ rule "VARIABLE ASSIGNMENT":
     elif getCurrentGamemode() != Gamemode.TDM:
         matchEndTime = 0.1
     #Determines if current game mode is base or arcade
-    isSpecialGameMode = true if getCurrentGamemode() in [Gamemode.TDM, Gamemode.CTF, Gamemode.PUSH, Gamemode.CONTROL] else false
+    isSpecialGameMode = getCurrentGamemode() in [Gamemode.TDM, Gamemode.CTF, Gamemode.PUSH, Gamemode.CONTROL]
     #Initial extraction zone radius
     extractionZoneRad = 300
     extractionSpeedUp = 2.5
