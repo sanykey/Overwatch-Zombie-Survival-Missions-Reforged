@@ -771,25 +771,24 @@ def selectBotTarget():
     botSelectionCandidateList = botSelectionCandidateList.filter(lambda x: not x.invisibilityCount)
     #The reevaluated boss distance-text visibility reads this per-bot snapshot after this call returns.
     eventPlayer.botPotentialTargetList = botSelectionCandidateList
-    # botSelectionCandidateIndex: candidate-target index, to select the first target visible to this bot.
+    # Reuse the published, ordered list. tmp1 is free after the assignment above.
     #!define botSelectionCandidateIndex tmp0
-    # No waits during the search. Publish the first visible candidate, or clear the slot on exhaustion.
-    for botSelectionCandidateIndex in range(len(botSelectionCandidateList)):
-        eventPlayer.botCandidateTarget = botSelectionCandidateList[botSelectionCandidateIndex]
-        if eventPlayer.botCandidateTarget in botTargetProbeCandidates:
-            if not eventPlayer.botCandidateTarget in botTargetProbeVisible:
-                continue
-        # Priority candidates outside the periodic probe still get a fresh check.
-        elif not isInLoS(eventPlayer.botCandidateTarget.getEyePosition(), eventPlayer.getPosition() + losOffsetConst):
-            continue
-        goto botTargetSearchDone
-    eventPlayer.botCandidateTarget = null
+    #!define botSelectionCandidate tmp1
+    for botSelectionCandidateIndex in range(len(eventPlayer.botPotentialTargetList)):
+        botSelectionCandidate = eventPlayer.botPotentialTargetList[botSelectionCandidateIndex]
+        # Use the cached sight check for candidates that took part in the probe.
+        if (
+            botSelectionCandidate in botTargetProbeVisible if botSelectionCandidate in botTargetProbeCandidates
+            else isInLoS(botSelectionCandidate.getEyePosition(), eventPlayer.getPosition() + losOffsetConst)
+        ):
+            goto botTargetSearchDone
+    botSelectionCandidate = null
     botTargetSearchDone:
-    if DEBUG_BOT_AI_LOGS_ACTIVE and not eventPlayer.botCandidateTarget:
+    if DEBUG_BOT_AI_LOGS_ACTIVE and not botSelectionCandidate:
         debugBotTargetMisses++
     if eventPlayer.isAlive():
-        if eventPlayer.botCandidateTarget:
-            eventPlayer.botTarget = eventPlayer.botCandidateTarget
+        if botSelectionCandidate:
+            eventPlayer.botTarget = botSelectionCandidate
             eventPlayer.botLastTarget = eventPlayer.botTarget
             startRule(restoreDefaultFacingMovement)
         elif eventPlayer.botTarget:

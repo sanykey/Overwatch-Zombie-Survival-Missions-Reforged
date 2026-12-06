@@ -751,9 +751,7 @@ playervar actorTeamSlot24  # Team 2: botSpawnWaypoint; Team 1: enhancementStateS
 # cleared by BEAM FADE and spawn initialization.
 #!define enhancementScrapBeamTarget actorTeamSlot24
 
-playervar actorTeamSlot25  # Team 2: botCandidateTarget; Team 1: enhancementStateSlot4. Receivers, not rule teams, own the storage.
-# First candidate that passed line of sight in selectTarget; null when none passed.
-#!define botCandidateTarget actorTeamSlot25
+playervar actorTeamSlot25  # Team 1: enhancementStateSlot4. Receivers, not rule teams, own the storage.
 # Wrestler: absolute grab deadline, set by bot-owned release on the human carrier.
 # Default zero allows the first grab; retained across death/hero changes.
 # Exclusive primary enhancement; no wait/chase/HUD owns this slot on Wrestler.
