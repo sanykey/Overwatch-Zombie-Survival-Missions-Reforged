@@ -43,7 +43,7 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
             [Color.WHITE, Color.SKY_BLUE, Color.GREEN][floor(localPlayer.enhancementBattleResetCharges)],
             Color.RED if localPlayer.enhancementBatteryPlacementCooldown else Color.GREEN,
             Color.RED if localPlayer.enhancementIsPupBeamActive else Color.WHITE,
-            Color.RED if getTotalTimeElapsed() < localPlayer.enhancementPullReadyAt else Color.GREEN,
+            null, # Wrestler shares the cooldown slot with Bolt Strike and Auspex.
             Color.RED if getTotalTimeElapsed() < localPlayer.enhancementBoltReadyAt else Color.GREEN,
             # White below ally armor cost; sky blue when ally armor is affordable; green
             # when scrap also covers a turret. Keep thresholds tied to costs.
@@ -51,7 +51,7 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
             null, # Auspex uses the Bolt Strike color because they share a deadline slot.
             Color.WHITE,
             Color.YELLOW if localPlayer.vitalChargeArmedDamage else Color.GREEN if localPlayer.vitalChargeEnergy >= VITAL_CHARGE_MAX_CHARGE else Color.SKY_BLUE if localPlayer.vitalChargeEnergy >= 50 else Color.WHITE
-        ][Enhancement.BOLT_STRIKE if localPlayer.enhancementId == Enhancement.AUSPEX_SCAN else localPlayer.enhancementId],
+        ][Enhancement.BOLT_STRIKE if localPlayer.enhancementId in [Enhancement.WRESTLER, Enhancement.AUSPEX_SCAN] else localPlayer.enhancementId],
         HudReeval.VISIBILITY_STRING_AND_COLOR
     )
 

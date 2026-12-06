@@ -681,11 +681,9 @@ playervar actorTeamSlot21  # Team 2: botLastTarget; Team 1: pregame objective vo
 playervar actorTeamSlot22  # Boss gas positions on Team 2 or enhancement state on Team 1.
 # Boss Behemoth active gas-cloud positions.
 #!define botGasPositionList actorTeamSlot22
-# Wrestler: human-owned WrestlerCarryState, retained for input, HUD and bot release.
-# The bot owns the carrier reference; no human-side target reference is needed.
-# Pickup sets HOLDING, a second press sets THROW_REQUESTED, release sets NONE.
-# Exclusive primary enhancement, independent of all human Augments and bot state.
-#!define enhancementCarryState actorTeamSlot22
+# Wrestler: absolute pull cooldown deadline, retained across deaths/hero changes.
+# Exclusive primary enhancement, human-owned; independent of carry and Augments.
+#!define enhancementPullReadyAt actorTeamSlot22
 # Zombie Hybrid explosion cooldown in seconds.
 #!define enhancementHybridCooldown actorTeamSlot22
 # Pyrotechnic hit queue; repeated targets determine fire damage.
@@ -718,9 +716,11 @@ playervar hasChargeBatteryPosition  # Mirrors the placed position sentinel. Team
 playervar actorTeamSlot23  # Team 2: botGasRadiusList; Team 1: enhancementStateSlot2. Receivers, not rule teams, own the storage.
 # Boss Behemoth gas-cloud radii, aligned with botGasPositionList.
 #!define botGasRadiusList actorTeamSlot23
-# Wrestler: absolute pull cooldown deadline, retained across deaths/hero changes.
-# Exclusive primary enhancement, human-owned; independent of carry and Augments.
-#!define enhancementPullReadyAt actorTeamSlot23
+# Wrestler: human-owned WrestlerCarryState, retained for input, HUD and bot release.
+# The bot owns the carrier reference; no human-side target reference is needed.
+# Pickup sets HOLDING, a second press sets THROW_REQUESTED, release sets NONE.
+# Exclusive primary enhancement, independent of all human Augments and bot state.
+#!define enhancementCarryState actorTeamSlot23
 # Vital Charge: energy spent on the armed/active burst, retained across damage events and HUD reevaluation.
 #!define vitalChargeArmedDamage actorTeamSlot23
 # Bulking Season: persistent size/pitch toggle on its human; false means stacked
