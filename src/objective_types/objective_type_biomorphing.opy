@@ -86,7 +86,7 @@ rule "ZOMBIE GETS RESOURCE VALUE/OBJECTIVE GIVES POWERUPS":
     @Condition isGameplayActive == true
     @Condition (biomorphingGoalQueueList[0] != 3 or biomorphingCapturePercent >= 100) == true
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     if biomorphingCapturePercent < 100:
         waitUntil(isBiomorphingGoalPending == false, Math.INFINITY)
         # biowasteCarrier: first eligible zombie, retained while the output macro uses tmp0.

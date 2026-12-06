@@ -338,7 +338,7 @@ rule "BOT WANDERS":
     @Condition eventPlayer.getHorizontalSpeed() < eventPlayer.botThrottleSpeed * eventPlayer.movementSpeedScale * 3.5
     @Condition isPregameSetup != true
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     eventPlayer.startThrottleInDirection(directionFromAngles(horizontalAngleOfDirection(worldVector(eventPlayer.getThrottle(), eventPlayer, Transform.ROTATION)) + random.uniform(90, 270), 0), eventPlayer.botThrottleSpeed, Relativity.TO_WORLD, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE)
     wait(1)
     if ruleCondition:
@@ -361,7 +361,7 @@ rule "BOTS JUMP":
     #Allows if bot bumps into something
     @Condition eventPlayer.getHorizontalSpeed() < eventPlayer.botThrottleSpeed * eventPlayer.movementSpeedScale * 3.5
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     eventPlayer.forceButtonPress(Button.JUMP)
     if ruleCondition:
         loop()
@@ -610,7 +610,7 @@ rule "MINIBOSS MESSAGE":
     @Condition isGameplayActive == true
     @Condition eventPlayer.botIsInitializing != false
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     bigMessage(getAllPlayers(), "A Contestor approaches")
 
 

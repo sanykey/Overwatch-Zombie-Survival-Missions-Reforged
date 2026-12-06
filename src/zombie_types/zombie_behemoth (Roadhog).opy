@@ -9,7 +9,7 @@ rule "BEHEMOTH (ROAD) TOXIC CLOUD":
     @Condition not eventPlayer.getAbilityCooldown(Button.ABILITY_1)
     @Condition (eventPlayer in bossStateList or eventPlayer.getNormalizedHealth() < 0.5) == true
 
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     eventPlayer.setAbilityResource(Button.ABILITY_2, 100)
     eventPlayer.startForcingButton(Button.ABILITY_2)
     eventPlayer.botGasCloudTimeRemaining = 1.5

@@ -18,7 +18,7 @@ rule "SPAWN BOSS":
     #Keeps amount of different bots within the max limit.
     @Condition len(botHeroList.filter(lambda x: getNumberOfHeroes(x, Team.2))) < (UNIQUE_HERO_SKIN_CAP - max(getNumberOfSlots(Team.1), getNumberOfPlayers(Team.1)))
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     bossesStateList[0] = getLivingPlayers(Team.2).filter(lambda player: canSpawnAsObjectiveBoss(player))[0]
     bossesStateList.teleport(dummyHoldingPositionConst)
     waitUntil(bossesStateList[0].botIsInitializing, 3)
@@ -101,7 +101,7 @@ rule "BOSS STUCK":
     @Condition eventPlayer in bossesStateList == true
     @Condition distance(eventPlayer, eventPlayer.getEyePosition()) < bossesStateList[1] - 0.25
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     eventPlayer.botIsWallCollisionEnabled = false
     eventPlayer.disableEnvironmentCollision(false)
     wait(3)

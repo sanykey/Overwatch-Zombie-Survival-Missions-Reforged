@@ -29,7 +29,7 @@ rule "RUSHER MOLTEN CORE (BOSS)":
     @Condition eventPlayer in bossStateList == true
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 15
 
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     eventPlayer.setUltCharge(100)
     while not eventPlayer.isUsingAbility2():
         waitUntil(not eventPlayer.isMeleeing() and not eventPlayer.botIsCrowdControlled, Math.INFINITY)

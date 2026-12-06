@@ -58,7 +58,7 @@ rule "P.U.P. CONTROL":
             eventPlayer.enhancementIsPupBeamActive = true
             #Freeze aura visibility
             eventPlayer.enhancementIsPupFreezeAuraActive = true
-            wait(0.25, Wait.ABORT_WHEN_FALSE)
+            waitQuarterSecondWhileActive()
             playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.SKY_BLUE, eventPlayer.enhancementPupTarget, 0.1)
             #Time to freeze dependent on max health of target
             wait(min(15, eventPlayer.enhancementPupTarget.getMaxHealth() / 300), Wait.ABORT_WHEN_FALSE)
@@ -70,7 +70,7 @@ rule "P.U.P. CONTROL":
                 if eventPlayer.enhancementPupTarget.hasStatus(Status.FROZEN):
                     break
                 eventPlayer.enhancementPupTarget.setStatusEffect(eventPlayer, Status.FROZEN, 1.5)
-                wait(0.25, Wait.ABORT_WHEN_FALSE)
+                waitQuarterSecondWhileActive()
             if eventPlayer.enhancementPupTarget.hasStatus(Status.FROZEN):
                 # Freeze nearby zombies only after the primary target is frozen.
                 getPlayersInRadius(eventPlayer.enhancementPupTarget, 3, Team.2).exclude(eventPlayer.enhancementPupTarget).setStatusEffect(eventPlayer, Status.FROZEN, 0.75)

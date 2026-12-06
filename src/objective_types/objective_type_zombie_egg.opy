@@ -8,7 +8,7 @@ rule "ASSIGN ZOMBIE TO BECOME EGG":
     @Condition (getLivingPlayers(Team.2).any(lambda player: not player.botIsTeleporting and player.botTarget == null)) == true
     @Condition len(botHeroList.filter(lambda x: getNumberOfHeroes(x, Team.2))) < UNIQUE_HERO_SKIN_CAP - max(getNumberOfSlots(Team.1), getNumberOfPlayers(Team.1))
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     zombieEggStateList[0] = random.choice(getLivingPlayers(Team.2).filter(lambda player: not player.botIsTeleporting and not player.isAttached and player.botTarget == null))
     if ruleCondition:
         loop()
@@ -66,7 +66,7 @@ rule "BOTS TELEPORT TO THE EGG":
     @Condition eventPlayer in zombieEggStateList != true
     @Condition playerTargetList.any(lambda x: distance(currentObjectivePosition, x) < 40) == true
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     eventPlayer.botIsTeleportConfirmed = true
     eventPlayer.botCustomTeleportPosition = dummyHoldingPositionConst
     eventPlayer.botTeleportPosition = currentObjectivePosition

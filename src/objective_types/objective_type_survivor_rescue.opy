@@ -7,7 +7,7 @@ rule "SPAWN SURVIVOR TO BE RESCUED OR COMPLETE OBJECTIVE":
     @Condition isObjectiveComplete == false
     @Condition (rescueSurvivor == null or not entityExists(rescueSurvivor)) == true
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     if rescueSurvivor == null:
         # Cache distances by grid index. Both scratch slots are consumed before any wait.
         #!define rescueSpawnDistances tmp0
@@ -45,7 +45,7 @@ rule "INITIALIZE SURVIVOR TO BE RESCUED":
     @Condition currentObjectiveType == ObjectiveType.SURVIVOR_RESCUE
     @Condition rescueSurvivor == eventPlayer
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     rescueSurvivor.rescuePathList = []
     rescueSurvivor.rescueStartPosition = rescueSurvivor.getPosition()
     rescueSurvivor.rescueIsExtracting = false
@@ -197,7 +197,7 @@ rule "SURVIVOR JUMP":
     @Condition magnitude(rescueSurvivor.getThrottle())
     @Condition rescueSurvivor.getHorizontalSpeed() < rescueSurvivor.rescueThrottleSpeed * 3.5
     
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     rescueSurvivor.forceButtonPress(Button.JUMP)
     loop()
 

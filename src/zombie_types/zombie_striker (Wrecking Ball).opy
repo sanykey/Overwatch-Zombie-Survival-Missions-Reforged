@@ -41,7 +41,7 @@ rule "STRIKER CANCEL BALL FORM":
     @Condition eventPlayer.isUsingAbility1() == true
     @Condition eventPlayer.botIsThrottleOverridden == false
 
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     pressAbility1()
     if ruleCondition:
         loop()

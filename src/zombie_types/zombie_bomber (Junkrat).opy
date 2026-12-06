@@ -10,7 +10,7 @@ rule "BOMBER (JUNKRAT) SELF DESTRUCT":
     #Scaled
     @Condition distance(eventPlayer, eventPlayer.botTarget) <= 2.75 * eventPlayer.sizeScale
 
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     eventPlayer.botIsBomberPrimed = true
     explosionWarning()
     if ruleCondition:

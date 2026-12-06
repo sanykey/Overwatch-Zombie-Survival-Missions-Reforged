@@ -9,7 +9,7 @@ rule "REIGNITED (ANRAN) ABILITIES":
     @Condition eventPlayer.botTarget != null
     @Condition (eventPlayer.isOnGround() and distance(eventPlayer, eventPlayer.botTarget) > 6 * eventPlayer.sizeScale and distance(eventPlayer, eventPlayer.botTarget) < 30 * eventPlayer.sizeScale and angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 20 or eventPlayer.isUsingUltimate()) == true
 
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     eventPlayer.botIsThrottleOverridden = true
     eventPlayer.botIsFacingOverridden = true
     eventPlayer.stopThrottleInDirection()

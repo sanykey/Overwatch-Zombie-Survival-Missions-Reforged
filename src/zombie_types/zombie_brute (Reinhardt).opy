@@ -30,7 +30,7 @@ rule "BRUTE FIRE STRIKE (BOSS)":
     @Condition distance(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition()) > 5 * eventPlayer.sizeScale
     @Condition angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 20
 
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     eventPlayer.setAbilityCharge(Button.ABILITY_2, 2)
     pressAbility2()
     waitUntil(not eventPlayer.isUsingAbility2(), 3)

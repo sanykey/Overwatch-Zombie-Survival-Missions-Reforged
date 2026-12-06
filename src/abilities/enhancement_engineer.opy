@@ -80,7 +80,7 @@ rule "ENGINEER TURRET DEPLOY":
 
     # Crouch is reserved for armor. The 0.25s Melee hold matches inventory
     # powerups. Guards run only after a confirmed hold, so taps stay silent.
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     if eventPlayer.enhancementScrap < ENGINEER_TURRET_COST:
         smallMessage(eventPlayer, "Not enough scrap")
         return

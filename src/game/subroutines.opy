@@ -1,4 +1,5 @@
 #!mainFile "../../main.opy"
+subroutine waitQuarterSecondWhileActive
 subroutine waitHalfSecond
 subroutine waitQuarterSecond
 subroutine pressAbility1
@@ -1098,3 +1099,7 @@ def waitHalfSecond():
 def applyBotAuspexFraction():
     eventPlayer.botAuspexBonusFraction = auspexBonusFractionFor(eventPlayer)
     refreshBotDamageReceived()
+
+
+def waitQuarterSecondWhileActive():
+    wait(0.25, Wait.ABORT_WHEN_FALSE)

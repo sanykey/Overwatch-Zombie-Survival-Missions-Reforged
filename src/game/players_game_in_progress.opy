@@ -40,7 +40,7 @@ rule "PLAYER INITIALIZATION":
     eventPlayer.disableMessages()
     eventPlayer.disableGamemodeInWorldUi()
     eventPlayer.disableGamemodeHud()
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     startRule(setDifficulty)
     eventPlayer.isReviving = false
     eventPlayer.disableRespawn()

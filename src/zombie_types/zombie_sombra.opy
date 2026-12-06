@@ -19,7 +19,7 @@ rule "SOMBRA THROWS TRANSLOCATOR":
     @Condition abs(distance(eventPlayer, eventPlayer.botTarget) - 18 * eventPlayer.sizeScale) < 12 * eventPlayer.sizeScale
     @Condition eventPlayer.isInViewAngle(eventPlayer.botTarget.getEyePosition(), 20) == true
 
-    wait(0.25, Wait.ABORT_WHEN_FALSE)
+    waitQuarterSecondWhileActive()
     if not isInLoS(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition(), BarrierLos.BLOCKED_BY_ALL_BARRIERS):
         loop()
     eventPlayer.botIsFacingOverridden = true
