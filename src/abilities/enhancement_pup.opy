@@ -6,6 +6,7 @@ def resetPupColorAndBeam():
 
     eventPlayer.enhancementPupColor = Color.SKY_BLUE
     eventPlayer.enhancementIsPupBeamActive = false
+    eventPlayer.enhancementIsPupFreezeAuraActive = false
 
 
 rule "P.U.P. TARGET":
@@ -30,8 +31,6 @@ rule "P.U.P. TARGET":
     resetPupColorAndBeam()
     #P.U.P. target null
     eventPlayer.enhancementPupTarget = null
-    #Freeze aura visibility
-    eventPlayer.enhancementIsPupFreezeAuraActive = false
     wait(0.5, Wait.RESTART_WHEN_TRUE)
     #P.U.P. Default movement
     startPupDefaultChase()
@@ -46,8 +45,6 @@ rule "P.U.P. CONTROL":
     #P.U.P. attack movement
     chaseAtRate(eventPlayer.enhancementPupPosition, eventPlayer.enhancementPupTarget.getEyePosition() + directionTowards(eventPlayer.enhancementPupTarget.getEyePosition(), eventPlayer.enhancementPupPosition) * 2, (abs(distance(eventPlayer.enhancementPupTarget.getEyePosition(), eventPlayer.enhancementPupPosition) - 2)) * 1.5)
     resetPupColorAndBeam()
-    #Freeze aura visibility
-    eventPlayer.enhancementIsPupFreezeAuraActive = false
     waitUntil(distance(eventPlayer.enhancementPupPosition, eventPlayer.enhancementPupTarget.getEyePosition()) < 5 or eventPlayer.enhancementPupTarget == null, Math.INFINITY)
     #If target still exists
     if eventPlayer.enhancementPupTarget != null:
@@ -75,8 +72,6 @@ rule "P.U.P. CONTROL":
                 # Freeze nearby zombies only after the primary target is frozen.
                 getPlayersInRadius(eventPlayer.enhancementPupTarget, 3, Team.2).exclude(eventPlayer.enhancementPupTarget).setStatusEffect(eventPlayer, Status.FROZEN, 0.75)
             resetPupColorAndBeam()
-            #Freeze aura visibility
-            eventPlayer.enhancementIsPupFreezeAuraActive = false
         else:
             #P.U.P. color
             eventPlayer.enhancementPupColor = Color.RED
@@ -137,5 +132,3 @@ macro initializePupMacro():
     resetPupColorAndBeam()
     #P.U.P. target null
     eventPlayer.enhancementPupTarget = null
-    #Freeze aura visibility
-    eventPlayer.enhancementIsPupFreezeAuraActive = false
