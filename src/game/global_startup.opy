@@ -27,7 +27,7 @@ macro setAvailableObjectivesMacro():
         createWorkshopSettingBool("Mixed Objectives Pool", "Kill Zone.", DEFAULT_MIXED_OBJECTIVE_KILL_ZONE, 5),
         createWorkshopSettingBool("Mixed Objectives Pool", "Zombie Egg.", DEFAULT_MIXED_OBJECTIVE_ZOMBIE_EGG, 6),
         createWorkshopSettingBool("Mixed Objectives Pool", "Satellite Uplink.", DEFAULT_MIXED_OBJECTIVE_SATELLITE_UPLINK, 7),
-    ].map(lambda enabled, i: i + 1 if enabled else ObjectiveType.NO_PREFERENCE)
+    ].map(lambda enabled, i: (i + 1) * enabled)
     #Removed disabled objectives
     mixedObjectiveTypeList.remove(ObjectiveType.NO_PREFERENCE)
 
@@ -74,7 +74,7 @@ macro enableMutationsMacro():
         createWorkshopSettingBool("Mutations", "Size Reduction", DEFAULT_MUTATION_SIZE_REDUCTION, 2),
         createWorkshopSettingBool("Mutations", "Radioactive", DEFAULT_MUTATION_RADIOACTIVE, 3),
         createWorkshopSettingBool("Mutations", "Heavy", DEFAULT_MUTATION_HEAVY, 4),
-    ].map(lambda enabled, i: i + 1 if enabled else 0)
+    ].map(lambda enabled, i: (i + 1) * enabled)
     availableMutationList.remove(0)
 
 
