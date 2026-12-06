@@ -3,6 +3,9 @@
 subroutine teleportToClosestPlayer
 subroutine teleportDownedPlayerToWalkable
 subroutine updateUsers
+
+# Synchronous registry lookup result. The ordinary spawn path ignores it.
+#!define existingUserIndex tmp3
 subroutine savePlayerReconnectState
 # Synchronous status input, consumed by savePlayerReconnectState.
 #!define reconnectStatusToSave tmp1
@@ -56,14 +59,14 @@ rule "PLAYER INITIALIZATION":
     enableDisableAbilities()
     eventPlayer.sizeScale = 1
     if eventPlayer.pregameState == PregameState.SELECTING_HERO:
-        if not "{0}".format(eventPlayer) in userNameList:
-            updateUsers()
+        # The registry lookup returns the previous index, including -1 for a new name.
+        updateUsers()
+        if existingUserIndex < 0:
             teleportToClosestPlayer()
             eventPlayer.setStatusEffect(null, Status.INVINCIBLE, 10)
             eventPlayer.isPlayerActive = true
         else:
-            #Index of user in user array
-            resolveReconnectUserIndex()
+            eventPlayer.reconnectUserIndex = existingUserIndex
             # Read-only snapshot for this synchronous segment; do not retain it across kill()/wait().
             #!define reconnectRowSnapshot tmp0
             reconnectRowSnapshot = playerStatsList[eventPlayer.reconnectUserIndex]
@@ -394,12 +397,14 @@ def teleportDownedPlayerToWalkable():
 
 def updateUsers():
     @Name "updateUsers"
-    
-    if not "{0}".format(eventPlayer) in userNameList:
-        #Add event player to users list
-        userNameList.append("{0}".format(eventPlayer))
-        #Index of user in user array
-        resolveReconnectUserIndex()
+
+    # Cache the displayed name only for this lookup and possible registration.
+    #!define currentUserName tmp1
+    currentUserName = "{0}".format(eventPlayer)
+    existingUserIndex = userNameList.index(currentUserName)
+    if existingUserIndex < 0:
+        userNameList.append(currentUserName)
+        eventPlayer.reconnectUserIndex = userNameList.index(currentUserName)
         reconnectStatusToSave = ReconnectStatus.ALIVE
         savePlayerReconnectState()
 
