@@ -62,7 +62,7 @@ rule "TRIGGER OVERTIME MUSIC":
     @Condition isGameplayActive == true
     @Condition isOvertimeActive == false
     @Condition getMatchTime() < matchEndTime + 3
-    @Condition getLivingPlayers(Team.2).any(lambda player: player.botTarget == null and not player in bossStateList)
+    @Condition getLivingPlayers(Team.2).any(lambda player: not player.botTarget and not player in bossStateList)
     
     enableMusic()
     if not isSpecialGameMode:

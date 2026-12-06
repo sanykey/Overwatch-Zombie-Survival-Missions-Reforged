@@ -75,7 +75,7 @@ rule "Fix bot health":
     @Condition eventPlayer.botIsTeleporting != true
     @Condition eventPlayer.getHealth() > eventPlayer.botBaseHealth + 5
     @Condition eventPlayer in bossStateList == false
-    @Condition (eventPlayer.botNanomancerPhase == null or eventPlayer.getHero() != Hero.RAMATTRA) == true
+    @Condition (not eventPlayer.botNanomancerPhase or eventPlayer.getHero() != Hero.RAMATTRA) == true
     
     wait(1, Wait.ABORT_WHEN_FALSE)
     eventPlayer.setHealth(eventPlayer.botBaseHealth)
@@ -271,7 +271,7 @@ rule "BOT TARGET VISIBLE":
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.hasSpawned() == true
     @Condition playerTargetList != []
-    @Condition (eventPlayer.botTarget == null or playerTargetList.exclude(eventPlayer.botTarget).any(lambda x: not x.invisibilityCount and distance(x, eventPlayer) < 7.5)) == true
+    @Condition (not eventPlayer.botTarget or playerTargetList.exclude(eventPlayer.botTarget).any(lambda x: not x.invisibilityCount and distance(x, eventPlayer) < 7.5)) == true
 
     # Stagger visibility probes across bots. Consume the lists before the next wait.
     wait(random.uniform(0.125, 0.25), Wait.ABORT_WHEN_FALSE)
@@ -357,7 +357,7 @@ rule "BOTS JUMP":
     @Condition eventPlayer.isOnGround() == true
     @Condition eventPlayer.hasStatus(Status.ROOTED) == false
     @Condition eventPlayer.isCrouching() == false
-    @Condition (eventPlayer.botTarget == null or distance(eventPlayer, eventPlayer.botTarget) > 2) == true
+    @Condition (not eventPlayer.botTarget or distance(eventPlayer, eventPlayer.botTarget) > 2) == true
     #Allows if bot bumps into something
     @Condition eventPlayer.getHorizontalSpeed() < eventPlayer.botThrottleSpeed * eventPlayer.movementSpeedScale * 3.5
     

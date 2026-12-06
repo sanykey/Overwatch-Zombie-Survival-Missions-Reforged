@@ -56,7 +56,7 @@ rule "RIDER ATTACH TO TEAMMATES":
     @Condition eventPlayer.isAlive() == true
     #If any valid teammates are within range
     @Condition (getLivingPlayers(Team.2).any(lambda x: not x.botIsTeleporting and x.getHero() != Hero.WIDOWMAKER and distance(eventPlayer, x) < 4 * eventPlayer.sizeScale)) == true
-    @Condition (eventPlayer.botTarget == null or distance(eventPlayer.getEyePosition(), eventPlayer.botTarget) > 20 or eventPlayer.getAbilityCooldown(Button.ABILITY_1) and distance(eventPlayer, eventPlayer.botTarget) > 7.5) == true
+    @Condition (not eventPlayer.botTarget or distance(eventPlayer.getEyePosition(), eventPlayer.botTarget) > 20 or eventPlayer.getAbilityCooldown(Button.ABILITY_1) and distance(eventPlayer, eventPlayer.botTarget) > 7.5) == true
 
     waitQuarterSecondWhileActive()
     eventPlayer.botAbilityTarget = (sorted(getLivingPlayers(Team.2).filter(lambda x: not x.botIsTeleporting and x.getHero() != eventPlayer.getHero()), lambda x: distance(eventPlayer, x)))[0]

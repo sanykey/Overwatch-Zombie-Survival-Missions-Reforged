@@ -5,7 +5,7 @@ rule "ASSIGN ZOMBIE TO BECOME EGG":
     @Condition currentObjectiveType == ObjectiveType.ZOMBIE_EGG
     @Condition isObjectiveComplete == false
     @Condition entityExists(zombieEggStateList[0]) == false
-    @Condition (getLivingPlayers(Team.2).any(lambda player: not player.botIsTeleporting and player.botTarget == null)) == true
+    @Condition (getLivingPlayers(Team.2).any(lambda player: not player.botIsTeleporting and not player.botTarget)) == true
     @Condition len(botHeroList.filter(lambda x: getNumberOfHeroes(x, Team.2))) < UNIQUE_HERO_SKIN_CAP - max(getNumberOfSlots(Team.1), getNumberOfPlayers(Team.1))
     
     waitQuarterSecondWhileActive()
