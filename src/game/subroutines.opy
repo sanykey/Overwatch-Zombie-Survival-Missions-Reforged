@@ -654,11 +654,8 @@ def objectivesManagement():
         if currentObjectiveType == ObjectiveType.SHOWDOWN:
             playShowdownRing()
             playObjectiveCompletionSound()
-        elif currentObjectiveType == ObjectiveType.BIOMORPHING:
-            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.GREEN, currentObjectivePosition, objectiveRad)
-            playObjectiveCompletionSound()
-        elif currentObjectiveType == ObjectiveType.SURVIVOR_RESCUE:
-            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.VIOLET, currentObjectivePosition, objectiveRad)
+        elif currentObjectiveType in [ObjectiveType.BIOMORPHING, ObjectiveType.SURVIVOR_RESCUE]:
+            playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.GREEN if currentObjectiveType == ObjectiveType.BIOMORPHING else Color.VIOLET, currentObjectivePosition, objectiveRad)
             playObjectiveCompletionSound()
         elif currentObjectiveType == ObjectiveType.KILL_ZONE:
             playObjectiveCompletionSound()
