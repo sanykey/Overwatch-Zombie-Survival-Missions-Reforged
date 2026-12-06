@@ -111,7 +111,7 @@ rule "RANDOM ABILITIES":
     @Condition isPregameSetup == false
     
     wait(random.uniform(2, 8))
-    if eventPlayer.getHero() in [Hero.MERCY]:
+    if eventPlayer.getHero() == Hero.MERCY:
         useChargedUltimate()
     else:
         # Consume the roll synchronously. Sombra and Nanomancer drive their own signature abilities.
