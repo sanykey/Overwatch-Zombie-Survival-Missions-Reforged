@@ -399,7 +399,7 @@ rule "BOTS MOVE THROUGH SPAWN DOORS":
         loop()
     enableBotWallCollision()
     if not eventPlayer in bossStateList:
-        wait(5)
+        waitFiveSeconds()
 
 
 rule "BOTS MELEE":

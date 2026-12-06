@@ -9,4 +9,4 @@ rule "PROTECTOR (KIRIKO) USES CLEANSE":
     @Condition eventPlayer.hasStatus(Status.HACKED) == false
 
     abilityThrowdown()
-    wait(5)
+    waitFiveSeconds()

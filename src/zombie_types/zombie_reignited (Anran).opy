@@ -57,7 +57,7 @@ rule "REIGNITED ULTIMATE ATTACK COUNTER":
     #Pre-explosion sound
     playReignitedWarningPair()
     eventPlayer.setStatusEffect(null, Status.BURNING, 5)
-    wait(5)
+    waitFiveSeconds()
     eventPlayer.botIsReigniteAttackUsed = false
 
 

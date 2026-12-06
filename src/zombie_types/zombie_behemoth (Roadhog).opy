@@ -59,7 +59,7 @@ rule "BEHEMOTH (ROAD) TOXIC CLOUD":
         stopChasing(eventPlayer.botGasProjectilePosition)
         eventPlayer.botGasProjectilePosition = null
         waitUntil(eventPlayer.isDead(), 3)
-        wait(5)
+        waitFiveSeconds()
         eventPlayer.botGasPositionList = []
         eventPlayer.botGasRadiusList = []
     if ruleCondition:

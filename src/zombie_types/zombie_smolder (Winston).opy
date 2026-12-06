@@ -5,7 +5,7 @@ macro smolderEnragedMacro():
     stopChasing(eventPlayer.botSmolderAnger)
     eventPlayer.stopForcingButton(Button.CROUCH)
     smolderBoost()
-    wait(5)
+    waitFiveSeconds()
     pressAbility1()
 
 rule "SMOLDER (WINSTON) SEES PLAYER":
@@ -52,7 +52,7 @@ rule "SMOLDER ACTIVATES FROM DAMAGE":
     smolderBoost()
     waitQuarterSecond()
     restoreDefaultFacingMovement()
-    wait(5)
+    waitFiveSeconds()
     pressAbility1()
 
 

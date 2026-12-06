@@ -33,7 +33,7 @@ macro fireSatelliteMacro():
     for satelliteLaserShaftLayerIndex in range(-1, 5):
         createEffect(getAllPlayers(), Effect.LIGHT_SHAFT, Color.AQUA, satelliteLaserPosition + ((-15 + 20 * evalOnce(satelliteLaserShaftLayerIndex)) * Vector.UP), 1, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         objectiveEntityIdList.append(getLastCreatedEntity())
-    wait(5)
+    waitFiveSeconds()
     smallMessage(getAllPlayers(), "Firing sequence commenced")
     #Fire satellite
     for satelliteFiringStepsRemaining in range(40, 0, -1):

@@ -1,4 +1,5 @@
 #!mainFile "../../main.opy"
+subroutine waitFiveSeconds
 subroutine waitTwoSeconds
 subroutine waitQuarterSecondWhileActive
 subroutine waitHalfSecond
@@ -1108,3 +1109,7 @@ def waitQuarterSecondWhileActive():
 
 def waitTwoSeconds():
     wait(2, Wait.IGNORE_CONDITION)
+
+
+def waitFiveSeconds():
+    wait(5, Wait.IGNORE_CONDITION)

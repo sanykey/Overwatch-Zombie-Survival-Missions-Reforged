@@ -123,7 +123,7 @@ rule "WIN/LOSS CONDITIONS":
         getPlayers(Team.1).exclude(evacSurvivorList).clearStatusEffect(Status.ROOTED)
         wait(1)
         extractionFlightSpeed = 10
-        wait(5)
+        waitFiveSeconds()
         extractionFlightSpeed = 2
         waitTwoSeconds()
         startRule(nukeMap, StartRuleBehavior.NOOP)
