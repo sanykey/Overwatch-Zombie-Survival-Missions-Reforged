@@ -162,10 +162,12 @@ macro powerUpAssignmentMacro():
     # Item type ID, not an effect/text handle; refresh and consume it synchronously on each pass.
     # Only visibility reevaluates, so neither the initial color nor the label retains a scratch dependency.
     #!define groundPowerUpItemId tmp0
+    #!define groundPowerUpVisualPosition tmp1
     groundPowerUpItemId = supplyPowerUpIdList[len(supplyPowerUpEffectIdList)]
     if groundPowerUpItemId >= PowerUpItem.CURE and groundPowerUpItemId <= PowerUpItem.STUN:
-        createEffect(getAllPlayers(), Effect.ORB, powerUpColorListConst[groundPowerUpItemId - 1], supplyPowerUpPositionList[len(supplyPowerUpEffectIdList)], 1, EffectReeval.VISIBILITY)
-        createInWorldText(getAllPlayers(), ["Cure+", "Revive", "Force Field", "No Cooldowns", "Air Strike", "Beacon of Healing", "Sentry Turret", "Cloaking Device", "Super Nano", "Ultimate Charger", "Stun"][groundPowerUpItemId - 1], supplyPowerUpPositionList[len(supplyPowerUpTextIdList)], 1, Clip.SURFACES, WorldTextReeval.VISIBILITY)
+        groundPowerUpVisualPosition = supplyPowerUpPositionList[len(supplyPowerUpEffectIdList)]
+        createEffect(getAllPlayers(), Effect.ORB, powerUpColorListConst[groundPowerUpItemId - 1], groundPowerUpVisualPosition, 1, EffectReeval.VISIBILITY)
+        createInWorldText(getAllPlayers(), ["Cure+", "Revive", "Force Field", "No Cooldowns", "Air Strike", "Beacon of Healing", "Sentry Turret", "Cloaking Device", "Super Nano", "Ultimate Charger", "Stun"][groundPowerUpItemId - 1], groundPowerUpVisualPosition, 1, Clip.SURFACES, WorldTextReeval.VISIBILITY)
 
 
 rule "POWER UP EFFECT/TEXT MANAGEMENT":
