@@ -84,11 +84,14 @@ rule "WIN/LOSS CONDITIONS":
         wait(5.5, Wait.ABORT_WHEN_FALSE)
     wait(DEFEAT_CONFIRMATION_DELAY, Wait.ABORT_WHEN_FALSE)
     isGameplayActive = false
+    # This snapshot is only for the immediate UI actions.
+    #!define finalePlayers tmp0
+    finalePlayers = getAllPlayers()
     enableAnnouncer()
-    getAllPlayers().disableNameplatesFor(getAllPlayers())
-    getAllPlayers().disableGamemodeHud()
-    getAllPlayers().disableKillFeed()
-    getAllPlayers().disableHeroHud()
+    finalePlayers.disableNameplatesFor(finalePlayers)
+    finalePlayers.disableGamemodeHud()
+    finalePlayers.disableKillFeed()
+    finalePlayers.disableHeroHud()
     getAllPlayers().startForcingOutlineFor(getAllPlayers(), false, Color.WHITE)
     destroyAllEffects()
     destroyAllIcons()
