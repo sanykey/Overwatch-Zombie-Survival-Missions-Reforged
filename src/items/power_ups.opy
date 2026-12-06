@@ -135,7 +135,7 @@ rule "PLAYER INTERACT (1: OPEN SUPPLY DROP, 2: PICK UP POWER UP, 3: USE POWER UP
         else:
             eventPlayer.powerUpItemId = supplyPowerUpIdList[groundPowerUpRemovalIndex]
         removeGroundPowerUp()
-        if tradedPowerUpItemId != PowerUpItem.NONE:
+        if tradedPowerUpItemId:
             supplyPowerUpIdList.append(tradedPowerUpItemId)
             supplyPowerUpPositionList.append(pickedPowerUpPosition)
 
@@ -297,7 +297,7 @@ rule "PLAYER DROPS POWER UP (MANUAL)":
 rule "PLAYER DROPS POWER UP (DEATH)":
     @Event playerDied
     @Team 1
-    @Condition (eventPlayer.powerUpItemId != PowerUpItem.NONE or (eventPlayer.augmentId == Augment.SCAVENGER and eventPlayer.augmentScavengerBackpack)) == true
+    @Condition (eventPlayer.powerUpItemId or (eventPlayer.augmentId == Augment.SCAVENGER and eventPlayer.augmentScavengerBackpack)) == true
     
     # Reserve slots must be emptied before respawn initialization; use a walkable
     # drop position immediately for Scavenger instead of waiting for the corpse.
