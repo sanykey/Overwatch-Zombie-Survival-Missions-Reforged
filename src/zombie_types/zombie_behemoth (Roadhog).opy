@@ -86,7 +86,7 @@ rule "BEHEMOTH GAS STREAM (BOSS)":
         behemothGasCloudRadius = eventPlayer.botGasRadiusList[behemothGasCloudIndex]
         eventPlayer.botSpecialTargetList.append(playerTargetList.filter(lambda x: not x in eventPlayer.botSpecialTargetList and not x.isDotProtected and magnitude((behemothGasCloudPosition - x.getEyePosition()) * horizontalMaskConst) < behemothGasCloudRadius and abs(behemothGasCloudPosition.y - x.getEyePosition().y) < behemothGasCloudRadius / 5))
     eventPlayer.botSpecialTargetList.startDamageOverTime(eventPlayer, 2.5, eventPlayer.botBiteDamage * 0.1)
-    if eventPlayer.damageOverTimeRemaining < 2.5 and eventPlayer.botSpecialTargetList != []:
+    if eventPlayer.damageOverTimeRemaining < 2.5 and eventPlayer.botSpecialTargetList:
         eventPlayer.damageOverTimeRemaining = 2.5
     waitQuarterSecond()
     if ruleCondition:
