@@ -15,8 +15,8 @@ rule "CADAVER (ANA) DETONATION":
     if not ruleCondition:
         return
     #Pre-explosion sound
-    playEffect(getAllPlayers(), DynamicEffect.DEBUFF_IMPACT_SOUND, null, eventPlayer, 200)
-    playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.VIOLET, eventPlayer, 0.5 * eventPlayer.sizeScale)
+    zombieDetonationWarningColor = Color.VIOLET
+    playReignitedWarningPair()
 
     eventPlayer.setStatusEffect(null, Status.BURNING, 0.6)
     eventPlayer.setStatusEffect(null, Status.ROOTED, 0.6)

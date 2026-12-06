@@ -14,7 +14,7 @@ rule "P.U.P. TARGET":
     @Team 1
     @Condition eventPlayer.enhancementId == Enhancement.PUP
     #Cooldown is at 0s
-    @Condition eventPlayer.enhancementPupCooldown <= 0
+    @Condition not eventPlayer.enhancementPupCooldown
     #P.U.P. target
     @Condition eventPlayer.enhancementPupTarget == null
     @Condition (getLivingPlayers(Team.2).any(lambda player: player.botTarget == eventPlayer and distance(eventPlayer, player) < 10)) == true
@@ -71,27 +71,29 @@ rule "P.U.P. CONTROL":
             if eventPlayer.enhancementPupTarget.hasStatus(Status.FROZEN):
                 # Freeze nearby zombies only after the primary target is frozen.
                 getPlayersInRadius(eventPlayer.enhancementPupTarget, 3, Team.2).exclude(eventPlayer.enhancementPupTarget).setStatusEffect(eventPlayer, Status.FROZEN, 0.75)
-            resetPupColorAndBeam()
         else:
+            # Snapshot the current target for this synchronous attack sequence.
+            #!define pupLaserTarget tmp1
+            pupLaserTarget = eventPlayer.enhancementPupTarget
             #P.U.P. color
             eventPlayer.enhancementPupColor = Color.RED
             #Beam visibility
             eventPlayer.enhancementIsPupBeamActive = true
-            eventPlayer.enhancementPupTarget.startDamageOverTime(eventPlayer, 3, 30)
+            pupLaserTarget.startDamageOverTime(eventPlayer, 3, 30)
             #Beam from P.U.P.
             playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.RED, eventPlayer.enhancementPupPosition, 0.25)
             #Beam hits P.U.P.'s target
-            playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.RED, eventPlayer.enhancementPupTarget, 1)
-            eventPlayer.enhancementPupTarget.setStatusEffect(eventPlayer, Status.BURNING, 3)
+            playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.RED, pupLaserTarget, 1)
+            pupLaserTarget.setStatusEffect(eventPlayer, Status.BURNING, 3)
             # Synchronous direction shared by the horizontal and vertical angles.
             #!define pupImpulseDirection tmp0
-            pupImpulseDirection = directionTowards(eventPlayer.enhancementPupPosition, eventPlayer.enhancementPupTarget)
-            eventPlayer.enhancementPupTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(pupImpulseDirection), min(-20, verticalAngleOfDirection(pupImpulseDirection))), min(25, 4200 / eventPlayer.enhancementPupTarget.getMaxHealth()), Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
-            eventPlayer.enhancementPupTarget.setStatusEffect(eventPlayer, Status.KNOCKED_DOWN, 1)
+            pupImpulseDirection = directionTowards(eventPlayer.enhancementPupPosition, pupLaserTarget)
+            pupLaserTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(pupImpulseDirection), min(-20, verticalAngleOfDirection(pupImpulseDirection))), min(25, 4200 / pupLaserTarget.getMaxHealth()), Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
+            pupLaserTarget.setStatusEffect(eventPlayer, Status.KNOCKED_DOWN, 1)
             #Laser cooldown
             eventPlayer.enhancementPupCooldown = PUP_LASER_COOLDOWN
             wait(3, Wait.ABORT_WHEN_FALSE)
-            resetPupColorAndBeam()
+        resetPupColorAndBeam()
         stopChasing(eventPlayer.enhancementPupPosition)
         #P.U.P. target
         eventPlayer.enhancementPupTarget = null
@@ -120,7 +122,7 @@ macro initializePupMacro():
     startPupDefaultChase()
     eventPlayer.enhancementPupCooldown = 0
     #P.U.P. ability cooldown
-    chaseAtRate(eventPlayer.enhancementPupCooldown, 0, 0 if eventPlayer.enhancementIsPupBeamActive else 1)
+    chaseAtRate(eventPlayer.enhancementPupCooldown, 0, not eventPlayer.enhancementIsPupBeamActive)
     #P.U.P. visual
     createEffect(getAllPlayers(), Effect.SPHERE, eventPlayer.enhancementPupColor, eventPlayer.enhancementPupPosition, 0.25)
     #P.U.P. Beam

@@ -83,7 +83,7 @@ def playShowdownRing():
 
 
 macro slimerTentacleOrigin():
-    eventPlayer.getEyePosition() + offsetUpHalfConst * (eventPlayer.sizeScale if eventPlayer.isInAir() else 0)
+    eventPlayer.getEyePosition() + offsetUpHalfConst * (eventPlayer.sizeScale * eventPlayer.isInAir())
 
 
 # Recompute immediately before use. The caller must consume this output before waiting.
@@ -324,7 +324,7 @@ macro botEntityManagementMacro():
                 eventPlayer.startForcingHero(Hero.EMRE)
         elif eventPlayer.getHero() == Hero.WRECKING_BALL:
             #Ground strike location
-            createEffect(getAllPlayers().filter(lambda _: eventPlayer.botIsStrikerStrikeActive), Effect.RING, Color.TEAM_2, raycastHitPosition(eventPlayer.getPosition(), eventPlayer + offsetDownHundredConst, null, null, false) if eventPlayer.botIsStrikerStrikeActive else evalOnce(offsetDownHundredConst), 1 * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+            createEffect(getAllPlayers().filter(lambda _: eventPlayer.botIsStrikerStrikeActive), Effect.RING, Color.TEAM_2, raycastHitPosition(eventPlayer.getPosition(), eventPlayer + offsetDownHundredConst, null, null, false) if eventPlayer.botIsStrikerStrikeActive else offsetDownHundredConst, 1 * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
             eventPlayer.setMaxAmmo(0, 40)
         elif eventPlayer.getHero() == Hero.REAPER:
@@ -360,7 +360,7 @@ macro botEntityManagementMacro():
                 eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
         elif eventPlayer.getHero() == Hero.DOOMFIST:
             #Meteor strike/Seismic Slam location
-            createEffect(getAllPlayers().filter(lambda _: eventPlayer.isUsingUltimate() or eventPlayer.isUsingAbility1()), Effect.RING, Color.ORANGE, raycastHitPosition(eventPlayer.getPosition(), eventPlayer + offsetDownHundredConst, null, null, false) if eventPlayer.isUsingUltimate() or eventPlayer.isUsingAbility1() else evalOnce(offsetDownHundredConst), 2, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+            createEffect(getAllPlayers().filter(lambda _: eventPlayer.isUsingUltimate() or eventPlayer.isUsingAbility1()), Effect.RING, Color.ORANGE, raycastHitPosition(eventPlayer.getPosition(), eventPlayer + offsetDownHundredConst, null, null, false) if eventPlayer.isUsingUltimate() or eventPlayer.isUsingAbility1() else offsetDownHundredConst, 2, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
 
 
@@ -388,7 +388,7 @@ macro globalObjectiveEntityManagementMacro():
         #Extraction Point
         if not objectivesRemaining:
             #Extraction distance
-            createInWorldText(getAllPlayers().exclude(objectivePlayerList), "Distance: {0}m".format(magnitude((currentObjectivePosition - localPlayer) * (horizontalMaskConst if currentObjectivePosition.y - localPlayer.getEyePosition().y < 2 else 1))), currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_AND_STRING, Color.SKY_BLUE, SpecVisibility.NEVER)
+            createInWorldText(getAllPlayers().exclude(objectivePlayerList), "Distance: {0}m".format(magnitude((currentObjectivePosition - localPlayer) * vect(1, currentObjectivePosition.y - localPlayer.getEyePosition().y >= 2, 1))), currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_AND_STRING, Color.SKY_BLUE, SpecVisibility.NEVER)
             objectiveEntityIdList.append(getLastCreatedText())
             #Extraction zone dome
             createEffect(getLivingPlayers(Team.1).filter(lambda _: extractionZoneRad < 200), Effect.SPHERE, Color.LIME_GREEN, currentObjectivePosition, extractionZoneRad, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)

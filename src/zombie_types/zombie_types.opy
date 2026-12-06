@@ -6,6 +6,8 @@ subroutine restoreBotThrottle
 subroutine beginBotOverride
 
 subroutine startBlasterDaytakerFacing
+# Synchronous warning color, consumed during playReignitedWarningPair().
+#!define zombieDetonationWarningColor tmp0
 subroutine playReignitedWarningPair
 subroutine startBotThrottleAtTarget
 
@@ -197,7 +199,7 @@ def playReignitedWarningPair():
 
     playEffect(getAllPlayers(), DynamicEffect.DEBUFF_IMPACT_SOUND, null, eventPlayer, 200)
     #Scaled
-    playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, eventPlayer, 0.5 * eventPlayer.sizeScale)
+    playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, zombieDetonationWarningColor, eventPlayer, 0.5 * eventPlayer.sizeScale)
 
 
 def beginBotOverride():

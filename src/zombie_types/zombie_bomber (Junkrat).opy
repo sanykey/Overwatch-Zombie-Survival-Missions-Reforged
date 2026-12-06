@@ -13,6 +13,7 @@ rule "BOMBER (JUNKRAT) SELF DESTRUCT":
     waitQuarterSecondWhileActive()
     eventPlayer.botIsBomberPrimed = true
     #Pre-explosion sound
+    zombieDetonationWarningColor = Color.ORANGE
     playReignitedWarningPair()
     eventPlayer.explosionScale = eventPlayer.sizeScale
 

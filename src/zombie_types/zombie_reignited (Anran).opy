@@ -55,6 +55,7 @@ rule "REIGNITED ULTIMATE ATTACK COUNTER":
 
     eventPlayer.botIsReigniteAttackUsed = true
     #Pre-explosion sound
+    zombieDetonationWarningColor = Color.ORANGE
     playReignitedWarningPair()
     eventPlayer.setStatusEffect(null, Status.BURNING, 5)
     waitFiveSeconds()

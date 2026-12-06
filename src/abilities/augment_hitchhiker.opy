@@ -123,8 +123,11 @@ rule "[HITCHHIKER] BALANCE LINKED HEALTH":
     # hitchhikerHealthOrder: capture both players before either update. Give HP before taking it.
     #!define hitchhikerHealthOrder tmp3
     hitchhikerHealthOrder = sorted(eventPlayer.concat(hitchhikerHealthCarrier), lambda x: x.getNormalizedHealth())
-    hitchhikerHealthOrder[0].setHealth(hitchhikerHealthOrder[0].getMaxHealth() * hitchhikerSharedHealthRatio)
-    hitchhikerHealthOrder.last().setHealth(hitchhikerHealthOrder.last().getMaxHealth() * hitchhikerSharedHealthRatio)
+    #!define hitchhikerHealthIndex tmp1
+    #!define hitchhikerHealthRecipient tmp2
+    for hitchhikerHealthIndex in range(2):
+        hitchhikerHealthRecipient = hitchhikerHealthOrder[hitchhikerHealthIndex]
+        hitchhikerHealthRecipient.setHealth(hitchhikerHealthRecipient.getMaxHealth() * hitchhikerSharedHealthRatio)
     wait()
     if ruleCondition:
         loop()
