@@ -1,6 +1,7 @@
 #!mainFile "../../main.opy"
 subroutine daytakerAbortReset
 subroutine waitForZombieChargeRecovery
+subroutine updateSmolderActivation
 subroutine applyBriefBurnAndRoot
 subroutine reenableBotWallAndJump
 subroutine restoreBotThrottle

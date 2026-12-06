@@ -1,9 +1,7 @@
 #!mainFile "../../main.opy"
 
 macro smolderEnragedMacro():
-    eventPlayer.botSmolderState = 2
-    stopChasing(eventPlayer.botSmolderAnger)
-    eventPlayer.stopForcingButton(Button.CROUCH)
+    updateSmolderActivation()
     smolderBoost()
     waitFiveSeconds()
     pressAbility1()
@@ -43,9 +41,7 @@ rule "SMOLDER ACTIVATES FROM DAMAGE":
     @Condition eventPlayer.botSmolderState == 1
     @Condition eventPlayer.botIsCrowdControlled != true
 
-    eventPlayer.botSmolderState = 2
-    stopChasing(eventPlayer.botSmolderAnger)
-    eventPlayer.stopForcingButton(Button.CROUCH)
+    updateSmolderActivation()
     eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), attacker.getEyePosition()), 9999)
     eventPlayer.botLastTarget = attacker
     eventPlayer.botTarget = attacker
@@ -165,3 +161,9 @@ def smolderBoost():
     applyCurrentSizeScale()
     eventPlayer.movementSpeedScale *= 9
     applyScaledMoveSpeed()
+
+
+def updateSmolderActivation():
+    eventPlayer.botSmolderState = 2
+    stopChasing(eventPlayer.botSmolderAnger)
+    eventPlayer.stopForcingButton(Button.CROUCH)

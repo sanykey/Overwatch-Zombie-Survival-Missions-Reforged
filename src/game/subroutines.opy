@@ -37,7 +37,6 @@ subroutine applyScaledMoveSpeed
 subroutine refreshCurrentObjectivePosition
 subroutine refreshCurrentObjectiveType
 subroutine faceCurrentThrottle
-subroutine excludeCurrentHeroFromSelection
 subroutine applyBotKnockbackScale
 subroutine applyCurrentSizeScale
 subroutine applyBotBossHealth
@@ -63,6 +62,10 @@ subroutine applyHitEnhancements
 subroutine playAugmentPushRing
 subroutine pushZombiesInAimCone
 subroutine useChargedUltimate
+
+
+macro excludeCurrentHeroFromSelection():
+    eventPlayer.setAllowedHeroes(getAllHeroes().exclude(eventPlayer.getHero()))
 
 
 def advanceSpawnRoomIndex():
@@ -971,12 +974,6 @@ def faceCurrentThrottle():
     @Name "faceCurrentThrottle"
 
     eventPlayer.startFacing(eventPlayer.getThrottle(), 100, Relativity.TO_PLAYER)
-
-
-def excludeCurrentHeroFromSelection():
-    @Name "excludeCurrentHeroFromSelection"
-
-    eventPlayer.setAllowedHeroes(getAllHeroes().exclude(eventPlayer.getHero()))
 
 
 def applyBotKnockbackScale():
