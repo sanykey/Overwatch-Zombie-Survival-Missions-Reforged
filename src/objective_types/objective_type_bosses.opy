@@ -133,7 +133,7 @@ rule "BOSS DIES (ALL BOSS OBJECTIVES)":
     
     if eventWasEnvironment:
         eventPlayer.stopAllDamageOverTime()
-        if attacker.getTeam() == getOppositeTeam(eventPlayer.getTeam()):
+        if attacker.getTeam() == Team.1:
             eventPlayer.botBossHealth = eventDamage - BOSS_ENVIRONMENT_DAMAGE
             # Only the scripted health loss counts, capped by remaining HP.
             creditedEnvironmentDamage = min(eventDamage, BOSS_ENVIRONMENT_DAMAGE)
