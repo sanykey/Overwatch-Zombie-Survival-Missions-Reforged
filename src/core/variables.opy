@@ -706,6 +706,7 @@ playervar actorTeamSlot22  # Boss gas positions on Team 2 or enhancement state o
 #!define enhancementBattleResetCharges actorTeamSlot22
 # Placed Charge Battery position; zero clears it.
 #!define enhancementBatteryPosition actorTeamSlot22
+playervar hasChargeBatteryPosition  # Mirrors the placed position sentinel. Team 1 Charge Battery only.
 # P.U.P. mode color.
 #!define enhancementPupColor actorTeamSlot22
 # Engineer: scrap balance up to ENGINEER_SCRAP_MAX, earned from nearby zombie deaths and the income
