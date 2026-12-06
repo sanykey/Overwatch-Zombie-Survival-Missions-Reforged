@@ -33,7 +33,7 @@ macro useWrestlerPull():
 def useWrestlerGrabOrThrow():
     @Name "useWrestlerGrabOrThrow"
 
-    if eventPlayer.enhancementCarryState != WrestlerCarryState.NONE:
+    if eventPlayer.enhancementCarryState:
         eventPlayer.enhancementCarryState = WrestlerCarryState.THROW_REQUESTED
         return
     # Check only on pickup input, before target selection; throwing stays available.

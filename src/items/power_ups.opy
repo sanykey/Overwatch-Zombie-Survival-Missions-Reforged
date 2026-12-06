@@ -312,7 +312,7 @@ def dropCarriedPowerUps():
     # one execution. All writes are synchronous; no waits in this helper.
     #!define droppedPowerUpIds tmp0
     #!define droppedPowerUpPosition tmp1
-    droppedPowerUpIds = [eventPlayer.powerUpItemId] if eventPlayer.powerUpItemId != PowerUpItem.NONE else []
+    droppedPowerUpIds = [eventPlayer.powerUpItemId] if eventPlayer.powerUpItemId else []
     appendDroppedScavengerPowerUps(droppedPowerUpIds)
     droppedPowerUpPosition = eventPlayer.getPosition() + offsetUpQuarterConst if eventPlayer.isOnGround() else nearestWalkablePosition(eventPlayer)
     supplyPowerUpIdList = supplyPowerUpIdList.concat(droppedPowerUpIds)

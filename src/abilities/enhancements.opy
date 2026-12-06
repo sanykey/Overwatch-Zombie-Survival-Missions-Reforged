@@ -74,7 +74,7 @@ rule "ENHANCEMENT DOUBLE CROUCH":
 
 
 macro initializePlayerEnhancement():
-    if eventPlayer.enhancementId == Enhancement.NO_PREFERENCE:
+    if not eventPlayer.enhancementId:
         # No preference and late-join zero state roll once for the current hero.
         # Hybrid/Bulking Season are tank-only and Plague Doctor/Vital Charge are support-only.
         eventPlayer.enhancementId = random.randint(

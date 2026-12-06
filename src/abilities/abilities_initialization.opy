@@ -14,7 +14,7 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
     hudText(
         # Hide when the viewer has no enhancement state (including zeroed POTG
         # state). Visibility reevaluates alongside the viewer's strings/colors.
-        localPlayer if localPlayer.enhancementId != Enhancement.NO_PREFERENCE else null,
+        localPlayer if localPlayer.enhancementId else null,
         ENHANCEMENT_ICONS[localPlayer.enhancementId],
         padLeftHudText([
             " ",
@@ -25,7 +25,7 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
             f"Ability resets: {floor(localPlayer.enhancementBattleResetCharges * 100) / 100}/{BORN_TO_BATTLE_MAX_RESETS}",
             f"Place: {ceil(localPlayer.enhancementBatteryPlacementCooldown)}s CD" if localPlayer.enhancementBatteryPlacementCooldown > 0 else f"Hold [{inputBindingString(Button.MELEE)}]: aim | Release: place",
             "Attacking" if localPlayer.enhancementIsPupBeamActive else "Drone idle",
-            "{1} | {0}".format(f"Pull: {ceil(localPlayer.enhancementPullReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.enhancementPullReadyAt else f"2x [{inputBindingString(Button.CROUCH)}]: pull", f"[{inputBindingString(Button.INTERACT)}]: {'throw' if localPlayer.enhancementCarryState != WrestlerCarryState.NONE else 'grab'}"),
+            "{1} | {0}".format(f"Pull: {ceil(localPlayer.enhancementPullReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.enhancementPullReadyAt else f"2x [{inputBindingString(Button.CROUCH)}]: pull", f"[{inputBindingString(Button.INTERACT)}]: {'throw' if localPlayer.enhancementCarryState else 'grab'}"),
             f"Strike: {ceil(localPlayer.enhancementBoltReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.enhancementBoltReadyAt else f"2x [{inputBindingString(Button.CROUCH)}]: strike",
             f"Scrap: {floor(localPlayer.enhancementScrap)}/{ENGINEER_SCRAP_MAX} | 2x [{inputBindingString(Button.CROUCH)}]: +{ENGINEER_ARMOR_STACK} armor ({ENGINEER_ARMOR_ALLY_COST} ally/{ENGINEER_ARMOR_SELF_COST} self) | Hold [{inputBindingString(Button.MELEE)}]: turret ({ENGINEER_TURRET_COST})",
             f"Scan: {ceil(localPlayer.enhancementAuspexReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.enhancementAuspexReadyAt else f"2x [{inputBindingString(Button.CROUCH)}]: scan",
@@ -58,7 +58,7 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
     # Both tables follow Augment ID order. Keep player state and cooldowns live for each viewer.
     hudText(
         # Gate on the same viewer-owned ID that selects the HUD contents.
-        localPlayer if localPlayer.augmentId != Augment.NO_PREFERENCE else null,
+        localPlayer if localPlayer.augmentId else null,
         AUGMENT_ICONS[localPlayer.augmentId],
         "{0}{1}{2}".format([
             " ",
@@ -107,7 +107,7 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
 
 
 macro initializePlayerAugment():
-    if eventPlayer.augmentId == Augment.NO_PREFERENCE:
+    if not eventPlayer.augmentId:
         # Use the winning challenge for both initial spawns and late joins.
         eventPlayer.augmentId = Augment.KEVLAR if challengeAllowsZombieGunfire else random.randint(Augment.KEVLAR, Augment.SURVIVALIST)
     if DEBUG_ENABLE_INSPECTOR:

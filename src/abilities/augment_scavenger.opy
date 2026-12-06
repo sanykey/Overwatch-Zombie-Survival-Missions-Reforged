@@ -44,7 +44,7 @@ macro collectScavengerLoot(collector):
         if random.randint(1, 100) <= SCAVENGER_LOOT_CHANCE:
             scavengerLootItemId = random.randint(PowerUpItem.CURE, PowerUpItem.STUN)
             # An empty active slot takes the loot; reserves never activate here.
-            if collector.powerUpItemId == PowerUpItem.NONE:
+            if not collector.powerUpItemId:
                 collector.powerUpItemId = scavengerLootItemId
                 smallMessage(collector, "Scavenger: powerup equipped")
             elif len(collector.augmentScavengerBackpack) < SCAVENGER_BACKPACK_CAPACITY:
