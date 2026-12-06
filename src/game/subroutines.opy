@@ -495,11 +495,11 @@ macro globalObjectiveEntityManagementMacro():
         #Kill Zone Sphere
         createEffect(getAllPlayers().filter(lambda player: distance(player, killZoneCenter) > objectiveRad), Effect.SPHERE, Color.GRAY, killZoneCenter, objectiveRad, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         objectiveEntityIdList.append(getLastCreatedEntity())
-        #Kill Zone Ring
-        createEffect(getAllPlayers(), Effect.RING, Color.RED, killZoneCenter * horizontalMaskConst + __yComponentOf__(localPlayer) * Vector.UP, sqrt(objectiveRad ** 2 - (__yComponentOf__(localPlayer) - killZoneCenter.y) ** 2), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+        # Build the boundary at the viewer's feet using their explicit world position.
+        createEffect(getAllPlayers(), Effect.RING, Color.RED, vect(killZoneCenter.x, localPlayer.getPosition().y, killZoneCenter.z), sqrt(objectiveRad ** 2 - (localPlayer.getPosition().y - killZoneCenter.y) ** 2), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         objectiveEntityIdList.append(getLastCreatedEntity())
         #Kill Zone light shaft
-        createEffect(getAllPlayers().filter(lambda player: distance(player, killZoneCenter) < objectiveRad), Effect.LIGHT_SHAFT, Color.RED, killZoneCenter * horizontalMaskConst + (__yComponentOf__(localPlayer) - 29) * Vector.UP, sqrt(objectiveRad ** 2 - (__yComponentOf__(localPlayer) - killZoneCenter.y) ** 2), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+        createEffect(getAllPlayers().filter(lambda player: distance(player, killZoneCenter) < objectiveRad), Effect.LIGHT_SHAFT, Color.RED, vect(killZoneCenter.x, localPlayer.getPosition().y - 29, killZoneCenter.z), sqrt(objectiveRad ** 2 - (localPlayer.getPosition().y - killZoneCenter.y) ** 2), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         objectiveEntityIdList.append(getLastCreatedEntity())
     #Zombie Egg
     elif objectiveValue == ObjectiveType.ZOMBIE_EGG:
