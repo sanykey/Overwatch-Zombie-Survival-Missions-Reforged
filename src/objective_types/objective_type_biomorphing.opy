@@ -190,7 +190,7 @@ rule "BIOWASTE HOLDER DIES, ORB IS QUEUED AND RESOURCE AMOUNT REMOVED":
 rule "BIOWASTE MANAGEMENT":
     @Condition biomorphingDeferredTypeList != []
     
-    while biomorphingDeferredTypeList != false:
+    while biomorphingDeferredTypeList:
         # deferredBiowasteType: first queued biowaste type, passed to biowasteAssignmentMacro to create the dropped orb.
         #!define deferredBiowasteType tmp0
         deferredBiowasteType = biomorphingDeferredTypeList[0]
