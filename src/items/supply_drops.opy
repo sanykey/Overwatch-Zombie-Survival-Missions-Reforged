@@ -106,16 +106,12 @@ macro openSupplyDrop():
     isSupplyDropOpen = true
     playEffect(getPlayers(Team.1), DynamicEffect.GOOD_EXPLOSION, Color.AQUA, supplyDropPosition, 0.5)
     playEffect(getPlayers(Team.1), DynamicEffect.BUFF_EXPLOSION_SOUND, null, supplyDropPosition, 50)
-    #Power ups per supply drop
-    # supplyDropGeneratedItemIndex: item counter, to append the configured number of random power-up IDs.
-    #!define supplyDropGeneratedItemIndex tmp0
-    for supplyDropGeneratedItemIndex in range(supplyDropPowerUpCount):
-        #Range of power ups
-        supplyPowerUpIdList.append(random.randint(PowerUpItem.CURE, PowerUpItem.STUN))
+    # Same angle progression as before. For each configured count (2–10), there is one position per item.
     #Spacing of power ups
     # supplyDropItemAngleOffset: item angle offset in degrees, to spread the opened supply drop's items toward the player.
     #!define supplyDropItemAngleOffset tmp0
     for supplyDropItemAngleOffset in range(-60, 61, 120 / (supplyDropPowerUpCount - 1)):
+        supplyPowerUpIdList.append(random.randint(PowerUpItem.CURE, PowerUpItem.STUN))
         supplyPowerUpPositionList.append(supplyDropLandingPosition + ((directionFromAngles(horizontalAngleOfDirection(directionTowards(supplyDropLandingPosition, eventPlayer)) + supplyDropItemAngleOffset, 0)) * 2))
 
 
