@@ -45,8 +45,7 @@ rule "AUSPEX MARK LIFETIME":
     @Condition eventPlayer.botAuspexExpiry > 0
 
     # The marked bot applies the modifier when this rule starts.
-    eventPlayer.botAuspexBonusFraction = auspexBonusFractionFor(eventPlayer)
-    refreshBotDamageReceived()
+    applyBotAuspexFraction()
 
     # Rescans extend the deadline. Death clears it and aborts the wait.
     while eventPlayer.botAuspexExpiry > getTotalTimeElapsed():

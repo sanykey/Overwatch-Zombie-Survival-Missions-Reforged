@@ -7,6 +7,7 @@ subroutine pressPrimaryFire
 subroutine pressUltimate
 subroutine waitForUltimateEnd
 subroutine resolveBotTeleportPoint
+subroutine applyBotAuspexFraction
 subroutine playPersonalBuffSound
 subroutine delayObjectiveZombieRespawns
 subroutine calculateBulkingHealthScale
@@ -172,8 +173,9 @@ macro botStatManagementMacro():
     eventPlayer.botBlasterResistPct = 0
     if eventPlayer.botAuspexExpiry > 0:
         # Initialization can turn a live marked zombie into a boss or miniboss.
-        eventPlayer.botAuspexBonusFraction = auspexBonusFractionFor(eventPlayer)
-    refreshBotDamageReceived()
+        applyBotAuspexFraction()
+    else:
+        refreshBotDamageReceived()
     eventPlayer.movementSpeedScale = 1
     eventPlayer.setMoveSpeed(100 + ((len(getDeadPlayers(Team.1).filter(lambda player: player.rescueTimeRemaining <= 0))) * 3))
     eventPlayer.setJumpVerticalSpeed(100)
@@ -1091,3 +1093,8 @@ def waitQuarterSecond():
 
 def waitHalfSecond():
     wait(0.5, Wait.IGNORE_CONDITION)
+
+
+def applyBotAuspexFraction():
+    eventPlayer.botAuspexBonusFraction = auspexBonusFractionFor(eventPlayer)
+    refreshBotDamageReceived()
