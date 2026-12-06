@@ -11,7 +11,7 @@ rule "CARRION (JETPACK CAT) ABILITIES":
     # ZSMM-remixed's one-shot sequence; rearm only after the range conditions become false.
     pressAbility1()
     if random.randint(1, 10) > 6:
-        eventPlayer.setUltCharge(100)
+        refillUltimateCharge()
         waitHalfSecond()
         pressUltimate()
         wait(1)

@@ -418,7 +418,7 @@ rule "BOTS MELEE":
         eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition() + eventPlayer.botEnsnarerMeleeAngle * Vector.LEFT), 9999 if eventPlayer.botEnsnarerMeleeAngle == -20 else 100)
         chaseOverTime(eventPlayer.botEnsnarerMeleeAngle, 25, 3)
         for eventPlayer.botEnsnarerUltimateIndex in range(5):
-            eventPlayer.setUltCharge(100)
+            refillUltimateCharge()
             wait()
             eventPlayer.clearStatusEffect(Status.HACKED)
             pressUltimate()

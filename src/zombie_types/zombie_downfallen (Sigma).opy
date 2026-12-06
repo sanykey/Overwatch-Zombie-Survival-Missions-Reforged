@@ -45,7 +45,7 @@ rule "DOWNFALLEN GRABS PLAYER":
     eventPlayer.botAbilityTarget.isCrowdControlCooldownActive = true
     eventPlayer.botIsThrottleOverridden = true
     eventPlayer.stopThrottleInDirection()
-    eventPlayer.setUltCharge(100)
+    refillUltimateCharge()
     eventPlayer.botAbilityTarget.attachTo(eventPlayer, vect(0, 3 if eventPlayer in bossStateList else 0, 1))
     eventPlayer.botIsWallPhaseAllowed = false
     pressUltimate()

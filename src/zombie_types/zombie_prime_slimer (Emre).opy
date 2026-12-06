@@ -13,7 +13,7 @@ rule "PRIME SLIMER (EMRE) FLIGHT (BOSS)":
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 15
 
     waitQuarterSecondWhileActive()
-    eventPlayer.setUltCharge(100)
+    refillUltimateCharge()
     waitUntil(not eventPlayer.hasStatus(Status.HACKED), 1)
     eventPlayer.botIsThrottleOverridden = true
     while not eventPlayer.isJumping():

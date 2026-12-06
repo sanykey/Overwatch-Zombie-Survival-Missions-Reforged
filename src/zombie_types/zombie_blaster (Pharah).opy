@@ -46,7 +46,7 @@ rule "BLASTER (PHARAH) CHARGES ROCKET THEN FIRES":
         eventPlayer.setAbilityCooldown(Button.ABILITY_1, 1)
     if eventPlayer in bossStateList:
         while not eventPlayer.isUsingUltimate() and eventPlayer.isAlive():
-            eventPlayer.setUltCharge(100)
+            refillUltimateCharge()
             eventPlayer.setProjectileSpeed(35)
             pressUltimate()
             waitQuarterSecond()

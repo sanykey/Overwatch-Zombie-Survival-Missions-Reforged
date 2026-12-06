@@ -85,7 +85,7 @@ rule "BRUTE, GLADIATOR, SUCESSOR, ENSNARER AND PROTECTOR USE ABILITIY (MINIBOSS)
     wait(0.4)
     eventPlayer.botIsFacingOverridden = true
     eventPlayer.stopFacing()
-    eventPlayer.setUltCharge(100)
+    refillUltimateCharge()
     if eventPlayer.getHero() == Hero.HAZARD:
         eventPlayer.botAbilityCooldown += 4
         pressUltimate()
@@ -107,7 +107,7 @@ rule "CHARGER, STRIKER, SUCCESSOR USE ULT ON POINT (MINIBOSS)":
     @Condition eventPlayer.getHero() in [Hero.DOOMFIST, Hero.WRECKING_BALL, Hero.MAUGA] == true
 
     eventPlayer.cancelPrimaryAction()
-    eventPlayer.setUltCharge(100)
+    refillUltimateCharge()
     wait(0.15)
     pressUltimate()
     if not eventPlayer.isUsingUltimate():

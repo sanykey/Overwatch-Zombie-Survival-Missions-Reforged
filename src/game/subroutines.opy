@@ -8,6 +8,7 @@ subroutine pressAbility1
 subroutine pressAbility2
 subroutine pressPrimaryFire
 subroutine pressUltimate
+subroutine refillUltimateCharge
 subroutine waitForUltimateEnd
 subroutine resolveBotTeleportPoint
 subroutine applyBotAuspexFraction
@@ -917,7 +918,7 @@ def illariUlt():
     detachZombieAbilityTarget()
     eventPlayer.botAbilityTarget = null
     eventPlayer.setAbilityCooldown(Button.ABILITY_1, 10)
-    eventPlayer.setUltCharge(100)
+    refillUltimateCharge()
     wait(1)
     pressUltimate()
     eventPlayer.movementSpeedScale /= 3
@@ -1031,7 +1032,7 @@ def detachZombieAbilityTarget():
 def useChargedUltimate():
     @Name "useChargedUltimate"
 
-    eventPlayer.setUltCharge(100)
+    refillUltimateCharge()
     pressUltimate()
 
 
@@ -1113,3 +1114,7 @@ def waitTwoSeconds():
 
 def waitFiveSeconds():
     wait(5, Wait.IGNORE_CONDITION)
+
+
+def refillUltimateCharge():
+    eventPlayer.setUltCharge(100)
