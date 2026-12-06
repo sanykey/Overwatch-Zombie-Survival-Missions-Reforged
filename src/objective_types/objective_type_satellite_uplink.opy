@@ -14,7 +14,7 @@ macro fireSatelliteMacro():
         objectiveEntityIdList.append(getLastCreatedEntity())
     wait(1)
     smallMessage(getAllPlayers(), "Preparing to fire...")
-    wait(0.5)
+    waitHalfSecond()
     bigMessage(getAllPlayers(), "Stand clear of the laser")
     #Warning icon
     createIcon(getAllPlayers(), satelliteLaserPosition + Vector.UP, Icon.WARNING, IconReeval.VISIBILITY_AND_POSITION, Color.SKY_BLUE)
@@ -41,7 +41,7 @@ macro fireSatelliteMacro():
         satelliteLaserTarget = (sorted(getLivingPlayers(Team.2).filter(lambda player: not player.botIsTeleporting), lambda x: distance(x, satelliteLaserPosition)))[0]
         if satelliteLaserTarget != null:
             chaseAtRate(satelliteLaserPosition, satelliteLaserTarget.getPosition(), 7.5 if getLivingPlayers(Team.2).any(lambda player: not player.botIsTeleporting) else 0)
-        wait(0.5)
+        waitHalfSecond()
         # Snapshot the raycast and effect audience. All reads finish before damage.
         #!define satelliteLaserPlayers tmp1
         satelliteLaserPlayers = getAllPlayers()
@@ -126,7 +126,7 @@ rule "PLAYERS AT TERMINALS CONTROLS":
     
     if not eventPlayer in objectivePlayerList:
         objectivePlayerList.append(eventPlayer)
-    wait(0.5)
+    waitHalfSecond()
     if ruleCondition:
         loop()
     objectivePlayerList.remove(eventPlayer)
@@ -164,6 +164,6 @@ rule "PLAYERS REPAIR TERMINALS":
         playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, currentObjectivePosition, 200)
         fireSatelliteMacro()
         isObjectiveComplete = true
-    wait(0.5)
+    waitHalfSecond()
     if ruleCondition:
         loop()

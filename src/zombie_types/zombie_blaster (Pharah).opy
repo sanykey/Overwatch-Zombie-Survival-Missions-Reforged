@@ -55,7 +55,7 @@ rule "BLASTER (PHARAH) CHARGES ROCKET THEN FIRES":
     else:
         eventPlayer.setPrimaryFireEnabled(true)
         pressPrimaryFire()
-    wait(0.5)
+    waitHalfSecond()
     resumeBotMovementAndFacing()
     startBotThrottleAtTarget()
 

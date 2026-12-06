@@ -118,7 +118,7 @@ rule "SMOLDER STAYS ENRAGE DURING BOSS EVENT":
     @Condition (eventPlayer in bossStateList or eventPlayer.botSmolderState == 2) == true
 
     useChargedUltimate()
-    wait(0.5)
+    waitHalfSecond()
     if ruleCondition:
         loop()
 
@@ -136,7 +136,7 @@ rule "SMOLDER BOSS EVENT STARTS":
     while not eventPlayer.isUsingUltimate():
         eventPlayer.clearStatusEffect(Status.HACKED)
         pressUltimate()
-        wait(0.5)
+        waitHalfSecond()
     playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.RED, eventPlayer, 50)
     isSmolderEventActive = true
     kill(getPlayers(Team.2).filter(lambda player: player.getHero() != Hero.WINSTON), eventPlayer)

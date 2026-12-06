@@ -72,7 +72,7 @@ rule "[CHARGE_BATTERY] USAGE AND COOLDOWNS":
     batteryChargeRecipient.setUltCharge(batteryChargeRecipient.getUltCharge() + CHARGE_BATTERY_ULT_CHARGE_PCT)
     eventPlayer.enhancementBatteryReuseCooldown = CHARGE_BATTERY_RECHARGE_DURATION
     while eventPlayer.enhancementBatteryReuseCooldown > 0:
-        wait(0.5)
+        waitHalfSecond()
         eventPlayer.enhancementBatteryReuseCooldown += -0.5
     if ruleCondition:
         loop()

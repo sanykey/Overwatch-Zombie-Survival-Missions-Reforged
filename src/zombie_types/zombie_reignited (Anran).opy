@@ -16,14 +16,14 @@ rule "REIGNITED (ANRAN) ABILITIES":
     eventPlayer.botIsWallPhaseAllowed = false
     eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), vect(eventPlayer.botTarget.getEyePosition().x, 10000, eventPlayer.botTarget.getEyePosition().z)), 10000)
     eventPlayer.startForcingButton(Button.CROUCH)
-    wait(0.5)
+    waitHalfSecond()
     eventPlayer.stopForcingButton(Button.CROUCH)
     waitForUltimateEnd()
     if not eventPlayer.botIsCrowdControlled:
         pressAbility1()
         eventPlayer.stopThrottleInDirection()
         eventPlayer.applyImpulse(Vector.UP, 10, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
-        wait(0.5)
+        waitHalfSecond()
         eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 10000)
         eventPlayer.cancelPrimaryAction()
         if not eventPlayer.botIsCrowdControlled and eventPlayer.botTarget != null:

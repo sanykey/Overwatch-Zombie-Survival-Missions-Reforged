@@ -13,7 +13,7 @@ rule "RUSHER (TORB) SPEED MECHANICS":
     @Condition angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 45
 
     eventPlayer.applyImpulse(vect(0, 1, 3), 10, Relativity.TO_PLAYER, Impulse.INCORPORATE_CONTRARY_MOTION)
-    wait(0.5)
+    waitHalfSecond()
     if ruleCondition:
         loop()
 

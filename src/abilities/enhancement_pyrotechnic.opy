@@ -30,6 +30,6 @@ rule "PYROTECHNIC APPLIES DAMAGE":
                 pyroBurnDamagePerSecond /= 2
             pyroBurnTarget.startDamageOverTime(eventPlayer, PYROTECHNIC_BURN_DURATION, pyroBurnDamagePerSecond)
         eventPlayer.enhancementPyroHitList.remove(pyroBurnTarget)
-    wait(0.5)
+    waitHalfSecond()
     if ruleCondition:
         loop()

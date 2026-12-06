@@ -19,7 +19,7 @@ rule "PLAYERS ON OBJECTIVE CONTROL":
     else:
         if not eventPlayer in objectivePlayerList:
             objectivePlayerList.append(eventPlayer)
-    wait(0.5)
+    waitHalfSecond()
     if ruleCondition:
         loop()
     objectivePlayerList.remove(eventPlayer)
@@ -71,7 +71,7 @@ rule "DECREASES CAPTURE PERCENTAGE":
     showdownCapturePercent -= min(3, len(showdownContestingZombieList)) if difficultySetting == Difficulty.NORMAL else len(showdownContestingZombieList) + difficultySetting * 0.75
     playEffect(getPlayers(Team.1), DynamicEffect.DEBUFF_IMPACT_SOUND, null, currentObjectivePosition, (0.05 * showdownCapturePercent) ** 2)
     objectiveColor = Color.RED
-    wait(0.5)
+    waitHalfSecond()
     if currentObjectiveType != ObjectiveType.SHOWDOWN:
         return
     if len(objectivePositionList) <= 1:

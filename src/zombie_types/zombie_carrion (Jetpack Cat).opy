@@ -12,7 +12,7 @@ rule "CARRION (JETPACK CAT) ABILITIES":
     pressAbility1()
     if random.randint(1, 10) > 6:
         eventPlayer.setUltCharge(100)
-        wait(0.5)
+        waitHalfSecond()
         pressUltimate()
         wait(1)
         pressPrimaryFire()

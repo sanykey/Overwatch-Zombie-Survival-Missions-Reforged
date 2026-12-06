@@ -1,4 +1,5 @@
 #!mainFile "../../main.opy"
+subroutine waitHalfSecond
 subroutine waitQuarterSecond
 subroutine pressAbility1
 subroutine pressAbility2
@@ -860,7 +861,7 @@ def botRespawnInitialization():
 def abilityPlacement():
     @Name "abilityPlacement"
     
-    wait(0.5)
+    waitHalfSecond()
     if eventPlayer.botIsCrowdControlled == true:
         return
     pressPrimaryFire()
@@ -1089,3 +1090,7 @@ def waitUntilBotLandsFromDash():
 
 def waitQuarterSecond():
     wait(0.25, Wait.IGNORE_CONDITION)
+
+
+def waitHalfSecond():
+    wait(0.5, Wait.IGNORE_CONDITION)

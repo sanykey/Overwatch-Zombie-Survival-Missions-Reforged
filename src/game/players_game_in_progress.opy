@@ -76,7 +76,7 @@ rule "PLAYER INITIALIZATION":
                 eventPlayer.teleport(reconnectRowSnapshot[ReconnectField.POSITION])
                 while eventPlayer.isAlive():
                     kill(eventPlayer)
-                    wait(0.5)
+                    waitHalfSecond()
                 eventPlayer.isPlayerActive = true
                 # Death handlers may update saved state during the wait; read the current status again.
                 if playerStatsList[eventPlayer.reconnectUserIndex][ReconnectField.STATUS] == ReconnectStatus.DEAD:

@@ -20,7 +20,7 @@ rule "PLAYERS IN EXTRACTION POINT CONTROL":
     if not eventPlayer in objectivePlayerList:
         objectivePlayerList.append(eventPlayer)
     extractionSpeedUp += 0.2 / len(playerTargetList)
-    wait(0.5)
+    waitHalfSecond()
     if ruleCondition:
         loop()
     if isGameplayActive:

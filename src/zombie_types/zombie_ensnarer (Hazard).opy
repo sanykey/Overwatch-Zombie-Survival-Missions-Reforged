@@ -19,7 +19,7 @@ rule "ENSNARER (HAZARD) BLOCKS PLAYERS":
             eventPlayer.cancelPrimaryAction()
             wait(0.1)
             pressAbility2()
-            wait(0.5)
+            waitHalfSecond()
             if eventPlayer.botIsCrowdControlled or eventPlayer.hasStatus(Status.HACKED):
                 break
         eventPlayer.botIsFacingOverridden = false

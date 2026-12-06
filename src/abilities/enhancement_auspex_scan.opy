@@ -28,7 +28,7 @@ macro useAuspexScan():
     auspexPulseTargets.exclude(bossesStateList[0] if currentObjectiveType == ObjectiveType.BOSSES else null).setStatusEffect(
         eventPlayer, Status.HACKED, AUSPEX_MARK_DURATION)
 
-    wait(0.5, Wait.IGNORE_CONDITION)
+    waitHalfSecond()
     clearEnhancementAttackBeam()
 
 

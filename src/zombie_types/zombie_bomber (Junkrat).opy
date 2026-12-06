@@ -23,7 +23,7 @@ def explosionWarning():
     playReignitedWarningPair()
     eventPlayer.explosionScale = eventPlayer.sizeScale
     applyBriefBurnAndRoot()
-    wait(0.5)
+    waitHalfSecond()
     eventPlayer.botIsBomberPrimed = false
     if eventPlayer.isDead():
         return

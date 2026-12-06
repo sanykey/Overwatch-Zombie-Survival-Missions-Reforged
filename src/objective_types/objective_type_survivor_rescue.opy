@@ -218,7 +218,7 @@ rule "SURVIVOR REACHES EXTRACTION SITE":
     rescueSurvivor.rescueExtractionPosition = rescueSurvivor.getPosition()
     wait()
     rescueSurvivor.startForcingPosition(rescueSurvivor.rescueExtractionPosition)
-    wait(0.5)
+    waitHalfSecond()
     chaseAtRate(rescueSurvivor.rescueExtractionPosition, rescueSurvivor.getPosition() + 100 * Vector.UP, 3, ChaseRateReeval.NONE)
     wait(2)
     chaseAtRate(rescueSurvivor.rescueExtractionPosition, rescueSurvivor.getPosition() + 100 * Vector.UP, 10, ChaseRateReeval.NONE)
