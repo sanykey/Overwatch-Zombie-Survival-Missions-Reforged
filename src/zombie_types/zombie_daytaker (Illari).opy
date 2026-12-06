@@ -22,7 +22,7 @@ rule "DAYTAKER (ILLARI) BURST":
         goto lbl_0
     eventPlayer.botAbilityTarget.isAttached = true
     eventPlayer.botAbilityTarget.attachTo(eventPlayer, vect(0, 0.65 * eventPlayer.sizeScale, 0.5 * eventPlayer.sizeScale))
-    waitUntil(eventPlayer.isDead() or eventPlayer.botTarget == null or angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 10, 10)
+    waitUntil(eventPlayer.isDead() or not eventPlayer.botTarget or angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 10, 10)
     # Use the same delayed flag for waking and classifying the interruption.
     waitUntil(eventPlayer.isDead() or eventPlayer.botIsCrowdControlled == true or eventPlayer.botDaytakerCharge >= 2, Math.INFINITY)
     #Finish charging

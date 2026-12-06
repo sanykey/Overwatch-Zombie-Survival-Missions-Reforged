@@ -80,7 +80,7 @@ rule "BOT BECOMES BOSS":
     eventPlayer.setHealingReceived(0)
     waitUntil(eventPlayer.isOnGround(), 1)
     recordBossEyeHeight()
-    waitUntil(eventPlayer.botTarget == null, 1)
+    waitUntil(not eventPlayer.botTarget, 1)
     waitQuarterSecond()
     # Wake on a visible target or health loss. Actual max health may differ from botBaseHealth.
     waitUntil(eventPlayer.botTarget != null or eventPlayer.getNormalizedHealth() < 1, Math.INFINITY)
@@ -201,7 +201,7 @@ rule "BOSS TELEPORT TO TARGET IF NOT USED":
         bossReturn()
     stopChasing(eventPlayer.botReturnTime)
     eventPlayer.botReturnTime = 0
-    waitUntil(eventPlayer.botTarget == null, Math.INFINITY)
+    waitUntil(not eventPlayer.botTarget, Math.INFINITY)
     wait(0.16)
     loop()
 

@@ -57,7 +57,7 @@ rule "NANOMANCER TRANSFORMS":
     @Condition distance(eventPlayer, eventPlayer.botTarget) < NANOMANCER_NEMESIS_RADIUS * eventPlayer.sizeScale
 
     if not eventPlayer.botNanomancerPhase:
-        waitUntil(eventPlayer.isDead() or eventPlayer.botTarget == null or distance(eventPlayer, eventPlayer.botTarget) < 5 * eventPlayer.sizeScale, 3)
+        waitUntil(eventPlayer.isDead() or not eventPlayer.botTarget or distance(eventPlayer, eventPlayer.botTarget) < 5 * eventPlayer.sizeScale, 3)
         if not ruleCondition:
             return
         # A removable pool lets healing work above Omnic form's max without changing baseline HP.
