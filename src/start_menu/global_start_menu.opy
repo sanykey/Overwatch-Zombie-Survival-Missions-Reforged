@@ -328,14 +328,17 @@ def countModeVotes():
             and (player.pregameZombieVote if isZombieModeVote else player.pregameObjectiveVote) == voteWinnerIndex
         )) if voteWinnerCounts[voteWinnerIndex] else -1
 
-    # Synchronous only: no waits, asynchronous work, nested calls or reevaluated readers of tmp0..2.
+    # Synchronous only: no waits, asynchronous work, nested calls or reevaluated readers of tmp0..3.
     # Keep the original traversal and sequential coin flips; a uniform pick among tied options differs.
     # Callers publish the result immediately, then handle their own no-preference defaults.
     voteWinnerResult = 0
     for voteWinnerIndex in range(1, len(voteWinnerCounts)):
-        if voteWinnerCounts[voteWinnerResult] < voteWinnerCounts[voteWinnerIndex]:
+        # Both comparisons use the same integer margin. Flip a coin only in the original tie branch.
+        #!define modeVoteMargin tmp3
+        modeVoteMargin = voteWinnerCounts[voteWinnerIndex] - voteWinnerCounts[voteWinnerResult]
+        if modeVoteMargin > 0:
             voteWinnerResult = voteWinnerIndex
-        elif voteWinnerCounts[voteWinnerResult] == voteWinnerCounts[voteWinnerIndex]:
+        elif not modeVoteMargin:
             if voteWinnerResult and not random.randint(0, 1):
                 voteWinnerResult = voteWinnerIndex
 
