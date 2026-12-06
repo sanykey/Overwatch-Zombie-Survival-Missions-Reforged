@@ -26,7 +26,7 @@ rule "PYROTECHNIC APPLIES DAMAGE":
         pyroBurnTarget = eventPlayer.enhancementPyroHitList[0]
         if pyroBurnTarget.isAlive():
             pyroBurnDamagePerSecond = min(4 * len(eventPlayer.enhancementPyroHitList.filter(lambda x: x == pyroBurnTarget)), 30)
-            if pyroBurnTarget in bossStateList:
+            if pyroBurnTarget.isMissionBoss:
                 pyroBurnDamagePerSecond /= 2
             pyroBurnTarget.startDamageOverTime(eventPlayer, PYROTECHNIC_BURN_DURATION, pyroBurnDamagePerSecond)
         eventPlayer.enhancementPyroHitList.remove(pyroBurnTarget)

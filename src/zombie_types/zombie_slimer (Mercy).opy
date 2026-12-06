@@ -65,7 +65,7 @@ rule "SLIMER (MERCY) TENTACLE GRAB":
     eventPlayer.botTentacleTargetPosition = null
     stopChasing(eventPlayer.botTentaclePosition)
     #Lower cooldown for ulting boss if they do not hit a target
-    if eventPlayer in bossStateList and eventPlayer.isUsingUltimate():
+    if eventPlayer.isMissionBoss and eventPlayer.isUsingUltimate():
         if eventPlayer.slimerTentacleReturnCheckIndex >= SLIMER_TENTACLE_RETURN_CHECKS:
             restoreBotThrottle()
         waitQuarterSecond()

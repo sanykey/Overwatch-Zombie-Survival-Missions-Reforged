@@ -13,7 +13,7 @@ rule "SMOLDER (WINSTON) SEES PLAYER":
     @Condition eventPlayer.botTarget != null
     @Condition eventPlayer.botSmolderState == 0
     @Condition (eventPlayer.botTarget.isInViewAngle(eventPlayer.getPosition(), 55) or distance(eventPlayer, eventPlayer.botTarget) < 9 * eventPlayer.sizeScale) == true
-    @Condition eventPlayer in bossStateList != true
+    @Condition eventPlayer.isMissionBoss != true
 
     pressAbility2()
     eventPlayer.startForcingButton(Button.CROUCH)
@@ -37,7 +37,7 @@ rule "SMOLDER ACTIVATES FROM DAMAGE":
     @Event playerTookDamage
     @Team 2
     @Hero winston
-    @Condition eventPlayer in bossStateList != true
+    @Condition eventPlayer.isMissionBoss != true
     @Condition eventPlayer.botSmolderState == 1
     @Condition eventPlayer.botIsCrowdControlled != true
 
@@ -61,7 +61,7 @@ rule "SMOLDER BOSS SLAM":
     @Condition eventPlayer.botLastTarget != null
     @Condition eventPlayer.botIsCrowdControlled != true
     @Condition eventPlayer.hasStatus(Status.HACKED) != true
-    @Condition eventPlayer in bossStateList == true
+    @Condition eventPlayer.isMissionBoss == true
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 15 * eventPlayer.sizeScale
 
     eventPlayer.setStatusEffect(null, Status.ROOTED, 0.5)
@@ -90,7 +90,7 @@ rule "SMOLDER SUPER SLAM":
     @Condition eventPlayer.botIsCrowdControlled != true
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.isOnGround() == true
-    @Condition eventPlayer in bossStateList == true
+    @Condition eventPlayer.isMissionBoss == true
     @Condition eventPlayer.isUsingAbility1() == true
 
     playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, eventPlayer, 7.5 * eventPlayer.sizeScale)
@@ -111,7 +111,7 @@ rule "SMOLDER STAYS ENRAGE DURING BOSS EVENT":
     @Event eachPlayer
     @Condition isSmolderEventActive == true
     @Condition (not eventPlayer.isUsingUltimate()) == true
-    @Condition (eventPlayer in bossStateList or eventPlayer.botSmolderState == 2) == true
+    @Condition (eventPlayer.isMissionBoss or eventPlayer.botSmolderState == 2) == true
 
     useChargedUltimate()
     waitHalfSecond()
@@ -123,7 +123,7 @@ rule "SMOLDER BOSS EVENT STARTS":
     @Event eachPlayer
     @Team 2
     @Hero winston
-    @Condition eventPlayer in bossStateList == true
+    @Condition eventPlayer.isMissionBoss == true
     @Condition eventPlayer.botTarget != null
 
     wait(4)
@@ -149,7 +149,7 @@ rule "SMOLDER ACTIVATED FROM BOSS EVENT":
     @Hero winston
     @Condition eventPlayer.botSmolderState == 1
     @Condition isSmolderEventActive == true
-    @Condition eventPlayer in bossStateList != true
+    @Condition eventPlayer.isMissionBoss != true
 
     smolderEnragedMacro()
 

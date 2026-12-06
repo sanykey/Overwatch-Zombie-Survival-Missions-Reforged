@@ -31,7 +31,7 @@ rule "CHARGER (MAUGA) CHARGE":
     faceCurrentThrottle()
     pressAbility1()
     #Charge End
-    waitUntil(not eventPlayer.isUsingAbility1(), 2 if eventPlayer in bossStateList else 3.5)
+    waitUntil(not eventPlayer.isUsingAbility1(), 2 if eventPlayer.isMissionBoss else 3.5)
     eventPlayer.stopThrottleInDirection()
     eventPlayer.stopFacing()
     pressPrimaryFire()
@@ -39,7 +39,7 @@ rule "CHARGER (MAUGA) CHARGE":
     resumeBotFacingAndMovement()
     eventPlayer.botIsWallPhaseAllowed = true
     waitUntil(not eventPlayer.isUsingAbility1(), 10)
-    eventPlayer.setAbilityCooldown(Button.ABILITY_1, 4 if eventPlayer in bossStateList else 6)
+    eventPlayer.setAbilityCooldown(Button.ABILITY_1, 4 if eventPlayer.isMissionBoss else 6)
 
 
 rule "CHARGER KNOCKBACK":

@@ -26,7 +26,7 @@ rule "BRUTE FIRE STRIKE (BOSS)":
     @Team 2
     @Hero reinhardt
     @Condition eventPlayer.botTarget != null
-    @Condition eventPlayer in bossStateList == true
+    @Condition eventPlayer.isMissionBoss == true
     @Condition distance(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition()) > 5 * eventPlayer.sizeScale
     @Condition angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 20
 

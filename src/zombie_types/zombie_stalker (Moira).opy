@@ -16,12 +16,12 @@ rule "STALKER (MOIRA) FADE":
     eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 0 if eventPlayer.botIsCrowdControlled or eventPlayer.isUsingUltimate() else 75 if eventPlayer.isUsingAbility1() else 1500)
     eventPlayer.botIsThrottleOverridden = true
     eventPlayer.startThrottleInDirection(eventPlayer.getFacingDirection(), eventPlayer.botThrottleSpeed, Relativity.TO_WORLD)
-    for eventPlayer.botStalkerFadeIndex in range(5 if eventPlayer in bossStateList else 3):
+    for eventPlayer.botStalkerFadeIndex in range(5 if eventPlayer.isMissionBoss else 3):
         eventPlayer.botIsWallPhaseAllowed = false
         eventPlayer.botIsWallCollisionEnabled = true
         eventPlayer.enableEnvironmentCollision()
         #Final fade
-        if eventPlayer.botStalkerFadeIndex >= 2 and not eventPlayer in bossStateList:
+        if eventPlayer.botStalkerFadeIndex >= 2 and not eventPlayer.isMissionBoss:
             eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 0 if eventPlayer.botIsCrowdControlled else 100)
             eventPlayer.startThrottleInDirection(directionTowards(eventPlayer, eventPlayer.botLastTarget), 0 if distance(eventPlayer, eventPlayer.botLastTarget) < 3 and eventPlayer.isUsingAbility1() else eventPlayer.botThrottleSpeed, Relativity.TO_WORLD)
         eventPlayer.movementSpeedScale *= 2
@@ -34,7 +34,7 @@ rule "STALKER (MOIRA) FADE":
         applyScaledMoveSpeed()
         if eventPlayer.isDead() or eventPlayer.botIsCrowdControlled or eventPlayer.hasStatus(Status.HACKED):
             break
-        if eventPlayer in bossStateList:
+        if eventPlayer.isMissionBoss:
             waitEighthSecond()
             useChargedUltimate()
             eventPlayer.setStatusEffect(null, Status.ROOTED, 1)
@@ -46,7 +46,7 @@ rule "STALKER (MOIRA) FADE":
     resumeBotMovementAndFacing()
     eventPlayer.botIsWallPhaseAllowed = true
     eventPlayer.enablePlayerCollision()
-    eventPlayer.setAbilityCooldown(Button.ABILITY_1, 10 if eventPlayer in bossStateList else 5)
+    eventPlayer.setAbilityCooldown(Button.ABILITY_1, 10 if eventPlayer.isMissionBoss else 5)
 
 
 rule "STALKER KNOCKBACK BLAST (BOSS)":

@@ -7,7 +7,7 @@ rule "RIDER (WIDOWMAKER) ATTACH TO PLAYERS":
     @Condition eventAbility == Button.MELEE
     @Condition victim == eventPlayer.botTarget
     @Condition eventPlayer.botIsAttached != true
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
 
     eventPlayer.botIsAttached = true
     eventPlayer.botAbilityTarget = victim

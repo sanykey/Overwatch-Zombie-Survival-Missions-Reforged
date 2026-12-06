@@ -108,7 +108,7 @@ macro pushLaserBarricadeContacts():
             if barrierContactDamage >= LASER_BARRICADE_KNOCKDOWN_DAMAGE_THRESHOLD:
                 barrierCollisionTarget.setStatusEffect(
                     eventPlayer, Status.KNOCKED_DOWN,
-                    1 if barrierCollisionTarget in bossStateList else floor(barrierContactDamage / LASER_BARRICADE_KNOCKDOWN_DAMAGE_THRESHOLD)
+                    1 if barrierCollisionTarget.isMissionBoss else floor(barrierContactDamage / LASER_BARRICADE_KNOCKDOWN_DAMAGE_THRESHOLD)
                 )
             damage(barrierCollisionTarget, eventPlayer, 20)
         # Reuse the zombie's position for the height check and the ground-normal ray.

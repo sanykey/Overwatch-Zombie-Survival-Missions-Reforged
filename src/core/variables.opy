@@ -874,4 +874,6 @@ playervar slimerTentacleReturnCheckIndex  # Bounds the retraction loop across it
 
 playervar hmCameraAimInv  # HM camera's smoothed inverse aim depth. Retained while HM is paused and read by live camera reevaluation.
 
+playervar isMissionBoss  # Set and cleared with the Bosses/Egg actor at index zero, before any wait.
+
 #!include "immutable_variables.opy"

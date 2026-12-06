@@ -7,7 +7,7 @@ rule "BEHEMOTH (ROAD) TOXIC CLOUD":
     @Condition eventPlayer.botTarget != null
     @Condition eventPlayer.isAlive() == true
     @Condition not eventPlayer.getAbilityCooldown(Button.ABILITY_1)
-    @Condition (eventPlayer in bossStateList or eventPlayer.getNormalizedHealth() < 0.5) == true
+    @Condition (eventPlayer.isMissionBoss or eventPlayer.getNormalizedHealth() < 0.5) == true
 
     waitQuarterSecondWhileActive()
     eventPlayer.setAbilityResource(Button.ABILITY_2, 100)
@@ -16,7 +16,7 @@ rule "BEHEMOTH (ROAD) TOXIC CLOUD":
     waitUntil(eventPlayer.getAbilityCooldown(Button.ABILITY_2) > 0, 0.5)
     chaseAtRate(eventPlayer.botGasCloudTimeRemaining, 0, 1, ChaseRateReeval.NONE)
     while eventPlayer.botGasCloudTimeRemaining and not eventPlayer.getAbilityCooldown(Button.ABILITY_2):
-        if eventPlayer in bossStateList:
+        if eventPlayer.isMissionBoss:
             #Charge Ultimate For Boss Gas Attack
             eventPlayer.setUltCharge(eventPlayer.getUltCharge() + 10)
             eventPlayer.setStatusEffect(eventPlayer, Status.ROOTED, 0.26)
@@ -28,11 +28,11 @@ rule "BEHEMOTH (ROAD) TOXIC CLOUD":
             eventPlayer.setAbilityCooldown(Button.ABILITY_1, 8)
         waitUntil(eventPlayer.getAbilityCooldown(Button.ABILITY_2) > 0, 0.25)
     #Cooldown
-    eventPlayer.setAbilityCooldown(Button.ABILITY_1, 3 if eventPlayer in bossStateList else 8)
+    eventPlayer.setAbilityCooldown(Button.ABILITY_1, 3 if eventPlayer.isMissionBoss else 8)
     eventPlayer.botGasCloudTimeRemaining = 0
     stopChasing(eventPlayer.botGasCloudTimeRemaining)
     eventPlayer.stopForcingButton(Button.ABILITY_2)
-    if eventPlayer in bossStateList and eventPlayer.getUltCharge() >= 100:
+    if eventPlayer.isMissionBoss and eventPlayer.getUltCharge() >= 100:
         eventPlayer.setUltCharge(0)
         beginBotOverride()
         eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 1500 if eventPlayer.botIsAttached else 0 if eventPlayer.botIsCrowdControlled or not eventPlayer.botTarget else 100)

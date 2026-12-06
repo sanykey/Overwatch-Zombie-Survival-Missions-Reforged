@@ -74,7 +74,7 @@ rule "Fix bot health":
     @Condition eventPlayer.botIsInitializing != true
     @Condition eventPlayer.botIsTeleporting != true
     @Condition eventPlayer.getHealth() > eventPlayer.botBaseHealth + 5
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
     @Condition (not eventPlayer.botNanomancerPhase or eventPlayer.getHero() != Hero.RAMATTRA) == true
     
     wait(1, Wait.ABORT_WHEN_FALSE)
@@ -108,7 +108,7 @@ rule "BOT INITIALIZATION":
         eventPlayer.addHealthPool(Health.NORMAL, eventPlayer.botBaseHealth - 10000, true)
     faceCurrentThrottle()
     eventPlayer.setRespawnTime(30)
-    if not eventPlayer in bossStateList:
+    if not eventPlayer.isMissionBoss:
         botRespawnInitialization()
     eventPlayer.botIsTeleportAllowed = true
 
@@ -122,7 +122,7 @@ rule "KILL BOTS THAT ARE STUCK OR ARE NOT MOVING":
     @Condition eventPlayer.botIsAttached != true
     @Condition eventPlayer.botIsCrowdControlled != true
     @Condition eventPlayer.isAlive() == true
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
     @Condition (not magnitude(eventPlayer.getThrottle()) or eventPlayer.getHorizontalSpeed() < 1 * eventPlayer.botThrottleSpeed * eventPlayer.movementSpeedScale) == true
     @Condition playerTargetList.all(lambda x: distance(eventPlayer, x) > 2.1 * eventPlayer.sizeScale) == true
     
@@ -137,7 +137,7 @@ rule "BOT DIES":
     @Team 2
     @Condition isGameInProgress() == true
     @Condition eventPlayer.isDead() == true
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
     
     # Environmental deaths do not grant normal damage-event lifesteal.
     # Heal the credited survivor before any death-handler waits.
@@ -203,7 +203,7 @@ rule "TELEPORT BOTS (GENERAL)":
     @Team 2
     @Condition isGameplayActive == true
     @Condition eventPlayer.isAlive() == true
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
     @Condition getNumberOfLivingPlayers(Team.1) > 0
     
     wait(0.016, Wait.ABORT_WHEN_FALSE)
@@ -219,7 +219,7 @@ rule "TELEPORT BOTS WHEN NOT USED FOR TOO LONG":
     @Condition eventPlayer.botIsSelectingTarget != true
     @Condition eventPlayer.botTarget == null
     @Condition eventPlayer.isAlive() == true
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
     @Condition playerTargetList.any(lambda player: player.invisibilityCount and isInLoS(player.getEyePosition(), eventPlayer.getPosition() + losOffsetConst)) == false
     
     if eventPlayer.botIsTeleportConfirmed:
@@ -253,7 +253,7 @@ rule "UPDATE SUCCESSFUL TELEPORT STATUS":
     @Condition eventPlayer.botIsTeleporting != true
     @Condition eventPlayer.botIsTeleportConfirmed != true
     @Condition isPregameSetup != true
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
     
     wait(0.5, Wait.ABORT_WHEN_FALSE)
     eventPlayer.botIsTeleportConfirmed = true
@@ -378,7 +378,7 @@ rule "BOTS MOVE THROUGH SPAWN DOORS":
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.hasStatus(Status.ROOTED) == false
     @Condition magnitude(eventPlayer.getThrottle())
-    @Condition (eventPlayer.isOnGround() or eventPlayer in bossStateList and eventPlayer.getAltitude() < 10) == true
+    @Condition (eventPlayer.isOnGround() or eventPlayer.isMissionBoss and eventPlayer.getAltitude() < 10) == true
     # Check both bounds using one sample of speed along the throttle direction.
     @Condition [eventPlayer.getSpeedInDirection(worldVector(eventPlayer.getThrottle(), eventPlayer, Transform.ROTATION))].any(lambda speed: (
         speed >= 0 and speed < eventPlayer.botThrottleSpeed * eventPlayer.movementSpeedScale * 3
@@ -391,14 +391,14 @@ rule "BOTS MOVE THROUGH SPAWN DOORS":
     
     wait(0.125, Wait.ABORT_WHEN_FALSE)
     disableBotWallCollision()
-    if eventPlayer in bossStateList:
+    if eventPlayer.isMissionBoss:
         wait(2, Wait.RESTART_WHEN_TRUE)
     else:
         wait(1)
     if ruleCondition:
         loop()
     enableBotWallCollision()
-    if not eventPlayer in bossStateList:
+    if not eventPlayer.isMissionBoss:
         waitFiveSeconds()
 
 
@@ -411,7 +411,7 @@ rule "BOTS MELEE":
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 3 * eventPlayer.sizeScale
     @Condition eventPlayer.botTarget.getHorizontalSpeed() < 15 * eventPlayer.botTarget.movementSpeedScale
     
-    if eventPlayer.getHero() == Hero.HAZARD and not eventPlayer.botIsEnsnarerBlocking and not eventPlayer.botAbilityCooldown and eventPlayer in bossStateList:
+    if eventPlayer.getHero() == Hero.HAZARD and not eventPlayer.botIsEnsnarerBlocking and not eventPlayer.botAbilityCooldown and eventPlayer.isMissionBoss:
         eventPlayer.botIsEnsnarerMeleeActive = true
         eventPlayer.botIsFacingOverridden = true
         eventPlayer.botEnsnarerMeleeAngle = -20
@@ -454,7 +454,7 @@ rule "BOTS INFLICT DAMAGE OVER TIME (INFECTION LEVEL MANAGEMENT)":
     # Bulk stacks raise the infection threshold with native max health; only overheal above it protects.
     # Keep initialMaxHealth native for Hitchhiker pools and Nemesis detection.
     if isMeleeInfectionEnabled and not eventPlayer.hasStatus(Status.HACKED) and not victim.isDummy() and (victim.enhancementId == Enhancement.ZOMBIE_HYBRID or victim.getHealth() <= (victim.getMaxHealth() if victim.hitchhikerPassenger else victim.initialMaxHealth * (min(BULKING_SEASON_MAX_HP_MULTIPLIER, 1 + victim.enhancementBulkStacks * (BULKING_SEASON_HP_PER_STACK_PCT / 100)) if victim.enhancementId == Enhancement.BULKING_SEASON else 1))):
-        victim.infectionLevel += (2 if eventPlayer in bossStateList or eventPlayer in miniBossList or eventPlayer.botMutationId == 4 else 1) / ((3 if not victim.isInfected and victim.getHero() in [Hero.REINHARDT, Hero.HAZARD, Hero.VENDETTA, Hero.DMON] else 2) if victim.enhancementId != Enhancement.ZOMBIE_HYBRID else 1)
+        victim.infectionLevel += (2 if eventPlayer.isMissionBoss or eventPlayer in miniBossList or eventPlayer.botMutationId == 4 else 1) / ((3 if not victim.isInfected and victim.getHero() in [Hero.REINHARDT, Hero.HAZARD, Hero.VENDETTA, Hero.DMON] else 2) if victim.enhancementId != Enhancement.ZOMBIE_HYBRID else 1)
         if not victim.isInfected and victim.infectionLevel >= 1:
             victim.isInfected = true
 

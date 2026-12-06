@@ -25,7 +25,7 @@ rule "CARRION (JETPACK CAT) TRANSPORT":
     @Event eachPlayer
     @Team 2
     @Condition eventPlayer.botTarget != null
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
     @Condition isHeroBeingPlayed(Hero.JETPACK_CAT, Team.2) == true
     @Condition distance(eventPlayer, eventPlayer.botTarget) > 4 * eventPlayer.sizeScale
 

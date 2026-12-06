@@ -5,7 +5,7 @@ rule "REIGNITED (ANRAN) ABILITIES":
     @Team 2
     @Hero anran
     @Condition eventPlayer.isAlive() == true
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
     @Condition eventPlayer.botTarget != null
     @Condition (eventPlayer.isOnGround() and distance(eventPlayer, eventPlayer.botTarget) > 6 * eventPlayer.sizeScale and distance(eventPlayer, eventPlayer.botTarget) < 30 * eventPlayer.sizeScale and angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 20 or eventPlayer.isUsingUltimate()) == true
 
@@ -83,7 +83,7 @@ rule "ZOMBIES SPAWN AT REIGNITED":
     @Event eachPlayer
     @Team 2
     @Condition (eventPlayer.isUsingUltimate() and eventPlayer.getHero() == Hero.ANRAN) != true
-    @Condition eventPlayer in bossStateList != true
+    @Condition eventPlayer.isMissionBoss != true
     @Condition eventPlayer in miniBossList != true
     @Condition getPlayersOnHero(Hero.ANRAN, Team.2).any(lambda player: player.botReigniteSpawnPoints != false)
     @Condition eventPlayer.isAlive() == true

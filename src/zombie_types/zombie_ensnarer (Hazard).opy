@@ -4,12 +4,12 @@ rule "ENSNARER (HAZARD) BLOCKS PLAYERS":
     @Event eachPlayer
     @Team 2
     @Hero hazard
-    @Condition (eventPlayer in bossStateList or not eventPlayer.botAbilityCooldown) == true
+    @Condition (eventPlayer.isMissionBoss or not eventPlayer.botAbilityCooldown) == true
     @Condition distance(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition()) < 20 * eventPlayer.sizeScale
     @Condition angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 20
     @Condition eventPlayer.botIsEnsnarerMeleeActive != true
 
-    if eventPlayer in bossStateList:
+    if eventPlayer.isMissionBoss:
         eventPlayer.disallowButton(Button.MELEE)
         eventPlayer.botIsFacingOverridden = true
         eventPlayer.botIsEnsnarerBlocking = true

@@ -12,7 +12,7 @@ rule "DOWNFALLEN (SIGMA) FIRES":
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 40
     @Condition distance(eventPlayer, eventPlayer.botTarget) > 5 * eventPlayer.sizeScale
 
-    if not eventPlayer in bossStateList and eventPlayer.botTarget.isInViewAngle(eventPlayer.getPosition(), 55) != true:
+    if not eventPlayer.isMissionBoss and eventPlayer.botTarget.isInViewAngle(eventPlayer.getPosition(), 55) != true:
         pressAbility1()
     if distance(eventPlayer, eventPlayer.botTarget) < 11 * eventPlayer.sizeScale and not eventPlayer.isHoldingButton(Button.PRIMARY_FIRE):
         pressPrimaryFire()
@@ -37,7 +37,7 @@ rule "DOWNFALLEN GRABS PLAYER":
     @Hero sigma
     @Condition eventPlayer.botTarget != null
     @Condition eventPlayer.botIsCrowdControlled != true
-    @Condition distance(eventPlayer, eventPlayer.botTarget) <= ((2.5 if eventPlayer in bossStateList else 3) * eventPlayer.sizeScale)
+    @Condition distance(eventPlayer, eventPlayer.botTarget) <= ((2.5 if eventPlayer.isMissionBoss else 3) * eventPlayer.sizeScale)
     @Condition eventPlayer.hasStatus(Status.HACKED) != true
     @Condition eventPlayer.botIsDownfallenGrabbing != true
     @Condition eventPlayer.botTarget.isCrowdControlCooldownActive != true
@@ -50,7 +50,7 @@ rule "DOWNFALLEN GRABS PLAYER":
     eventPlayer.botIsThrottleOverridden = true
     eventPlayer.stopThrottleInDirection()
     refillUltimateCharge()
-    eventPlayer.botAbilityTarget.attachTo(eventPlayer, vect(0, 3 if eventPlayer in bossStateList else 0, 1))
+    eventPlayer.botAbilityTarget.attachTo(eventPlayer, vect(0, 3 if eventPlayer.isMissionBoss else 0, 1))
     eventPlayer.botIsWallPhaseAllowed = false
     pressUltimate()
     eventPlayer.botAbilityTarget.startFacing(directionTowards(eventPlayer.botAbilityTarget.getEyePosition(), eventPlayer.getEyePosition() - 0.2 * Vector.UP), 999)

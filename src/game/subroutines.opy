@@ -131,7 +131,7 @@ def pushZombiesInAimCone():
     for conePushTargetIndex in range(len(conePushTargets)):
         conePushTarget = conePushTargets[conePushTargetIndex]
         # Telekinesis still damages objective bosses. Wrestler keeps its existing push.
-        if conePushTarget not in bossStateList or eventPlayer.conePushSource != eventPlayer:
+        if not conePushTarget.isMissionBoss or eventPlayer.conePushSource != eventPlayer:
             conePushTarget.applyImpulse(directionFromAngles(eventPlayer.conePushSource.getHorizontalFacingAngle(), -15), ZOMBIE_CONE_PUSH_IMPULSE * conePushTarget.botKnockbackScale, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
             conePushTarget.setEnvironmentalKillCreditor(eventPlayer.conePushSource)
         if eventPlayer.conePushSource == eventPlayer:
@@ -150,14 +150,14 @@ macro minibossMutationMacro():
     eventPlayer.startForcingOutlineFor(getAllPlayers(), true, Color.ORANGE)
     eventPlayer.startForcingName("Contestor")
     #Skull Icon
-    createIcon(getAllPlayers().filter(lambda _: not eventPlayer.botIsInitializing and eventPlayer in bossStateList == false), eventPlayer.getEyePosition() + Vector.UP, Icon.SKULL, IconReeval.VISIBILITY_AND_POSITION, Color.ORANGE)
+    createIcon(getAllPlayers().filter(lambda _: not eventPlayer.botIsInitializing and not eventPlayer.isMissionBoss), eventPlayer.getEyePosition() + Vector.UP, Icon.SKULL, IconReeval.VISIBILITY_AND_POSITION, Color.ORANGE)
     eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
 
 
 macro auspexBonusFractionFor(target):
     (
         AUSPEX_BOSS_BONUS_DAMAGE / (1 + AUSPEX_BOSS_BONUS_DAMAGE)
-        if target in bossStateList
+        if target.isMissionBoss
         else AUSPEX_BONUS_DAMAGE / (1 + AUSPEX_BONUS_DAMAGE)
     )
 
@@ -198,7 +198,7 @@ macro botStatManagementMacro():
         eventPlayer.botKnockbackScale = 0.7
         applyBotKnockbackScale()
     elif eventPlayer.getHero() == Hero.MERCY:
-        eventPlayer.setProjectileSpeed(75 if eventPlayer in bossStateList else 20)
+        eventPlayer.setProjectileSpeed(75 if eventPlayer.isMissionBoss else 20)
     elif eventPlayer.getHero() == Hero.ILLARI:
         eventPlayer.setKnockbackDealt(25)
     elif eventPlayer.getHero() == Hero.WINSTON:
@@ -220,7 +220,7 @@ macro botStatManagementMacro():
 
 macro mutationsMacro():
     #Zombies have a chance to mutate. Bosses cannot mutate
-    if availableMutationList and not eventPlayer in bossStateList and (random.uniform(0, 100) < (100 if challengeSetting in [Challenge.RANDOM_ABILITIES, Challenge.PANDORAS_BOX] else createWorkshopSettingFloat("Mutations", "Chance to mutate percentage", 25, 0, 100))):
+    if availableMutationList and not eventPlayer.isMissionBoss and (random.uniform(0, 100) < (100 if challengeSetting in [Challenge.RANDOM_ABILITIES, Challenge.PANDORAS_BOX] else createWorkshopSettingFloat("Mutations", "Chance to mutate percentage", 25, 0, 100))):
         eventPlayer.botMutationId = random.choice(availableMutationList)
         # botMutationOutlineColor: outline color; every enabled mutation assigns it before the capture below.
         #Speed
@@ -266,7 +266,7 @@ macro mutationsMacro():
 
 
 macro botEntityManagementMacro():
-    if eventPlayer.botConfiguredHero != eventPlayer.getHero() or eventPlayer in bossStateList:
+    if eventPlayer.botConfiguredHero != eventPlayer.getHero() or eventPlayer.isMissionBoss:
         eventPlayer.botConfiguredHero = eventPlayer.getHero()
         #Destroy all current hero effects and texts
         for eventPlayer.visualCleanupIndex in range(len(eventPlayer.botVisualEntityIdList)):
@@ -277,7 +277,7 @@ macro botEntityManagementMacro():
         eventPlayer.botVisualEntityIdList = []
         if eventPlayer.getHero() == Hero.ROADHOG:
             eventPlayer.setHealingReceived(30)
-            if eventPlayer in bossStateList:
+            if eventPlayer.isMissionBoss:
                 #Gas Projectile 1
                 createEffect(getAllPlayers().filter(lambda _: eventPlayer.botGasProjectilePosition != null), Effect.BAD_AURA, Color.LIME_GREEN, eventPlayer.botGasProjectilePosition, 0.4 * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
                 eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
@@ -314,7 +314,7 @@ macro botEntityManagementMacro():
             createEffect(getAllPlayers().filter(lambda _: eventPlayer.botTentacleTargetPosition != 0), Effect.GOOD_AURA, Color.LIME_GREEN, eventPlayer.botTentaclePosition, 0.1, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
             #Boss only
-            if eventPlayer in bossStateList:
+            if eventPlayer.isMissionBoss:
                 #Ultimate lift aura
                 createEffect(getAllPlayers().filter(lambda player: eventPlayer.isUsingUltimate() and player.isInViewAngle(eventPlayer.getPosition(), 60)), Effect.GOOD_AURA, Color.BLACK, eventPlayer.getPosition(), 12 * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
                 eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
@@ -330,7 +330,7 @@ macro botEntityManagementMacro():
                 eventPlayer.setMoveSpeed(90 * eventPlayer.movementSpeedScale)
                 eventPlayer.disableEnvironmentCollision(false)
             #Boss Only
-            if eventPlayer in bossStateList:
+            if eventPlayer.isMissionBoss:
                 #Using Wraith Form
                 createEffect(getAllPlayers().filter(lambda player: eventPlayer.isUsingAbility1() and player.isInViewAngle(eventPlayer.getPosition(), 60)), Effect.BAD_AURA, Color.GRAY, eventPlayer.getPosition(), 12 * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
                 eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
@@ -345,10 +345,10 @@ macro botEntityManagementMacro():
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
         elif eventPlayer.getHero() == Hero.WINSTON:
             #Charging attack effect
-            createEffect(getAllPlayers().filter(lambda _: eventPlayer.isAlive() and not eventPlayer in bossStateList and eventPlayer.botSmolderState <= 1), Effect.GOOD_AURA, Color.RED, eventPlayer, eventPlayer.botSmolderAnger * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+            createEffect(getAllPlayers().filter(lambda _: eventPlayer.isAlive() and not eventPlayer.isMissionBoss and eventPlayer.botSmolderState <= 1), Effect.GOOD_AURA, Color.RED, eventPlayer, eventPlayer.botSmolderAnger * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
             #Boss only
-            if eventPlayer in bossStateList:
+            if eventPlayer.isMissionBoss:
                 #Darkness visual
                 createEffect(getAllPlayers().filter(lambda _: isSmolderEventActive), Effect.BAD_AURA, Color.BLACK, localPlayer.getEyePosition() + localPlayer.getFacingDirection() * 30, 200, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
                 eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
@@ -667,6 +667,7 @@ def objectivesManagement():
         refreshCurrentObjectivePosition()
         del objectiveTypeList[0]
         refreshCurrentObjectiveType()
+        bossStateList[0].isMissionBoss = false
         bossStateList = []
         satelliteLaserTarget = null
     waitQuarterSecond()
@@ -757,7 +758,7 @@ def selectBotTarget():
     #Prioitize dummy bots
     botSelectionCandidateList.append(playerTargetList.filter(lambda x: x.isDummy()))
     #For projectile firing heroes
-    if not eventPlayer in bossStateList and eventPlayer.getHero() == Hero.PHARAH:
+    if not eventPlayer.isMissionBoss and eventPlayer.getHero() == Hero.PHARAH:
         #Players in Air
         botSelectionCandidateList.append(playerTargetList.filter(lambda x: distance(x, nearestWalkablePosition(x)) > 5))
     # Both height groups keep distance order. Reuse tmp0 for the LoS loop below.
@@ -818,7 +819,7 @@ def botRespawnInitialization():
     @Name "botRespawnInitialization"
     
     eventPlayer.botIsInitializing = true
-    if eventPlayer in bossStateList:
+    if eventPlayer.isMissionBoss:
         eventPlayer.disableNameplatesFor(getAllPlayers())
         eventPlayer.botBaseHealth = 0
         eventPlayer.initialMaxHealth = eventPlayer.getMaxHealth()
@@ -843,7 +844,7 @@ def botRespawnInitialization():
     eventPlayer.botIsSelectingTarget = false
     eventPlayer.botBossHealth = -1
     #Chance for a minboss on high difficulties
-    if difficultySetting >= Difficulty.EXPERT and eventPlayer in bossStateList == false and not miniBossList.any(lambda x: entityExists(x)):
+    if difficultySetting >= Difficulty.EXPERT and not eventPlayer.isMissionBoss and not miniBossList.any(lambda x: entityExists(x)):
         if random.randint(1, 27 if currentObjectiveType == ObjectiveType.SHOWDOWN else 189) == 1:
             minibossMutationMacro()
             waitTwoSeconds()

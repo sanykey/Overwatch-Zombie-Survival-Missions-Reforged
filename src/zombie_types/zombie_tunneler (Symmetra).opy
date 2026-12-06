@@ -21,7 +21,7 @@ rule "TUNNELER PORTAL LETS ZOMBIES THROUGH":
     @Event eachPlayer
     @Team 2
     @Condition distance(eventPlayer, eventPlayer.botTarget) > 4 * eventPlayer.sizeScale
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
     @Condition isHeroBeingPlayed(Hero.SYMMETRA, Team.2) == true
 
     eventPlayer.forceButtonPress(Button.INTERACT)

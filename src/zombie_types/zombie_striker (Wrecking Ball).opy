@@ -52,6 +52,6 @@ rule "STRIKER NORMAL PILE DRIVER":
     @Team 2
     @Hero wreckingBall
     @Condition eventAbility == Button.CROUCH
-    @Condition eventPlayer in bossStateList != true
+    @Condition eventPlayer.isMissionBoss != true
 
     victim.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(attacker, victim)), 0), 7.5 * eventPlayer.sizeScale, Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)

@@ -6,7 +6,7 @@ rule "BASIC (REAPER) SHADOW STEP (BOSS)":
     @Hero reaper
     @Condition eventPlayer.botTarget != null
     @Condition eventPlayer.botIsCrowdControlled != true
-    @Condition eventPlayer in bossStateList == true
+    @Condition eventPlayer.isMissionBoss == true
     @Condition not eventPlayer.getAbilityCooldown(Button.ABILITY_2)
     @Condition angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 20
 

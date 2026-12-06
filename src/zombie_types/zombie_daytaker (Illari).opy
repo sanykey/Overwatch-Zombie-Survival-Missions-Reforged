@@ -15,10 +15,10 @@ rule "DAYTAKER (ILLARI) BURST":
     startBlasterDaytakerFacing()
     eventPlayer.botDaytakerCharge = 0
     #charge up attack
-    chaseOverTime(eventPlayer.botDaytakerCharge, 2, 2 if eventPlayer in bossStateList else 1, ChaseTimeReeval.NONE)
+    chaseOverTime(eventPlayer.botDaytakerCharge, 2, 2 if eventPlayer.isMissionBoss else 1, ChaseTimeReeval.NONE)
     #Gather zombies
     eventPlayer.botAbilityTarget = (sorted((getLivingPlayers(Team.2).filter(lambda player: distance(eventPlayer, player) < 2.5 * eventPlayer.sizeScale and ((player.getHero() != Hero.ILLARI and player != bossStateList) == true))).exclude(eventPlayer), lambda x: distance(eventPlayer, x)))[0]
-    if eventPlayer.botAbilityTarget in bossStateList == true:
+    if eventPlayer.botAbilityTarget.isMissionBoss:
         goto lbl_0
     eventPlayer.botAbilityTarget.isAttached = true
     eventPlayer.botAbilityTarget.attachTo(eventPlayer, vect(0, 0.65 * eventPlayer.sizeScale, 0.5 * eventPlayer.sizeScale))
@@ -50,7 +50,7 @@ rule "DAYTAKER (ILLARI) BURST":
     if eventPlayer.isAlive() and eventPlayer.botAbilityTarget.isAlive():
         detachZombieAbilityTarget()
         #Boss Collision
-        if eventPlayer in bossStateList:
+        if eventPlayer.isMissionBoss:
             eventPlayer.botIsWallPhaseAllowed = false
         eventPlayer.cancelPrimaryAction()
         pressAbility1()
@@ -70,7 +70,7 @@ rule "DAYTAKER (ILLARI) BURST":
     waitUntilBotLandsFromDash()
     eventPlayer.setAbilityCooldown(Button.ABILITY_1, 7 if 0 in bossStateList else 1 if eventPlayer.botTarget.isInAir() else 3)
     #Boss Collision
-    if eventPlayer in bossStateList:
+    if eventPlayer.isMissionBoss:
         eventPlayer.botIsWallPhaseAllowed = true
     resumeBotMovementAndFacing()
     startBotThrottleAtTarget()
@@ -80,7 +80,7 @@ rule "DAYTAKER ATTACKS AT HALF HEALTH (BOSS)":
     @Event eachPlayer
     @Team 2
     @Hero illari
-    @Condition eventPlayer in bossStateList == true
+    @Condition eventPlayer.isMissionBoss == true
     @Condition eventPlayer.getNormalizedHealth() < 0.5
     @Condition eventPlayer.botIsCrowdControlled == false
     @Condition eventPlayer.hasStatus(Status.HACKED) == false

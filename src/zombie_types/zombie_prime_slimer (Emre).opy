@@ -15,7 +15,7 @@ rule "PRIME SLIMER (EMRE) FLIGHT (BOSS)":
     @Condition eventPlayer.botIsThrottleOverridden != true
     @Condition eventPlayer.botIsCrowdControlled != true
     @Condition eventPlayer.isOnGround() == true
-    @Condition eventPlayer in bossStateList == true
+    @Condition eventPlayer.isMissionBoss == true
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 15
 
     waitQuarterSecondWhileActive()

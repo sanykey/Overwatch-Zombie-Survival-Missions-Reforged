@@ -62,12 +62,12 @@ rule "TRIGGER OVERTIME MUSIC":
     @Condition isGameplayActive == true
     @Condition isOvertimeActive == false
     @Condition getMatchTime() < matchEndTime + 3
-    @Condition getLivingPlayers(Team.2).any(lambda player: not player.botTarget and not player in bossStateList)
+    @Condition getLivingPlayers(Team.2).any(lambda player: not player.botTarget and not player.isMissionBoss)
     
     enableMusic()
     if not isSpecialGameMode:
         isOvertimeActive = true
-        ((getLivingPlayers(Team.2).filter(lambda player: not player.botTarget and not player in bossStateList))[0]).teleport(getPayloadPosition() if getCurrentGamemode() == Gamemode.ESCORT else getObjectivePosition(0))
+        ((getLivingPlayers(Team.2).filter(lambda player: not player.botTarget and not player.isMissionBoss))[0]).teleport(getPayloadPosition() if getCurrentGamemode() == Gamemode.ESCORT else getObjectivePosition(0))
 
 
 rule "ZOMBIE SHUFFLE":
@@ -107,7 +107,7 @@ rule "RANDOM ABILITIES":
     @Event eachPlayer
     @Team 2
     @Condition (challengeSetting in [Challenge.RANDOM_ABILITIES, Challenge.PANDORAS_BOX] or isSmolderEventActive) == true
-    @Condition eventPlayer in bossStateList != true
+    @Condition eventPlayer.isMissionBoss != true
     @Condition isPregameSetup == false
     
     wait(random.uniform(2, 8))

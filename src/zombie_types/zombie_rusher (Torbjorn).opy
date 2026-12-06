@@ -10,7 +10,7 @@ rule "RUSHER (TORB) SPEED MECHANICS":
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.isOnGround() == true
     @Condition magnitude(eventPlayer.getThrottle())
-    @Condition eventPlayer in bossStateList == false
+    @Condition eventPlayer.isMissionBoss == false
     @Condition angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 45
 
     eventPlayer.applyImpulse(vect(0, 1, 3), 10, Relativity.TO_PLAYER, Impulse.INCORPORATE_CONTRARY_MOTION)
@@ -27,7 +27,7 @@ rule "RUSHER MOLTEN CORE (BOSS)":
     @Condition eventPlayer.botIsCrowdControlled != true
     @Condition not eventPlayer.getAbilityCooldown(Button.ABILITY_2)
     @Condition eventPlayer.isAlive() == true
-    @Condition eventPlayer in bossStateList == true
+    @Condition eventPlayer.isMissionBoss == true
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 15
 
     waitQuarterSecondWhileActive()
