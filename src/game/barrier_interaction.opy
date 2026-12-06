@@ -17,7 +17,7 @@ macro handleBotBarrierContact():
     #!define botBarrierProbeEnd tmp0
     #!define botBarrierRecoilVector tmp1
     #!define botBarrierProbeOrigin tmp2
-    botBarrierProbeOrigin = eventPlayer.getPosition() + vect(0, 2, 0)
+    botBarrierProbeOrigin = eventPlayer + 2 * Vector.UP
     botBarrierRecoilVector = botBarrierProbeOrigin - eventPlayer.botTarget.getEyePosition()
     botBarrierProbeEnd = botBarrierProbeOrigin - botBarrierRecoilVector * (1.5 / max(1.5, magnitude(botBarrierRecoilVector)))
     # The target LoS starts at a different height. Exclude map geometry on
