@@ -81,7 +81,7 @@ rule "INITIALIZE SURVIVOR TO BE RESCUED":
     for rescuePathMarkerIndex in range(0, 30, 3):
         #Path Markers
         createEffect(getAllPlayers().filter(lambda _: len(eventPlayer.rescuePathList) > evalOnce(rescuePathMarkerIndex)), Effect.RING, Color.VIOLET, eventPlayer.rescuePathList[evalOnce(rescuePathMarkerIndex)], 0.2)
-    eventPlayer.startFacing(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer.getEyePosition(), eventPlayer.rescueLeader.getEyePosition())), 80 if not eventPlayer.rescueLeader else verticalAngleOfDirection(directionTowards(eventPlayer.getEyePosition(), eventPlayer.rescueLeader.getEyePosition()))), 100)
+    eventPlayer.startFacing([directionTowards(eventPlayer.getEyePosition(), eventPlayer.rescueLeader.getEyePosition())].map(lambda facing: directionFromAngles(horizontalAngleOfDirection(facing), 80 if not eventPlayer.rescueLeader else verticalAngleOfDirection(facing)))[0], 100)
     # Prepend the leader as a fallback so one live filter selects the last nearby point.
     eventPlayer.startThrottleInDirection(
         directionTowards(eventPlayer, [eventPlayer.rescueLeader].concat(eventPlayer.rescuePathList.filter(lambda point: distance(eventPlayer, point) < 2)).last()),
