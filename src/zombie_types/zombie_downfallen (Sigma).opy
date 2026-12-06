@@ -24,7 +24,11 @@ rule "DOWNFALLEN (SIGMA) FIRES":
         loop()
 
 
-macro isDownfallenGrabInterrupted = eventPlayer.isDead() or eventPlayer.hasStatus(Status.HACKED) or eventPlayer.botIsCrowdControlled or eventPlayerHasHardCrowdControl
+macro isDownfallenGrabInterrupted = [
+    eventPlayer.isDead(), eventPlayer.hasStatus(Status.HACKED), eventPlayer.botIsCrowdControlled,
+    eventPlayer.hasStatus(Status.KNOCKED_DOWN), eventPlayer.hasStatus(Status.ASLEEP),
+    eventPlayer.hasStatus(Status.FROZEN), eventPlayer.hasStatus(Status.STUNNED),
+].any()
 
 
 rule "DOWNFALLEN GRABS PLAYER":
