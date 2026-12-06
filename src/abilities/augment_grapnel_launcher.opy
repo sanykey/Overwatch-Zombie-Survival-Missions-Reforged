@@ -10,7 +10,7 @@ def checkGrapnelCaster():
         eventPlayer.hasSpawned()
         and eventPlayer.isAlive()
         and not augmentMovementBlocked
-        and eventPlayer.getHero() == eventPlayer.augmentGrapnelState[0]
+        and eventPlayer.getHero() == eventPlayer.augmentGrapnelLaunchHero
     )
 
 
@@ -33,7 +33,8 @@ macro useGrapnelLauncherMacro():
     # Same white Grapple beam as the sentry turret. Its two endpoints reevaluate
     # body centers, retaining only this augment's player slots across the pull.
     createBeam(getAllPlayers(), Beam.GRAPPLE, augmentGrapnelCenter(eventPlayer), augmentGrapnelCenter(eventPlayer.augmentGrapnelTarget), Color.WHITE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
-    eventPlayer.augmentGrapnelState = [eventPlayer.getHero(), getLastCreatedEntity()]
+    eventPlayer.augmentGrapnelLaunchHero = eventPlayer.getHero()
+    eventPlayer.grapnelBeamEntity = getLastCreatedEntity()
     playEffect(getAllPlayers(), DynamicEffect.DEBUFF_IMPACT_SOUND, null, eventPlayer, 25)
     # Keep world/player collisions and attack inputs intact. Only an active pull
     # updates movement; every exit reaches cleanup, even after releasing the chord.
@@ -90,7 +91,7 @@ macro useGrapnelLauncherMacro():
         wait(0.05, Wait.IGNORE_CONDITION)
     grapnelExitUpSpeed = 0
     grapnelCleanup:
-    destroyEffect(eventPlayer.augmentGrapnelState[1])
+    destroyEffect(eventPlayer.grapnelBeamEntity)
     # Like Dash, subtract all current velocity to reach the desired velocity in one impulse.
     # Preserve movement after a hero swap, native crowd control, or attachment.
     checkGrapnelCaster()
@@ -98,7 +99,8 @@ macro useGrapnelLauncherMacro():
         augmentGrapnelVelocityDelta = vect(0, grapnelExitUpSpeed, 0) - eventPlayer.getVelocity()
         eventPlayer.applyImpulse(augmentGrapnelVelocityDelta, magnitude(augmentGrapnelVelocityDelta), Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
     eventPlayer.augmentGrapnelTarget = null
-    eventPlayer.augmentGrapnelState = null
+    eventPlayer.augmentGrapnelLaunchHero = null
+    eventPlayer.grapnelBeamEntity = null
 
 
 rule "GRAPNEL LAUNCHER DISCONNECT CLEANUP":
@@ -106,7 +108,7 @@ rule "GRAPNEL LAUNCHER DISCONNECT CLEANUP":
     @Team 1
 
     # Event eligibility stays synchronous; WORKSHOP_NATIVE_UI_CORRUPTION.md.
-    if (eventPlayer.augmentId == Augment.GRAPNEL_LAUNCHER) and (eventPlayer.augmentGrapnelState):
+    if (eventPlayer.augmentId == Augment.GRAPNEL_LAUNCHER) and (eventPlayer.augmentGrapnelLaunchHero):
         # Follow the project's supplied playerLeft cleanup pattern: consume the
         # departing player's effect ID synchronously in the departure event.
-        destroyEffect(eventPlayer.augmentGrapnelState[1])
+        destroyEffect(eventPlayer.grapnelBeamEntity)

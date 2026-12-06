@@ -352,11 +352,10 @@ playervar augmentState2
 # Dash's current charges; refilled by the recharge rule, spent only in the dash
 # action. Reset to full on augment initialization (each non-hero-switch spawn).
 #!define augmentDashCharges augmentState2
-# Grapnel Launcher alone owns a locked target (zombie or ally) and [launch
-# hero, beam entity ID] across its pull waits. The live beam reads the target
-# until it is destroyed; cleanup then clears both slots.
+# Grapnel Launcher owns the target and launch hero across waits. The beam reads
+# the target live until cleanup destroys the beam and clears these slots.
 #!define augmentGrapnelTarget augmentState1
-#!define augmentGrapnelState augmentState2
+#!define augmentGrapnelLaunchHero augmentState2
 
 playervar augmentState3
 # Team 2 Wrestler: throw damage credit retained across the 0.75s wait.
@@ -882,3 +881,5 @@ playervar isActiveMiniboss  # Set with miniBossList; cleared when that actor lea
 playervar barrierPushThrottle  # Contact-loop scratch. Written and consumed before any wait.
 
 playervar isBarricadeAiming  # Laser Barricade placement owns the aim latch through release, death or cancellation.
+
+playervar grapnelBeamEntity  # Grapnel beam remains owned by the player until cleanup.
