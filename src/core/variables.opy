@@ -47,7 +47,7 @@ globalvar tmp1  # Second synchronous scratch value, including bot teleport pivot
 globalvar tmp2  # Third synchronous scratch value, including barricade's current target, mutation color captured with evalOnce for the outline, and the on-hit enhancements' health gate; no live reads across waits/async work.
 globalvar tmp3  # Fourth synchronous scratch value, including barricade impulse vertical angle and the on-hit enhancements' victim; assigned and consumed within the same loop iteration, no reads across waits/async work.
 globalvar barrierPushDirectionsTmp  # Both reference directions for the current synchronous barricade contact pass.
-globalvar barrierPushThrottleTmp  # World-space throttle assigned and read within a moving contact's push branch.
+globalvar hasSupplyDropLanding  # Mirrors the landing position sentinel. Both writes precede waits.
 # Synchronous inputs to selectBotTarget(). An empty candidate list requests fresh checks.
 #!define botTargetProbeCandidates tmp2
 #!define botTargetProbeVisible tmp3
@@ -876,3 +876,5 @@ playervar isMissionBoss  # Set and cleared with the Bosses/Egg actor at index ze
 playervar isActiveMiniboss  # Set with miniBossList; cleared when that actor leaves the list.
 
 #!include "immutable_variables.opy"
+
+playervar barrierPushThrottle  # Contact-loop scratch. Written and consumed before any wait.

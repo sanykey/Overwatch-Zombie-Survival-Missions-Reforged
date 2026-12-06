@@ -125,11 +125,12 @@ macro pushLaserBarricadeContacts():
                 1 if distance(barrierCollisionTarget, barrierPushReferencePointList[1]) < distance(barrierCollisionTarget, barrierPushReferencePointList[0]) else 0
             ]), barrierImpulseVertical), 1, Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
         else:
-            barrierPushThrottleTmp = worldVector(barrierCollisionTarget.getThrottle(), barrierCollisionTarget, Transform.ROTATION)
+            # This barricade owner consumes the throttle snapshot before yielding.
+            eventPlayer.barrierPushThrottle = worldVector(barrierCollisionTarget.getThrottle(), barrierCollisionTarget, Transform.ROTATION)
             # Choose the side with the larger angle to the movement input. A tie keeps the last reference point.
             barrierCollisionTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(barrierPushDirectionsTmp[
-                0 if angleBetweenVectors(barrierPushThrottleTmp, barrierPushDirectionsTmp[0])
-                > angleBetweenVectors(barrierPushThrottleTmp, barrierPushDirectionsTmp[1]) else 1
+                0 if angleBetweenVectors(eventPlayer.barrierPushThrottle, barrierPushDirectionsTmp[0])
+                > angleBetweenVectors(eventPlayer.barrierPushThrottle, barrierPushDirectionsTmp[1]) else 1
             ]), barrierImpulseVertical), 10, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
 
 

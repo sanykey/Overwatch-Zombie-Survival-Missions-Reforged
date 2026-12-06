@@ -22,7 +22,8 @@ macro findSupplyDropLandingPosition():
             resolveSupplyDropAnchor()
             if distance(supplyDropClosestPlayer, supplyDropCandidatePosition) < 35:
                 supplyDropLandingPosition = raycastHitPosition(supplyDropCandidatePosition + 2 * Vector.UP, supplyDropCandidatePosition + vect(0, 0, 0), null, null, false)
-                if supplyDropLandingPosition != null:
+                hasSupplyDropLanding = supplyDropLandingPosition != null
+                if hasSupplyDropLanding:
                     break
         del supplyDropSearchCandidates[0]
         waitQuarterSecond()
@@ -41,14 +42,16 @@ rule "GENERATE SUPPLY DROPS":
     waitUntil(not isGameplayActive, 30)
     if not isGameplayActive:
         return
+    # Publish both parts of the landing snapshot before the next wait.
     supplyDropLandingPosition = null
+    hasSupplyDropLanding = false
     supplyDropPosition = null
     isSupplyDropOpen = false
     # The full generation delay is 120-150 seconds.
     waitUntil(not isGameplayActive, random.uniform(1.5, 2) * 60)
     if isGameplayActive and playerTargetList:
         findSupplyDropLandingPosition()
-    if supplyDropLandingPosition == null:
+    if not hasSupplyDropLanding:
         # Release the pending drop and let the next normal cycle try again.
         isSupplyDropOpen = true
         if ruleCondition:
@@ -72,31 +75,31 @@ rule "EFFECT/TEXT (GLOBAL)":
     @Condition isGameplayActive == true
     
     #Closed supply drop orb
-    createEffect(getAllPlayers().filter(lambda _: supplyDropLandingPosition != null and not isSupplyDropOpen), Effect.ORB, Color.AQUA, supplyDropPosition, 1, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+    createEffect(getAllPlayers().filter(lambda _: hasSupplyDropLanding and not isSupplyDropOpen), Effect.ORB, Color.AQUA, supplyDropPosition, 1, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Falling supply drop aura
-    createEffect(getAllPlayers().filter(lambda _: supplyDropLandingPosition != null and supplyDropPosition != null and distance(supplyDropLandingPosition, supplyDropPosition) > 1), Effect.BAD_AURA, Color.AQUA, supplyDropPosition, 1, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+    createEffect(getAllPlayers().filter(lambda _: hasSupplyDropLanding and supplyDropPosition != null and distance(supplyDropLandingPosition, supplyDropPosition) > 1), Effect.BAD_AURA, Color.AQUA, supplyDropPosition, 1, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Open supply drop sphere
-    createEffect(getAllPlayers().filter(lambda _: supplyDropLandingPosition != null and isSupplyDropOpen), Effect.SPHERE, Color.AQUA, supplyDropPosition, 0.5, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+    createEffect(getAllPlayers().filter(lambda _: hasSupplyDropLanding and isSupplyDropOpen), Effect.SPHERE, Color.AQUA, supplyDropPosition, 0.5, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Supply drop landing ring
-    createEffect(getAllPlayers().filter(lambda _: supplyDropLandingPosition != null), Effect.RING, Color.AQUA, supplyDropLandingPosition, 2, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+    createEffect(getAllPlayers().filter(lambda _: hasSupplyDropLanding), Effect.RING, Color.AQUA, supplyDropLandingPosition, 2, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     # Check the crate state before filtering viewers by range and aim.
     createInWorldText(
         getLivingPlayers(Team.1).filter(lambda player: (
             distance(player, supplyDropLandingPosition) <= 6
             and distance(supplyDropLandingPosition, player.getEyePosition() + player.getFacingDirection() * distance(player.getEyePosition(), supplyDropLandingPosition)) < 0.5
-        )) if supplyDropLandingPosition != null and distance(supplyDropLandingPosition, supplyDropPosition) < 1 and not isSupplyDropOpen else [],
+        )) if hasSupplyDropLanding and distance(supplyDropLandingPosition, supplyDropPosition) < 1 and not isSupplyDropOpen else [],
         "[{0}]".format(inputBindingString(Button.INTERACT)),
         supplyDropPosition + Vector.UP,
         2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.BLUE
     )
     #Supply drop landing icon
-    createIcon(getAllPlayers().filter(lambda player: supplyDropLandingPosition != null and distance(player, supplyDropPosition) > 5), supplyDropPosition + Vector.UP, Icon.PLUS, IconReeval.VISIBILITY_AND_POSITION, Color.AQUA)
+    createIcon(getAllPlayers().filter(lambda player: hasSupplyDropLanding and distance(player, supplyDropPosition) > 5), supplyDropPosition + Vector.UP, Icon.PLUS, IconReeval.VISIBILITY_AND_POSITION, Color.AQUA)
     #Supply drop distance
-    createInWorldText(getAllPlayers().filter(lambda player: supplyDropLandingPosition != null and distance(player, supplyDropPosition) > 5), "Supply Drop: {0}m".format(distance(localPlayer, supplyDropPosition)), supplyDropPosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.AQUA, SpecVisibility.NEVER)
+    createInWorldText(getAllPlayers().filter(lambda player: hasSupplyDropLanding and distance(player, supplyDropPosition) > 5), "Supply Drop: {0}m".format(distance(localPlayer, supplyDropPosition)), supplyDropPosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.AQUA, SpecVisibility.NEVER)
 
 
 macro canOpenSupplyDrop():
-    distance(supplyDropLandingPosition, eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * distance(eventPlayer.getEyePosition(), supplyDropLandingPosition)) < 0.5 and not isSupplyDropOpen and distance(eventPlayer, supplyDropLandingPosition) <= 6 and supplyDropLandingPosition != null and distance(supplyDropLandingPosition, supplyDropPosition) < 1
+    distance(supplyDropLandingPosition, eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * distance(eventPlayer.getEyePosition(), supplyDropLandingPosition)) < 0.5 and not isSupplyDropOpen and distance(eventPlayer, supplyDropLandingPosition) <= 6 and hasSupplyDropLanding and distance(supplyDropLandingPosition, supplyDropPosition) < 1
 
 
 macro openSupplyDrop():
