@@ -1,7 +1,6 @@
 #!mainFile "../../main.opy"
 subroutine useWrestlerGrabOrThrow
 
-subroutine playPowerUpBuffSound
 subroutine createTimedPowerUpHud
 
 subroutine powerUpUsage
@@ -153,12 +152,6 @@ def powerUpUsage():
     if DEBUG_ENABLE_INSPECTOR:
         logToInspector(f"[powerup] {eventPlayer} activated ID {eventPlayer.powerUpItemId}")
     eventPlayer.powerUpItemId = PowerUpItem.NONE
-
-
-def playPowerUpBuffSound():
-    @Name "playPowerUpBuffSound"
-
-    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 50)
 
 
 subroutine dropCarriedPowerUps

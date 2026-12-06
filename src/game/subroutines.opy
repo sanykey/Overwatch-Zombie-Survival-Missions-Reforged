@@ -5,6 +5,7 @@ subroutine pressPrimaryFire
 subroutine pressUltimate
 subroutine waitForUltimateEnd
 subroutine resolveBotTeleportPoint
+subroutine playPersonalBuffSound
 subroutine delayObjectiveZombieRespawns
 subroutine calculateBulkingHealthScale
 subroutine detachZombieAbilityTarget
@@ -1069,6 +1070,10 @@ def resolveBotTeleportPoint():
     # The caller consumes this index before any wait or nested call.
     #!define resolvedBotTeleportPointIndex tmp0
     resolvedBotTeleportPointIndex = botSpawnPointList.index(eventPlayer.botTeleportPosition)
+
+
+def playPersonalBuffSound():
+    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 50)
 
 
 def startForwardBotDash():

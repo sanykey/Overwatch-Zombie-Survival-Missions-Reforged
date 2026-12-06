@@ -11,7 +11,7 @@ def noCooldowns():
 
     # Consume the duration before any other call. A pickup refreshes the running timer.
     eventPlayer.noCooldownsEndTime = getTotalTimeElapsed() + noCooldownsDuration
-    playPowerUpBuffSound()
+    playPersonalBuffSound()
     playEffect(eventPlayer, DynamicEffect.GOOD_PICKUP_EFFECT, Color.RED, eventPlayer, 50)
 
 

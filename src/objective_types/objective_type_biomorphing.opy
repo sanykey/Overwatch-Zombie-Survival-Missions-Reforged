@@ -132,7 +132,7 @@ rule "BIOWASTE IS PICKED UP":
     del biomorphingResourceTextIdList[biowastePickupIndex]
     eventPlayer.biomorphingResourceAmount = BIOMORPHING_RESOURCE_AMOUNT
     smallMessage(eventPlayer, "  Go to the deposit area!")
-    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 50)
+    playPersonalBuffSound()
     playEffect(getAllPlayers(), DynamicEffect.GOOD_EXPLOSION, Color.WHITE, eventPlayer.getPosition(), 2)
 
 

@@ -3,7 +3,7 @@
 
 macro useUltimateChargerPowerUp():
     eventPlayer.powerUpUltimateEndsAt = getTotalTimeElapsed() + 20
-    playPowerUpBuffSound()
+    playPersonalBuffSound()
     startRule(ultimateCharger, StartRuleBehavior.NOOP)
 
 
