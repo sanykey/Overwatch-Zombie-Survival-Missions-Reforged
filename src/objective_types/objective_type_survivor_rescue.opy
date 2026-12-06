@@ -159,7 +159,7 @@ rule "CREATE PATH":
 
 rule "DELETE PATH":
     @Condition currentObjectiveType == ObjectiveType.SURVIVOR_RESCUE
-    @Condition (rescueSurvivor.rescuePathList.any(lambda point: magnitude((rescueSurvivor.getPosition() - point) * horizontalMaskConst) < 0.25 and abs(rescueSurvivor.getPosition().y - point.y) < 2)) == true
+    @Condition (rescueSurvivor.rescuePathList.any(lambda point: magnitude((rescueSurvivor - point) * horizontalMaskConst) < 0.25 and abs(__yComponentOf__(rescueSurvivor) - point.y) < 2)) == true
     
     # rescueReachedPathIndex: reached path index, consumed by the immediate path trim.
     #!define rescueReachedPathIndex tmp0
