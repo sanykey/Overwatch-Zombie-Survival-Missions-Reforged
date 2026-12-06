@@ -8,8 +8,8 @@
 
 #!define healthpacksCureNormally (difficultySetting < Difficulty.EXPERT or getMatchTime() > matchEndTime)
 
-# Shared Grapnel/Wrestler targeting geometry.
-#!define augmentGrapnelCenter(player) ((player.getPosition() + player.getEyePosition()) * 0.5)
+# Shared Grapnel/Wrestler targeting geometry. Vector addition uses the player's feet.
+#!define augmentGrapnelCenter(player) ((player + player.getEyePosition()) * 0.5)
 # Native offensive + defensive assist count for Vital Charge's earned-energy formula.
 #!define earnedAssists(player) (player.getStatistic(Stat.OFFENSIVE_ASSISTS) + player.getStatistic(Stat.DEFENSIVE_ASSISTS))
 
