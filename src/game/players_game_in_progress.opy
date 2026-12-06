@@ -3,7 +3,9 @@
 subroutine teleportToClosestPlayer
 subroutine teleportDownedPlayerToWalkable
 subroutine updateUsers
-subroutine saveAlivePlayerState
+subroutine savePlayerReconnectState
+# Synchronous status input, consumed by savePlayerReconnectState.
+#!define reconnectStatusToSave tmp1
 
 
 macro playerObjectiveEntityManagementMacro():
@@ -174,7 +176,8 @@ rule "REVIVE PLAYER OR ADVANCE DEATH TIMER":
     @Condition eventPlayer.isDummy() == false
     
     # Save row in ReconnectField order.
-    playerStatsList[eventPlayer.reconnectUserIndex] = [ReconnectStatus.DOWNED, eventPlayer.rescueTimeRemaining, eventPlayer.reviveTimeRemaining, eventPlayer.reviveDuration, eventPlayer.getPosition()]
+    reconnectStatusToSave = ReconnectStatus.DOWNED
+    savePlayerReconnectState()
     waitUntil(eventPlayer.isAlive() or (not eventPlayer.isReviving and hasNearbyReviver()), 0.5)
     if eventPlayer.isAlive():
         goto reviveCleanup
@@ -215,7 +218,8 @@ rule "REVIVE PLAYER OR ADVANCE DEATH TIMER":
             if eventPlayer.isAlive():
                 goto reviveCleanup
         # Save row in ReconnectField order.
-        playerStatsList[eventPlayer.reconnectUserIndex] = [ReconnectStatus.DEAD, eventPlayer.rescueTimeRemaining, eventPlayer.reviveTimeRemaining, eventPlayer.reviveDuration, offsetDownHundredConst]
+        reconnectStatusToSave = ReconnectStatus.DEAD
+        savePlayerReconnectState()
         bigMessage(getAllPlayers().exclude(eventPlayer), "{0} {1} died!".format(eventPlayer, heroIcon(eventPlayer.getHero())))
         if mustReviveTime == 60 and objectivesRemaining:
             bigMessage(getAllPlayers().exclude(eventPlayer), "Save {0} by finishing the objective!".format(eventPlayer))
@@ -234,7 +238,8 @@ rule "REVIVE PLAYER OR ADVANCE DEATH TIMER":
     eventPlayer.isReviving = false
     if eventPlayer.isAlive():
         eventPlayer.rescueTimeRemaining = mustReviveTime
-        saveAlivePlayerState()
+        reconnectStatusToSave = ReconnectStatus.ALIVE
+        savePlayerReconnectState()
 
 
 rule "PLAYER CLEARS DAMAGE OVER TIME":
@@ -395,11 +400,12 @@ def updateUsers():
         userNameList.append("{0}".format(eventPlayer))
         #Index of user in user array
         resolveReconnectUserIndex()
-        saveAlivePlayerState()
+        reconnectStatusToSave = ReconnectStatus.ALIVE
+        savePlayerReconnectState()
 
 
-def saveAlivePlayerState():
-    # Synchronous record write using the caller's eventPlayer and reconnectUserIndex; no scratch or waits.
-    # Callers keep their original lifecycle checks and timer/index initialization before this call.
-    # Save row in ReconnectField order.
-    playerStatsList[eventPlayer.reconnectUserIndex] = [ReconnectStatus.ALIVE, eventPlayer.rescueTimeRemaining, eventPlayer.reviveTimeRemaining, eventPlayer.reviveDuration, eventPlayer.getPosition()]
+def savePlayerReconnectState():
+    playerStatsList[eventPlayer.reconnectUserIndex] = [
+        reconnectStatusToSave, eventPlayer.rescueTimeRemaining, eventPlayer.reviveTimeRemaining,
+        eventPlayer.reviveDuration, offsetDownHundredConst if reconnectStatusToSave == ReconnectStatus.DEAD else eventPlayer.getPosition()
+    ]
