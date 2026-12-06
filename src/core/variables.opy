@@ -253,7 +253,7 @@ globalvar isSmolderEventActive   # Global Winston/Smolder phase affecting spawns
 
 # Bosses objective: hero rotation.
 globalvar bossesAvailableHeroList  # Bosses-only hero rotation; retained between Bosses objectives until the pool is exhausted.
-globalvar bossesExcludedHeroList   # Hero types excluded from the Bosses objective hero pool when enough alternatives exist.
+globalvar objectivesRemaining = -1  # Position queue length minus the extraction entry; refreshed with its head.
 
 # Player variables
 

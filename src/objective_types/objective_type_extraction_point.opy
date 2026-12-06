@@ -14,7 +14,7 @@ rule "PLAYERS IN EXTRACTION POINT CONTROL":
     @Condition isGameplayActive == true
     @Condition eventPlayer.hasSpawned() == true
     @Condition currentObjectiveType == ObjectiveType.SHOWDOWN
-    @Condition len(objectivePositionList) == 1
+    @Condition not objectivesRemaining
     @Condition currentObjectivePosition.y - eventPlayer.getEyePosition().y < 2
     @Condition magnitude((currentObjectivePosition - eventPlayer.getPosition()) * horizontalMaskConst) < objectiveRad
     
@@ -33,7 +33,7 @@ rule "EXTRACTION ZONE INFECTION INCREASE":
     @Team 1
     @Condition isGameplayActive == true
     @Condition eventPlayer.isAlive() == true
-    @Condition len(objectivePositionList) == 1
+    @Condition not objectivesRemaining
     @Condition extractionZoneRad < 200
     @Condition distance(currentObjectivePosition, eventPlayer) > extractionZoneRad
     @Condition eventPlayer in objectivePlayerList == false
@@ -77,7 +77,7 @@ macro hasExtractionSurvivors():
 rule "WIN/LOSS CONDITIONS":
     @Condition isObjectiveComplete == false
     @Condition isGameplayActive == true
-    @Condition (len(objectivePositionList) == 1 and (len(objectivePlayerList) == (len(getPlayers(Team.1).filter(lambda player: player.hasSpawned() and player.rescueTimeRemaining > 0 and not player.isAfk)))) or (not playerTargetList or extractionZoneRad <= 0)) == true
+    @Condition (not objectivesRemaining and (len(objectivePlayerList) == (len(getPlayers(Team.1).filter(lambda player: player.hasSpawned() and player.rescueTimeRemaining > 0 and not player.isAfk)))) or (not playerTargetList or extractionZoneRad <= 0)) == true
     # Give the opening revive sweep time to restore targets after a team wipe.
     @Condition (getTotalTimeElapsed() >= matchStartReviveEndsAt or hasExtractionSurvivors()) == true
     

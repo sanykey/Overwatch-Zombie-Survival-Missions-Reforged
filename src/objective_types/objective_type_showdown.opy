@@ -4,7 +4,7 @@
 rule "PLAYERS ON OBJECTIVE CONTROL":
     @Event eachPlayer
     @Condition currentObjectiveType == ObjectiveType.SHOWDOWN
-    @Condition len(objectivePositionList) > 1
+    @Condition objectivesRemaining > 0
     @Condition eventPlayer.invisibilityCount != true
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.hasSpawned() == true
@@ -28,7 +28,7 @@ rule "PLAYERS ON OBJECTIVE CONTROL":
 
 rule "INCREASE OBJECTIVE CAPTURE PERCENTAGE":
     @Condition currentObjectiveType == ObjectiveType.SHOWDOWN
-    @Condition len(objectivePositionList) > 1
+    @Condition objectivesRemaining > 0
     @Condition objectivePlayerList != []
     @Condition isObjectiveComplete == false
     
@@ -58,7 +58,7 @@ rule "INCREASE OBJECTIVE CAPTURE PERCENTAGE":
 
 rule "DECREASES CAPTURE PERCENTAGE":
     @Condition currentObjectiveType == ObjectiveType.SHOWDOWN
-    @Condition len(objectivePositionList) > 1
+    @Condition objectivesRemaining > 0
     @Condition showdownContestingZombieList != []
     @Condition isObjectiveComplete == false
     @Condition showdownCapturePercent > showdownNextCheckpoint - 25
@@ -66,7 +66,7 @@ rule "DECREASES CAPTURE PERCENTAGE":
     wait(1, Wait.RESTART_WHEN_TRUE)
     if currentObjectiveType != ObjectiveType.SHOWDOWN:
         return
-    if len(objectivePositionList) <= 1:
+    if objectivesRemaining <= 0:
         return
     showdownCapturePercent -= min(3, len(showdownContestingZombieList)) if difficultySetting == Difficulty.NORMAL else len(showdownContestingZombieList) + difficultySetting * 0.75
     playEffect(getPlayers(Team.1), DynamicEffect.DEBUFF_IMPACT_SOUND, null, currentObjectivePosition, (0.05 * showdownCapturePercent) ** 2)
@@ -74,7 +74,7 @@ rule "DECREASES CAPTURE PERCENTAGE":
     waitHalfSecond()
     if currentObjectiveType != ObjectiveType.SHOWDOWN:
         return
-    if len(objectivePositionList) <= 1:
+    if objectivesRemaining <= 0:
         return
     objectiveColor = Color.ORANGE
     if ruleCondition:

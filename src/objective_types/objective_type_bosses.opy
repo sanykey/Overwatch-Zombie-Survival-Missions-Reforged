@@ -53,6 +53,9 @@ rule "BOT BECOMES BOSS":
             bossesAvailableHeroList = botHeroList
         else:
             bossesAvailableHeroList = botHeroList.filter(lambda _, i: botSpawnRateList[i] > 0)
+        # Only needed on a synchronous refresh of the eligible hero pool.
+        #!define bossesExcludedHeroList tmp0
+        bossesExcludedHeroList = numbersList.slice(NL_BOSS_EXCLUDED_HERO_OFFSET, NL_BOSS_EXCLUDED_HERO_LEN).map(lambda index: botHeroList[index])
         if len(bossesAvailableHeroList) > len(bossesExcludedHeroList):
             bossesAvailableHeroList.remove(bossesExcludedHeroList)
     eventPlayer.disableNameplatesFor(getAllPlayers())

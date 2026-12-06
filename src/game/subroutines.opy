@@ -384,7 +384,7 @@ macro globalObjectiveEntityManagementMacro():
     #Capture Point/Extraction Point
     if objectiveValue == ObjectiveType.SHOWDOWN:
         #Extraction Point
-        if len(objectivePositionList) == 1:
+        if not objectivesRemaining:
             #Extraction distance
             createInWorldText(getAllPlayers().exclude(objectivePlayerList), "Distance: {0}m".format(magnitude((currentObjectivePosition - localPlayer.getPosition()) * (horizontalMaskConst if currentObjectivePosition.y - localPlayer.getEyePosition().y < 2 else vect(1, 1, 1)))), currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_AND_STRING, Color.SKY_BLUE, SpecVisibility.NEVER)
             objectiveEntityIdList.append(getLastCreatedText())
@@ -426,7 +426,7 @@ macro globalObjectiveEntityManagementMacro():
             createInWorldText(objectivePlayerList, "CAPTURE PERCENTAGE: {0}%".format(floor(showdownCapturePercent)), currentObjectivePosition + Vector.UP, 2, Clip.NONE, WorldTextReeval.VISIBILITY_STRING_AND_COLOR, objectiveColor)
             objectiveEntityIdList.append(getLastCreatedText())
             #Capture percentage hud text
-            hudText(getAllPlayers(), "Capture Percentage: {0}%".format(floor(showdownCapturePercent)), "Objectives remaining: {0}".format(len(objectivePositionList) - 1), "{0} {2}".format("Allies: {0}".format(len(objectivePlayerList)) if objectivePlayerList else [], null, "Foes: {0}".format(len(showdownContestingZombieList)) if showdownContestingZombieList else []), HudPosition.TOP, 1, objectiveColor, objectiveColor, objectiveColor, HudReeval.VISIBILITY_STRING_AND_COLOR)
+            hudText(getAllPlayers(), "Capture Percentage: {0}%".format(floor(showdownCapturePercent)), "Objectives remaining: {0}".format(objectivesRemaining), "{0} {2}".format("Allies: {0}".format(len(objectivePlayerList)) if objectivePlayerList else [], null, "Foes: {0}".format(len(showdownContestingZombieList)) if showdownContestingZombieList else []), HudPosition.TOP, 1, objectiveColor, objectiveColor, objectiveColor, HudReeval.VISIBILITY_STRING_AND_COLOR)
             objectiveEntityIdList.append(getLastCreatedText())
     #Bosses
     elif objectiveValue == ObjectiveType.BOSSES:
@@ -434,7 +434,7 @@ macro globalObjectiveEntityManagementMacro():
         progressBarHud(getAllPlayers().filter(lambda _: not isObjectiveComplete and entityExists(bossesStateList[0])), bossesStateList[0].getNormalizedHealth() * 100, "Boss Health {0}".format(heroIcon(bossesStateList[0].getHero())), HudPosition.TOP, 2, Color.RED, Color.RED)
         objectiveEntityIdList.append(getLastCreatedText())
         #Objectives remaining hud text
-        hudSubheader(getAllPlayers(), "Objectives Remaining: {0}".format(len(objectivePositionList) - 1) if objectiveTypeSetting != ObjectiveType.BIOMORPHING else "Giant Zombies Remaining: {0}".format(len(objectivePositionList) - 1), HudPosition.TOP, 1, Color.RED, HudReeval.VISIBILITY)
+        hudSubheader(getAllPlayers(), "Objectives Remaining: {0}".format(objectivesRemaining) if objectiveTypeSetting != ObjectiveType.BIOMORPHING else "Giant Zombies Remaining: {0}".format(objectivesRemaining), HudPosition.TOP, 1, Color.RED, HudReeval.VISIBILITY)
         objectiveEntityIdList.append(getLastCreatedText())
         #Boss icon
         createIcon(getAllPlayers().filter(lambda _: not isObjectiveComplete), bossesStateList[0].getEyePosition() + Vector.UP if bossesStateList else currentObjectivePosition, Icon.SKULL, IconReeval.VISIBILITY_AND_POSITION, Color.RED)
@@ -445,7 +445,7 @@ macro globalObjectiveEntityManagementMacro():
     #Biomoprhing
     elif objectiveValue == ObjectiveType.BIOMORPHING:
         #Global progress bar
-        hudText(getAllPlayers(), "{0} | {1}%".format(biomorphingGoalText, floor(biomorphingCapturePercent)), "Objectives remaining: {0}".format(len(objectivePositionList) - 1), null, HudPosition.TOP, 1, biomorphingGoalColor, objectiveColor, null, HudReeval.VISIBILITY_STRING_AND_COLOR)
+        hudText(getAllPlayers(), "{0} | {1}%".format(biomorphingGoalText, floor(biomorphingCapturePercent)), "Objectives remaining: {0}".format(objectivesRemaining), null, HudPosition.TOP, 1, biomorphingGoalColor, objectiveColor, null, HudReeval.VISIBILITY_STRING_AND_COLOR)
         objectiveEntityIdList.append(getLastCreatedText())
         #Collection type text
         hudSubheader(localPlayer.filter(lambda _: localPlayer.biomorphingResourceAmount > 0), "Turn in your health at the deposit area" if biomorphingGoalQueueList[0] == 3 else "You have a zombie {0}".format(biomorphingResourceNameList[localPlayer.biomorphingResourceType]), HudPosition.TOP, 2, biomorphingResourceColorList[localPlayer.biomorphingResourceType], HudReeval.VISIBILITY_STRING_AND_COLOR)
@@ -471,7 +471,7 @@ macro globalObjectiveEntityManagementMacro():
         createEffect(getAllPlayers(), Effect.LIGHT_SHAFT, Color.VIOLET, currentObjectivePosition + -2 * Vector.UP, 5, EffectReeval.VISIBILITY)
         objectiveEntityIdList.append(getLastCreatedEntity())
         #Objectives remaining text
-        hudSubheader(getPlayers(Team.1), "Objectives Remaining: {0}".format(len(objectivePositionList) - 1), HudPosition.TOP, 1, Color.VIOLET, HudReeval.VISIBILITY)
+        hudSubheader(getPlayers(Team.1), "Objectives Remaining: {0}".format(objectivesRemaining), HudPosition.TOP, 1, Color.VIOLET, HudReeval.VISIBILITY)
         objectiveEntityIdList.append(getLastCreatedText())
         #Objective icon
         createIcon(getAllPlayers().filter(lambda player: distance(player, rescueSurvivor[0]) < objectiveRad and distance(player, currentObjectivePosition) > 5), currentObjectivePosition + Vector.UP, Icon.ARROW_DOWN, IconReeval.VISIBILITY_AND_POSITION, Color.VIOLET)
@@ -523,7 +523,7 @@ macro globalObjectiveEntityManagementMacro():
     #Satellite Uplink
     elif objectiveValue == ObjectiveType.SATELLITE_UPLINK:
         #Capture percentage hud text
-        hudText(getAllPlayers(), "{0}% | {1}% | {2}%".format(floor(satelliteTerminalProgressList[0]), floor(satelliteTerminalProgressList[1]), floor(satelliteTerminalProgressList[2])), "Objectives remaining: {0}".format(len(objectivePositionList) - 1), [], HudPosition.TOP, 1, objectiveColor, objectiveColor, objectiveColor, HudReeval.VISIBILITY_AND_STRING)
+        hudText(getAllPlayers(), "{0}% | {1}% | {2}%".format(floor(satelliteTerminalProgressList[0]), floor(satelliteTerminalProgressList[1]), floor(satelliteTerminalProgressList[2])), "Objectives remaining: {0}".format(objectivesRemaining), [], HudPosition.TOP, 1, objectiveColor, objectiveColor, objectiveColor, HudReeval.VISIBILITY_AND_STRING)
         objectiveEntityIdList.append(getLastCreatedText())
         #Fixing terminal light shaft
         createEffect(objectivePlayerList, Effect.LIGHT_SHAFT, objectiveColor, sorted(satelliteTerminalPositionList, lambda x: distance(localPlayer, x))[0] + -2 * Vector.UP, objectiveRad, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
@@ -552,7 +552,7 @@ macro globalObjectiveEntityManagementMacro():
 def createRemainingObjectivesHud():
     # Synchronous only: register this HUD's ID immediately, without waits or other text creation.
     # Reevaluate visibility only; the initial scratch color must never become a live HUD dependency.
-    hudSubheader(getAllPlayers(), "Objectives Remaining: {0}".format(len(objectivePositionList) - 1), HudPosition.TOP, 1, remainingObjectivesHudColor, HudReeval.VISIBILITY)
+    hudSubheader(getAllPlayers(), "Objectives Remaining: {0}".format(objectivesRemaining), HudPosition.TOP, 1, remainingObjectivesHudColor, HudReeval.VISIBILITY)
     objectiveEntityIdList.append(getLastCreatedText())
 
 
@@ -672,7 +672,7 @@ def objectivesManagement():
         bossStateList = []
         satelliteLaserTarget = null
     waitQuarterSecond()
-    if len(objectivePositionList) == 1:
+    if not objectivesRemaining:
         objectivePlayerList = []
         objectiveDescription = "Proceed to the extraction point"
         #Shrink extraction zone radius down to size of extraction point
@@ -954,6 +954,7 @@ def refreshCurrentObjectivePosition():
     @Name "refreshCurrentObjectivePosition"
 
     currentObjectivePosition = objectivePositionList[0]
+    objectivesRemaining = len(objectivePositionList) - 1
 
 
 def refreshCurrentObjectiveType():

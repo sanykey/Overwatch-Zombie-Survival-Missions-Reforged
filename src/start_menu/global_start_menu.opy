@@ -266,7 +266,6 @@ def setZombieMode():
     # Keep the zombie prefix aligned with spawn weights and difficulty tables.
     botHeroList = heroCatalogConst.slice(0, ZOMBIE_SPAWN_HERO_COUNT)
     #Zombie types without a boss variation
-    bossesExcludedHeroList = numbersList.slice(NL_BOSS_EXCLUDED_HERO_OFFSET, NL_BOSS_EXCLUDED_HERO_LEN).map(lambda index: botHeroList[index])
     botSpawnRateList = numbersList.slice(NL_SPAWN_MODE_OFFSETS[zombieSetting], ZOMBIE_SPAWN_HERO_COUNT)
 
 
@@ -380,7 +379,7 @@ def setObjectiveType():
                 # Preserve both removals and refresh the head after each one.
                 #!define missionRollbackIndex tmp0
                 for missionRollbackIndex in range(2):
-                    del objectivePositionList[len(objectivePositionList) - 1]
+                    del objectivePositionList[objectivesRemaining]
                     refreshCurrentObjectivePosition()
                 missionPlacementAttemptCount = 0
     #Last objective must be extraction objective

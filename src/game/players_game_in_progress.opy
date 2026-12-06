@@ -186,7 +186,7 @@ rule "REVIVE PLAYER OR ADVANCE DEATH TIMER":
             eventPlayer.rescueTimeRemaining += 0.5
     else:
         eventPlayer.isReviving = false
-        if len(objectivePositionList) == 1:
+        if not objectivesRemaining:
             # Positive inside the dome, negative outside. Consume before the next call.
             #!define downedDomeGap tmp0
             downedDomeGap = extractionZoneRad - distance(eventPlayer, currentObjectivePosition)
@@ -217,7 +217,7 @@ rule "REVIVE PLAYER OR ADVANCE DEATH TIMER":
         # Save row in ReconnectField order.
         playerStatsList[eventPlayer.reconnectUserIndex] = [ReconnectStatus.DEAD, eventPlayer.rescueTimeRemaining, eventPlayer.reviveTimeRemaining, eventPlayer.reviveDuration, offsetDownHundredConst]
         bigMessage(getAllPlayers().exclude(eventPlayer), "{0} {1} died!".format(eventPlayer, heroIcon(eventPlayer.getHero())))
-        if mustReviveTime == 60 and len(objectivePositionList) != 1:
+        if mustReviveTime == 60 and objectivesRemaining:
             bigMessage(getAllPlayers().exclude(eventPlayer), "Save {0} by finishing the objective!".format(eventPlayer))
         mustReviveTime -= 0 if mustReviveTime <= 30 else 10
         eventPlayer.teleport(offsetDownHundredConst)
@@ -338,7 +338,7 @@ rule "OBJECTIVE CHANGES AND PLAYER ENTITIES UPDATE":
     @Event eachPlayer
     @Condition isGameplayActive == true
     @Condition eventPlayer.hasSpawned() == true
-    @Condition (eventPlayer.objectiveTypeSnapshot != objectiveValue or len(objectivePositionList) == 1) == true
+    @Condition (eventPlayer.objectiveTypeSnapshot != objectiveValue or not objectivesRemaining) == true
     
     playerObjectiveEntityManagementMacro()
 
