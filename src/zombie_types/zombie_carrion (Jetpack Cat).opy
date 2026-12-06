@@ -9,13 +9,13 @@ rule "CARRION (JETPACK CAT) ABILITIES":
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 15 * eventPlayer.sizeScale
 
     # ZSMM-remixed's one-shot sequence; rearm only after the range conditions become false.
-    eventPlayer.forceButtonPress(Button.ABILITY_1)
+    pressAbility1()
     if random.randint(1, 10) > 6:
         eventPlayer.setUltCharge(100)
         wait(0.5)
-        eventPlayer.forceButtonPress(Button.ULTIMATE)
+        pressUltimate()
         wait(1)
-        eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+        pressPrimaryFire()
     eventPlayer.startForcingButton(Button.SECONDARY_FIRE)
     wait(2)
     eventPlayer.stopForcingButton(Button.SECONDARY_FIRE)

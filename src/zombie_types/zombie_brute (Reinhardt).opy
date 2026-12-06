@@ -32,7 +32,7 @@ rule "BRUTE FIRE STRIKE (BOSS)":
 
     wait(0.25, Wait.ABORT_WHEN_FALSE)
     eventPlayer.setAbilityCharge(Button.ABILITY_2, 2)
-    eventPlayer.forceButtonPress(Button.ABILITY_2)
+    pressAbility2()
     waitUntil(not eventPlayer.isUsingAbility2(), 3)
     wait(1)
     if ruleCondition:

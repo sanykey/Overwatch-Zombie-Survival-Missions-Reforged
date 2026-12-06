@@ -66,7 +66,7 @@ rule "NANOMANCER TRANSFORMS":
         eventPlayer.setProjectileSpeed(100)
         eventPlayer.setMeleeEnabled(false)
     eventPlayer.setAbilityCooldown(Button.ABILITY_1, 0)
-    eventPlayer.forceButtonPress(Button.ABILITY_1)
+    pressAbility1()
     waitUntil(eventPlayer.isUsingAbility1() or eventPlayer.isDead(), 0.25)
     if eventPlayer.isUsingAbility1():
         waitUntil(not eventPlayer.isUsingAbility1() or eventPlayer.isDead(), Math.INFINITY)
@@ -91,7 +91,7 @@ rule "NANOMANCER PUNCHES IN NEMESIS FORM":
     @Condition eventPlayer.isUsingAbility1() == true
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 8 * eventPlayer.sizeScale
 
-    eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+    pressPrimaryFire()
     wait(0.6)
     if ruleCondition:
         loop()

@@ -1,4 +1,10 @@
 #!mainFile "../../main.opy"
+subroutine pressAbility1
+subroutine pressAbility2
+subroutine pressPrimaryFire
+subroutine pressUltimate
+subroutine waitForUltimateEnd
+subroutine resolveBotTeleportPoint
 subroutine delayObjectiveZombieRespawns
 subroutine calculateBulkingHealthScale
 subroutine detachZombieAbilityTarget
@@ -848,7 +854,7 @@ def abilityPlacement():
     wait(0.5)
     if eventPlayer.botIsCrowdControlled == true:
         return
-    eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+    pressPrimaryFire()
     eventPlayer.setStatusEffect(null, Status.ROOTED, 1.6)
     waitUntil(eventPlayer.getAbilityCooldown(Button.ABILITY_2) == true, 1)
     if eventPlayer.getAbilityCooldown(Button.ABILITY_2) == true:
@@ -900,7 +906,7 @@ def illariUlt():
     eventPlayer.setAbilityCooldown(Button.ABILITY_1, 10)
     eventPlayer.setUltCharge(100)
     wait(1)
-    eventPlayer.forceButtonPress(Button.ULTIMATE)
+    pressUltimate()
     eventPlayer.movementSpeedScale /= 3
     applyScaledMoveSpeed()
     wait(1.5)
@@ -908,7 +914,7 @@ def illariUlt():
         return
     if eventPlayer == eventPlayer.hasStatus(Status.HACKED):
         goto lbl_0
-    eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+    pressPrimaryFire()
     lbl_0:
     waitUntil(eventPlayer.isUsingUltimate(), false)
     eventPlayer.movementSpeedScale *= 3
@@ -1014,7 +1020,7 @@ def useChargedUltimate():
     @Name "useChargedUltimate"
 
     eventPlayer.setUltCharge(100)
-    eventPlayer.forceButtonPress(Button.ULTIMATE)
+    pressUltimate()
 
 
 def delayObjectiveZombieRespawns():
@@ -1030,3 +1036,29 @@ def enableBotWallCollision():
 def disableBotWallCollision():
     eventPlayer.disableEnvironmentCollision(false)
     eventPlayer.botIsWallCollisionEnabled = false
+
+
+def pressAbility1():
+    eventPlayer.forceButtonPress(Button.ABILITY_1)
+
+
+def pressAbility2():
+    eventPlayer.forceButtonPress(Button.ABILITY_2)
+
+
+def pressPrimaryFire():
+    eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+
+
+def pressUltimate():
+    eventPlayer.forceButtonPress(Button.ULTIMATE)
+
+
+def waitForUltimateEnd():
+    waitUntil(not eventPlayer.isUsingUltimate(), Math.INFINITY)
+
+
+def resolveBotTeleportPoint():
+    # The caller consumes this index before any wait or nested call.
+    #!define resolvedBotTeleportPointIndex tmp0
+    resolvedBotTeleportPointIndex = botSpawnPointList.index(eventPlayer.botTeleportPosition)

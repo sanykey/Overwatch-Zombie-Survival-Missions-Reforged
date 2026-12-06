@@ -12,7 +12,7 @@ rule "TUNNELER (SYMMETRA) BUILDS PORTAL":
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 30 * eventPlayer.sizeScale
     @Condition eventPlayer.botTarget.isOnGround() == true
 
-    eventPlayer.forceButtonPress(Button.ABILITY_2)
+    pressAbility2()
     abilityPlacement()
     wait(7)
 

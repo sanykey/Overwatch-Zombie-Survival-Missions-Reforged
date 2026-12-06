@@ -18,16 +18,16 @@ rule "REIGNITED (ANRAN) ABILITIES":
     eventPlayer.startForcingButton(Button.CROUCH)
     wait(0.5)
     eventPlayer.stopForcingButton(Button.CROUCH)
-    waitUntil(not eventPlayer.isUsingUltimate(), Math.INFINITY)
+    waitForUltimateEnd()
     if not eventPlayer.botIsCrowdControlled:
-        eventPlayer.forceButtonPress(Button.ABILITY_1)
+        pressAbility1()
         eventPlayer.stopThrottleInDirection()
         eventPlayer.applyImpulse(Vector.UP, 10, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
         wait(0.5)
         eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 10000)
         eventPlayer.cancelPrimaryAction()
         if not eventPlayer.botIsCrowdControlled and eventPlayer.botTarget != null:
-            eventPlayer.forceButtonPress(Button.ABILITY_1)
+            pressAbility1()
             # The impulse consumes this direction before any movement call or wait.
             #!define reignitedImpulseDirection tmp0
             reignitedImpulseDirection = directionTowards(eventPlayer, eventPlayer.botTarget)
@@ -35,7 +35,7 @@ rule "REIGNITED (ANRAN) ABILITIES":
             eventPlayer.botIsThrottleOverridden = false
             eventPlayer.botIsFacingOverridden = true
             startRule(restoreDefaultFacingMovement, StartRuleBehavior.NOOP)
-            eventPlayer.forceButtonPress(Button.ABILITY_1)
+            pressAbility1()
     #wait(0.5)
     waitUntil(eventPlayer.isOnGround(), 1)
     eventPlayer.cancelPrimaryAction()
@@ -75,7 +75,7 @@ rule "REIGNITED USES ULTIMATE NEAR PLAYER":
         )
     wait(0.25)
     eventPlayer.botReigniteSpawnPoints = []
-    waitUntil(not eventPlayer.isUsingUltimate(), Math.INFINITY)
+    waitForUltimateEnd()
     eventPlayer.addHealthPool(Health.ARMOR, 100, false, false)
 
 

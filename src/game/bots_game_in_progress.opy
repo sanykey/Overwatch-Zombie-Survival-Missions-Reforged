@@ -151,7 +151,7 @@ rule "BOT DIES":
         useChargedUltimate()
         eventPlayer.botIsReigniteAttackUsed = 0
         wait(random.randint(1, 4))
-        eventPlayer.forceButtonPress(Button.ULTIMATE)
+        pressUltimate()
         return
     if eventPlayer in showdownContestingZombieList:
         if random.randint(150, eventPlayer.botBaseHealth) > 175 or difficultySetting <= Difficulty.EXPERT:
@@ -421,11 +421,11 @@ rule "BOTS MELEE":
             eventPlayer.setUltCharge(100)
             wait()
             eventPlayer.clearStatusEffect(Status.HACKED)
-            eventPlayer.forceButtonPress(Button.ULTIMATE)
+            pressUltimate()
             wait(0.8)
             if eventPlayer.botIsCrowdControlled or eventPlayer.hasStatus(Status.HACKED):
                 break
-            waitUntil(not eventPlayer.isUsingUltimate(), Math.INFINITY)
+            waitForUltimateEnd()
         eventPlayer.botIsFacingOverridden = false
         restoreDefaultFacingMovement()
         stopChasing(eventPlayer.botEnsnarerMeleeAngle)
@@ -490,7 +490,7 @@ def enterExitTeleport():
         if eventPlayer.botTarget == null:
             # Use the same synchronous lookup for the cache hit and its waypoint.
             #!define teleportExitSpawnIndex tmp0
-            teleportExitSpawnIndex = botSpawnPointList.index(eventPlayer.botTeleportPosition)
+            resolveBotTeleportPoint()
             eventPlayer.startThrottleInDirection(
                 directionTowards(eventPlayer, botSpawnWaypointList[teleportExitSpawnIndex]) if teleportExitSpawnIndex != -1 else directionFromAngles(random.randint(-90, 90) + horizontalAngleOfDirection(directionTowards(eventPlayer, sorted(getLivingPlayers(Team.1).filter(lambda player: player.hasSpawned()), lambda x: distance(eventPlayer, x))[0])), 0),
                 eventPlayer.botThrottleSpeed, Relativity.TO_WORLD, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE
@@ -534,7 +534,7 @@ def teleportBots():
                 ))
                 if teleportCandidateSpawnPointList != []:
                     eventPlayer.botTeleportPosition = random.choice(teleportCandidateSpawnPointList)
-                    botSpawnCacheIndex = botSpawnPointList.index(eventPlayer.botTeleportPosition)
+                    resolveBotTeleportPoint()
                     botSpawnPointLoadUntilList[botSpawnCacheIndex] = max(botSpawnPointLoadUntilList[botSpawnCacheIndex], botSpawnCacheSecond) + BOT_SPAWN_POINT_USE_PENALTY
                     if DEBUG_BOT_AI_LOGS_ACTIVE:
                         debugBotTeleportCacheHits++
@@ -548,7 +548,7 @@ def teleportBots():
                 if DEBUG_BOT_AI_LOGS_ACTIVE:
                     debugBotTeleportSuccesses++
             else:
-                botSpawnCacheIndex = botSpawnPointList.index(eventPlayer.botTeleportPosition)
+                resolveBotTeleportPoint()
                 if botSpawnCacheIndex >= 0:
                     removeBotSpawnPoint()
     else:
@@ -597,7 +597,7 @@ def updateBotSpawnPoints():
         botSpawnWaypointList.append(eventPlayer.botSpawnWaypoint)
         botSpawnPointLoadUntilList.append(0)
     elif not eventPlayer.botIsTeleportConfirmed:
-        botSpawnCacheIndex = botSpawnPointList.index(eventPlayer.botTeleportPosition)
+        resolveBotTeleportPoint()
         if botSpawnCacheIndex >= 0:
             removeBotSpawnPoint()
 

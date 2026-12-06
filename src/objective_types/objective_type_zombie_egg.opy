@@ -48,7 +48,7 @@ rule "BOT BECOMES ZOMBIE EGG":
         # The engine mechanism behind the dependency on index 1 is unconfirmed.
         zombieEggStateList[1] = distance(eventPlayer, eventPlayer.getEyePosition())
         if not eventPlayer.isUsingAbility1() and eventPlayer.isAlive():
-            eventPlayer.forceButtonPress(Button.ABILITY_1)
+            pressAbility1()
         wait(0.25)
         waitUntil(isObjectiveComplete or not eventPlayer.isUsingAbility1(), Math.INFINITY)
 

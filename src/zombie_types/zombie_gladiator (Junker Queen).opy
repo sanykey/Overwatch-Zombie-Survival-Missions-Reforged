@@ -12,6 +12,6 @@ rule "GLADIATOR (JUNKERQUEEN) COMMAND SHOUT":
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 30 * eventPlayer.sizeScale
 
     wait(0.25, Wait.ABORT_WHEN_FALSE)
-    eventPlayer.forceButtonPress(Button.ABILITY_1)
+    pressAbility1()
     wait(20)
     loop()

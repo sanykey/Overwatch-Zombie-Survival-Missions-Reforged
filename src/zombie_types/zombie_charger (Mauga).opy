@@ -29,12 +29,12 @@ rule "CHARGER (MAUGA) CHARGE":
     eventPlayer.startThrottleInDirection(directionTowards(eventPlayer, eventPlayer.botTarget if eventPlayer.botChargerDestination == null else eventPlayer.botChargerDestination), eventPlayer.botThrottleSpeed, Relativity.TO_WORLD, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE)
     eventPlayer.botIsFacingOverridden = true
     faceCurrentThrottle()
-    eventPlayer.forceButtonPress(Button.ABILITY_1)
+    pressAbility1()
     #Charge End
     waitUntil(not eventPlayer.isUsingAbility1(), 2 if eventPlayer in bossStateList else 3.5)
     eventPlayer.stopThrottleInDirection()
     eventPlayer.stopFacing()
-    eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+    pressPrimaryFire()
     eventPlayer.setMoveSpeed(100)
     resumeBotFacingAndMovement()
     eventPlayer.botIsWallPhaseAllowed = true
@@ -52,4 +52,4 @@ rule "CHARGER KNOCKBACK":
     damage(victim, eventPlayer, eventPlayer.botBiteDamage * 0.75)
     if not eventPlayer.isUsingAbility1():
         return
-    eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+    pressPrimaryFire()

@@ -33,7 +33,7 @@ rule "RUSHER MOLTEN CORE (BOSS)":
     eventPlayer.setUltCharge(100)
     while not eventPlayer.isUsingAbility2():
         waitUntil(not eventPlayer.isMeleeing() and not eventPlayer.botIsCrowdControlled, Math.INFINITY)
-        eventPlayer.forceButtonPress(Button.ABILITY_2)
+        pressAbility2()
         wait(0.25)
         if eventPlayer.isDead():
             return
@@ -46,11 +46,11 @@ rule "RUSHER MOLTEN CORE (BOSS)":
     eventPlayer.startFacing(directionFromAngles(evalOnce(random.uniform(0, 360)), evalOnce(random.uniform(-80, -87))), 0 if eventPlayer.botIsCrowdControlled else 144, Relativity.TO_PLAYER)
     while not eventPlayer.isUsingUltimate() and eventPlayer.isAlive():
         waitUntil(not eventPlayer.isMeleeing() and not eventPlayer.botIsCrowdControlled, Math.INFINITY)
-        eventPlayer.forceButtonPress(Button.ULTIMATE)
+        pressUltimate()
         wait(0.25)
     wait(1)
     while eventPlayer.isUsingUltimate():
-        eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+        pressPrimaryFire()
         wait(0.25)
     eventPlayer.cancelPrimaryAction()
     eventPlayer.clearStatusEffect(Status.ROOTED)

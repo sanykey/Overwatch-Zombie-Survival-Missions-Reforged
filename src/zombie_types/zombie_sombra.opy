@@ -43,7 +43,7 @@ rule "SOMBRA THROWS TRANSLOCATOR":
     ):
         # Team 2's native cooldown modifier is zero. Block the next throw from this press onward.
         eventPlayer.botSombraNextThrowAt = getTotalTimeElapsed() + 7.5
-        eventPlayer.forceButtonPress(Button.ABILITY_2)
+        pressAbility2()
         wait(0.32)
     eventPlayer.botIsFacingOverridden = false
     if eventPlayer.isAlive() and not eventPlayer.botIsTeleporting:

@@ -13,9 +13,9 @@ rule "DOWNFALLEN (SIGMA) FIRES":
     @Condition distance(eventPlayer, eventPlayer.botTarget) > 5 * eventPlayer.sizeScale
 
     if not eventPlayer in bossStateList and eventPlayer.botTarget.isInViewAngle(eventPlayer.getPosition(), 55) != true:
-        eventPlayer.forceButtonPress(Button.ABILITY_1)
+        pressAbility1()
     if distance(eventPlayer, eventPlayer.botTarget) < 11 * eventPlayer.sizeScale and not eventPlayer.isHoldingButton(Button.PRIMARY_FIRE):
-        eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+        pressPrimaryFire()
         wait(0.1)
         if not eventPlayer.botIsDownfallenGrabbing:
             eventPlayer.cancelPrimaryAction()
@@ -48,7 +48,7 @@ rule "DOWNFALLEN GRABS PLAYER":
     eventPlayer.setUltCharge(100)
     eventPlayer.botAbilityTarget.attachTo(eventPlayer, vect(0, 3 if eventPlayer in bossStateList else 0, 1))
     eventPlayer.botIsWallPhaseAllowed = false
-    eventPlayer.forceButtonPress(Button.ULTIMATE)
+    pressUltimate()
     eventPlayer.botAbilityTarget.startFacing(directionTowards(eventPlayer.botAbilityTarget.getEyePosition(), eventPlayer.getEyePosition() - 0.2 * Vector.UP), 999)
     eventPlayer.applyImpulse(vect(0, 5, -3), 5 * eventPlayer.sizeScale, Relativity.TO_PLAYER, Impulse.CANCEL_CONTRARY_MOTION)
     # The scripted throw stays interruptible even if the native ultimate has not started yet or ends early.
@@ -62,7 +62,7 @@ rule "DOWNFALLEN GRABS PLAYER":
         detachAbilityTarget()
         eventPlayer.botAbilityTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer, eventPlayer.botAbilityTarget)), 25), 50, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
         eventPlayer.botAbilityTarget.setStatusEffect(null, Status.KNOCKED_DOWN, 1.75)
-    waitUntil(not eventPlayer.isUsingUltimate(), Math.INFINITY)
+    waitForUltimateEnd()
     eventPlayer.botAuxiliaryState = null
     restoreBotThrottle()
     eventPlayer.botIsWallPhaseAllowed = true

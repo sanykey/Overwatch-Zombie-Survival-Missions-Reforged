@@ -34,7 +34,7 @@ rule "DOOMFIST INVIS WHILE ULTING":
     @Condition eventPlayer.isUsingUltimate() == true
     
     eventPlayer.invisibilityCount++
-    waitUntil(not eventPlayer.isUsingUltimate(), Math.INFINITY)
+    waitForUltimateEnd()
     eventPlayer.invisibilityCount--
 
 
@@ -68,7 +68,7 @@ rule "PLAYER ULTIMATE DAMAGE RESIST":
     @Condition eventPlayer.isUsingUltimate() == true
 
     applyDamageReceivedModifier()
-    waitUntil(not eventPlayer.isUsingUltimate(), Math.INFINITY)
+    waitForUltimateEnd()
     applyDamageReceivedModifier()
 
 

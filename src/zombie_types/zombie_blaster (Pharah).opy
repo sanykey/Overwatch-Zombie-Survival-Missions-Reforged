@@ -36,7 +36,7 @@ rule "BLASTER (PHARAH) CHARGES ROCKET THEN FIRES":
     if isInLoS(eventPlayer.getPosition(), blasterLaunchPoint) and isInLoS(eventPlayer.botLastTarget.getEyePosition(), blasterLaunchPoint):
         waitUntil(not eventPlayer.botIsCrowdControlled, Math.INFINITY)
         eventPlayer.startThrottleInDirection(Vector.FORWARD, 1, Relativity.TO_PLAYER, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE)
-        eventPlayer.forceButtonPress(Button.ABILITY_1)
+        pressAbility1()
         eventPlayer.setAmmo(0, eventPlayer.getMaxAmmo())
         wait()
         waitUntil(eventPlayer.getVerticalSpeed() <= 0, Math.INFINITY)
@@ -50,13 +50,13 @@ rule "BLASTER (PHARAH) CHARGES ROCKET THEN FIRES":
         while not eventPlayer.isUsingUltimate() and eventPlayer.isAlive():
             eventPlayer.setUltCharge(100)
             eventPlayer.setProjectileSpeed(35)
-            eventPlayer.forceButtonPress(Button.ULTIMATE)
+            pressUltimate()
             wait(0.25)
         waitUntil(not eventPlayer.isUsingUltimate(), 5)
         eventPlayer.setAbilityCooldown(Button.ABILITY_1, 4)
     else:
         eventPlayer.setPrimaryFireEnabled(true)
-        eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+        pressPrimaryFire()
     wait(0.5)
     resumeBotMovementAndFacing()
     startBotThrottleAtTarget()

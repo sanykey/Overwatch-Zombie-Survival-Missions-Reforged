@@ -26,7 +26,7 @@ rule "STALKER (MOIRA) FADE":
             eventPlayer.startThrottleInDirection(directionTowards(eventPlayer, eventPlayer.botLastTarget), 0 if distance(eventPlayer, eventPlayer.botLastTarget) < 3 and eventPlayer.isUsingAbility1() else eventPlayer.botThrottleSpeed, Relativity.TO_WORLD)
         eventPlayer.movementSpeedScale *= 2
         applyScaledMoveSpeed()
-        eventPlayer.forceButtonPress(Button.ABILITY_1)
+        pressAbility1()
         wait(0.125)
         waitUntil(not eventPlayer.isUsingAbility1(), 2)
         eventPlayer.setAbilityCooldown(Button.ABILITY_1, 0)

@@ -87,7 +87,7 @@ rule "BRUTE, GLADIATOR, SUCESSOR, ENSNARER AND PROTECTOR USE ABILITIY (MINIBOSS)
     eventPlayer.setUltCharge(100)
     if eventPlayer.getHero() == Hero.HAZARD:
         eventPlayer.botAbilityCooldown += 4
-        eventPlayer.forceButtonPress(Button.ULTIMATE)
+        pressUltimate()
         wait(1)
     eventPlayer.forceButtonPress(Button.ULTIMATE if eventPlayer.getHero() in [Hero.JUNKER_QUEEN, Hero.KIRIKO] else Button.ABILITY_1)
     eventPlayer.botIsFacingOverridden = false
@@ -108,22 +108,22 @@ rule "CHARGER, STRIKER, SUCCESSOR USE ULT ON POINT (MINIBOSS)":
     eventPlayer.cancelPrimaryAction()
     eventPlayer.setUltCharge(100)
     wait(0.15)
-    eventPlayer.forceButtonPress(Button.ULTIMATE)
+    pressUltimate()
     if not eventPlayer.isUsingUltimate():
         loop()
     if eventPlayer.getHero() == Hero.MAUGA:
         eventPlayer.setMaxHealth(30)
         wait(1)
-        eventPlayer.forceButtonPress(Button.ABILITY_2)
+        pressAbility2()
     if eventPlayer.getHero() == Hero.DOOMFIST and eventPlayer.isUsingUltimate():
         startRule(selectTarget, StartRuleBehavior.NOOP)
         eventPlayer.startForcingButton(Button.SECONDARY_FIRE)
         eventPlayer.setSecondaryFireEnabled(false)
-        waitUntil(not eventPlayer.isUsingUltimate(), Math.INFINITY)
+        waitForUltimateEnd()
         eventPlayer.stopForcingButton(Button.SECONDARY_FIRE)
         eventPlayer.setSecondaryFireEnabled(true)
     if eventPlayer.getHero() == Hero.MAUGA:
-        waitUntil(not eventPlayer.isUsingUltimate(), Math.INFINITY)
+        waitForUltimateEnd()
         eventPlayer.setMaxHealth(1)
     wait(30)
 
@@ -136,7 +136,7 @@ def abilityThrowdown():
     eventPlayer.disallowButton(Button.MELEE)
     eventPlayer.startFacing(Vector.DOWN, 999)
     wait(0.3)
-    eventPlayer.forceButtonPress(Button.ABILITY_2)
+    pressAbility2()
     eventPlayer.allowButton(Button.MELEE)
     restoreDefaultFacingMovement()
     if eventPlayer.getHero() == Hero.HAZARD:

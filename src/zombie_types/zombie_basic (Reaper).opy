@@ -11,16 +11,16 @@ rule "BASIC (REAPER) SHADOW STEP (BOSS)":
     @Condition angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 20
 
     eventPlayer.setPrimaryFireEnabled(false)
-    eventPlayer.forceButtonPress(Button.ABILITY_2)
+    pressAbility2()
     wait(1)
     while not eventPlayer.isUsingAbility2():
-        eventPlayer.forceButtonPress(Button.PRIMARY_FIRE)
+        pressPrimaryFire()
         waitUntil(eventPlayer.isUsingAbility2(), 0.5)
         if eventPlayer.isUsingAbility2():
             waitUntil(not eventPlayer.isUsingAbility2(), 2)
             break
-        eventPlayer.forceButtonPress(Button.ABILITY_2)
-    eventPlayer.forceButtonPress(Button.ABILITY_1)
+        pressAbility2()
+    pressAbility1()
     wait(0.25)
     beginBotOverride()
     eventPlayer.startFacing(Vector.RIGHT, 180, Relativity.TO_PLAYER)

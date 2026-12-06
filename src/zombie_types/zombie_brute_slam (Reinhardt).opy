@@ -9,7 +9,7 @@ rule "BRUTE (REIN) SUPER SEISMIC SLAM":
     @Condition distance(worldVector((3 * eventPlayer.sizeScale) * Vector.FORWARD, eventPlayer, Transform.ROTATION_AND_TRANSLATION), eventPlayer.botTarget) < 1.5 * eventPlayer.sizeScale
 
     wait(0.25, Wait.ABORT_WHEN_FALSE)
-    eventPlayer.forceButtonPress(Button.ULTIMATE)
+    pressUltimate()
     # Bound the wait in case the forced button press fails to start the ultimate.
     waitUntil(eventPlayer.isUsingUltimate() or eventPlayer.isDead() or eventPlayer.botIsCrowdControlled, 1.5)
     if not eventPlayer.isUsingUltimate() or eventPlayer.isDead() or eventPlayer.botIsCrowdControlled:

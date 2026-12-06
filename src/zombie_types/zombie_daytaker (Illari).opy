@@ -54,7 +54,7 @@ rule "DAYTAKER (ILLARI) BURST":
         if eventPlayer in bossStateList:
             eventPlayer.botIsWallPhaseAllowed = false
         eventPlayer.cancelPrimaryAction()
-        eventPlayer.forceButtonPress(Button.ABILITY_1)
+        pressAbility1()
         wait(0.2)
         playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, eventPlayer.botAbilityTarget.getPosition(), 1.5 * eventPlayer.botAbilityTarget.sizeScale)
         eventPlayer.botAbilityTarget.applyImpulse(

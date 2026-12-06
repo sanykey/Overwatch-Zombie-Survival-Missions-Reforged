@@ -6,7 +6,7 @@ macro smolderEnragedMacro():
     eventPlayer.stopForcingButton(Button.CROUCH)
     smolderBoost()
     wait(5)
-    eventPlayer.forceButtonPress(Button.ABILITY_1)
+    pressAbility1()
 
 rule "SMOLDER (WINSTON) SEES PLAYER":
     @Event eachPlayer
@@ -17,7 +17,7 @@ rule "SMOLDER (WINSTON) SEES PLAYER":
     @Condition (eventPlayer.botTarget.isInViewAngle(eventPlayer.getPosition(), 55) or distance(eventPlayer, eventPlayer.botTarget) < 9 * eventPlayer.sizeScale) == true
     @Condition eventPlayer in bossStateList != true
 
-    eventPlayer.forceButtonPress(Button.ABILITY_2)
+    pressAbility2()
     eventPlayer.startForcingButton(Button.CROUCH)
     eventPlayer.movementSpeedScale *= 0.1
     applyScaledMoveSpeed()
@@ -53,7 +53,7 @@ rule "SMOLDER ACTIVATES FROM DAMAGE":
     wait(0.25)
     restoreDefaultFacingMovement()
     wait(5)
-    eventPlayer.forceButtonPress(Button.ABILITY_1)
+    pressAbility1()
 
 
 rule "SMOLDER BOSS SLAM":
@@ -71,7 +71,7 @@ rule "SMOLDER BOSS SLAM":
     eventPlayer.setStatusEffect(null, Status.ROOTED, 0.5)
     eventPlayer.startFacing(eventPlayer.getFacingDirection() + Vector.UP, 300)
     wait(0.6)
-    eventPlayer.forceButtonPress(Button.ABILITY_1)
+    pressAbility1()
     waitUntil(eventPlayer.isUsingAbility1(), 0.25)
     if eventPlayer.isUsingAbility1() == true:
         restoreDefaultFacingMovement()
@@ -135,7 +135,7 @@ rule "SMOLDER BOSS EVENT STARTS":
     (getPlayers(Team.2).filter(lambda player: player.getHero() == Hero.WINSTON)).setUltCharge(100)
     while not eventPlayer.isUsingUltimate():
         eventPlayer.clearStatusEffect(Status.HACKED)
-        eventPlayer.forceButtonPress(Button.ULTIMATE)
+        pressUltimate()
         wait(0.5)
     playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.RED, eventPlayer, 50)
     isSmolderEventActive = true
@@ -159,7 +159,7 @@ rule "SMOLDER ACTIVATED FROM BOSS EVENT":
 
 def smolderBoost():
     playEffect(getAllPlayers(), DynamicEffect.BAD_PICKUP_EFFECT, Color.RED, eventPlayer, 1.5 * eventPlayer.sizeScale)
-    eventPlayer.forceButtonPress(Button.ABILITY_1)
+    pressAbility1()
     useChargedUltimate()
     eventPlayer.sizeScale *= 1.5
     applyCurrentSizeScale()

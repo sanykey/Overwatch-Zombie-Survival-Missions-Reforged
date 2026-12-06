@@ -63,7 +63,7 @@ rule "RIDER USE GRAPPLING HOOK":
     eventPlayer.stopFacing()
     waitUntil(not eventPlayer.botIsCrowdControlled, 2)
     eventPlayer.setFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botRiderGrapplePosition), Relativity.TO_WORLD)
-    eventPlayer.forceButtonPress(Button.ABILITY_1)
+    pressAbility1()
     waitUntil(eventPlayer.isUsingAbility1(), 1)
     wait(0.25)
     eventPlayer.botIsFacingOverridden = false
