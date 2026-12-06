@@ -9,11 +9,12 @@ macro canNanomancerAttack():
 
 
 macro canNanomancerFire():
-    (
-        canNanomancerAttack() and eventPlayer.botNanomancerPhase == null
-        and not eventPlayer.isUsingAbility1()
-        and distance(eventPlayer, eventPlayer.botTarget) < 25
-    )
+    [
+        isGameplayActive, eventPlayer.isAlive(), eventPlayer.botTarget != null,
+        not eventPlayer.botIsInitializing, not eventPlayer.botIsTeleporting,
+        not eventPlayer.botIsCrowdControlled, eventPlayer.botNanomancerPhase == null,
+        not eventPlayer.isUsingAbility1(), distance(eventPlayer, eventPlayer.botTarget) < 25,
+    ].all()
 
 
 rule "NANOMANCER FIRES NANITE SWARM":
