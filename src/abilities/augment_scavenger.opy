@@ -24,11 +24,10 @@ macro cycleScavengerBackpack():
     if eventPlayer.augmentScavengerBackpack:
         eventPlayer.powerUpItemId = eventPlayer.augmentScavengerBackpack[0]
         del eventPlayer.augmentScavengerBackpack[0]
-        if scavCycleItemId != PowerUpItem.NONE:
-            eventPlayer.augmentScavengerBackpack.append(scavCycleItemId)
-    elif scavCycleItemId != PowerUpItem.NONE:
-        eventPlayer.augmentScavengerBackpack.append(scavCycleItemId)
+    elif scavCycleItemId:
         eventPlayer.powerUpItemId = PowerUpItem.NONE
+    if scavCycleItemId:
+        eventPlayer.augmentScavengerBackpack.append(scavCycleItemId)
 
 
 macro appendDroppedScavengerPowerUps(carriedIds):
