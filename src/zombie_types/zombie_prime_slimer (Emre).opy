@@ -1,5 +1,11 @@
 #!mainFile "../../main.opy"
 
+macro reenableBotWallAndJump():
+    eventPlayer.botIsWallCollisionEnabled = true
+    eventPlayer.enableEnvironmentCollision()
+    eventPlayer.forceButtonPress(Button.JUMP)
+
+
 rule "PRIME SLIMER (EMRE) FLIGHT (BOSS)":
     @Event eachPlayer
     @Team 2
@@ -54,10 +60,3 @@ rule "PRIME SLIMER (EMRE) FLIGHT (BOSS)":
     wait(10)
     if ruleCondition:
         loop()
-
-def reenableBotWallAndJump():
-    @Name "reenableBotWallAndJump"
-
-    eventPlayer.botIsWallCollisionEnabled = true
-    eventPlayer.enableEnvironmentCollision()
-    eventPlayer.forceButtonPress(Button.JUMP)

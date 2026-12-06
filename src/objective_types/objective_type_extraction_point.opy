@@ -1,6 +1,7 @@
 #!mainFile "../../main.opy"
 
 subroutine nukeMap
+subroutine waitForExtractionSpeedup
 subroutine startExtractionAscent
 
 #!define DEFEAT_CONFIRMATION_DELAY 0.25
@@ -59,12 +60,12 @@ rule "PLAYER EXTRACTION CONTROL":
     eventPlayer.extractionFlightPosition = eventPlayer.getPosition()
     startExtractionAscent()
     eventPlayer.startForcingPosition(eventPlayer.extractionFlightPosition)
-    waitUntil(extractionFlightSpeed > 2, Math.INFINITY)
+    waitForExtractionSpeedup()
     chaseOverTime(eventPlayer.extractionFlightPosition, currentObjectivePosition + 50 * Vector.UP + directionFromAngles(360 / len(evacSurvivorList) * evacSurvivorList.index(eventPlayer), 0) * 3, 5)
     waitUntil(extractionFlightSpeed < 10, Math.INFINITY)
     startExtractionAscent()
     eventPlayer.extractionDestination = eventPlayer.extractionFlightPosition + directionTowards(currentObjectivePosition, extractionFlightDestination) * 700
-    waitUntil(extractionFlightSpeed > 2, Math.INFINITY)
+    waitForExtractionSpeedup()
     chaseAtRate(eventPlayer.extractionFlightPosition, eventPlayer.extractionDestination, extractionFlightSpeed)
 
 
@@ -165,3 +166,7 @@ def startExtractionAscent():
     @Name "startExtractionAscent"
 
     chaseAtRate(eventPlayer.extractionFlightPosition, eventPlayer.extractionFlightPosition + 200 * Vector.UP, extractionFlightSpeed)
+
+
+def waitForExtractionSpeedup():
+    waitUntil(extractionFlightSpeed > 2, Math.INFINITY)
