@@ -172,7 +172,7 @@ rule "BOT DIES":
         miniBossList.remove(eventPlayer)
         retireDeadBot()
         return
-    if magnitude((eventPlayer.getPosition() - eventPlayer.botTeleportPosition) * horizontalMaskConst) < 10:
+    if magnitude((eventPlayer - eventPlayer.botTeleportPosition) * horizontalMaskConst) < 10:
         eventPlayer.botIsTeleportConfirmed = false
     eventPlayer.botIsTeleporting = true
     eventPlayer.teleport(vect(500, 50, 500))
