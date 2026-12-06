@@ -23,11 +23,11 @@ macro useDashAirActionMacro():
         augmentDashDirection = eventPlayer.getThrottle()
         # Reduce each axis to -1/0/1: adjacent inputs always make a 45-degree
         # diagonal, independent of their relative strength. Opposite inputs
-        # cancel in Workshop's movement vector.
+        # cancel in Workshop's movement vector. Divide returns zero for a zero axis.
         augmentDashDirection = vect(
-            (augmentDashDirection.x > 0) - (augmentDashDirection.x < 0),
+            augmentDashDirection.x / abs(augmentDashDirection.x),
             0,
-            (augmentDashDirection.z > 0) - (augmentDashDirection.z < 0)
+            augmentDashDirection.z / abs(augmentDashDirection.z)
         )
         # Every successful dash immediately starts a fresh resist window,
         # including while already protected. Do not defer renewal to expiry.
