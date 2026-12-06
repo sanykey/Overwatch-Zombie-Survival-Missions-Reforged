@@ -450,7 +450,7 @@ macro globalObjectiveEntityManagementMacro():
         createProgressBarInWorldText(localPlayer.filter(lambda x: x in objectivePlayerList), ceil(localPlayer.getNormalizedHealth() * 100) if biomorphingGoalQueueList[0] == 3 else localPlayer.biomorphingResourceAmount / BIOMORPHING_RESOURCE_AMOUNT * 100, "Depositing Biowaste...", updateEveryFrame(localPlayer.getEyePosition() + (directionFromAngles(localPlayer.getHorizontalFacingAngle(), localPlayer.getVerticalFacingAngle() + 15))) if localPlayer in objectivePlayerList else evalOnce(localPlayer.getPosition()), 1, Clip.NONE, biomorphingResourceColorList[localPlayer.biomorphingResourceType], Color.WHITE, ProgressWorldTextReeval.VISIBILITY_POSITION_VALUES_AND_COLOR, SpecVisibility.NEVER)
         objectiveEntityIdList.append(getLastCreatedText())
         #Collection site distance (or closest resource distance)
-        createInWorldText(localPlayer.filter(lambda x: not x in objectivePlayerList and (localPlayer.biomorphingResourceAmount > 0 or biomorphingResourcePositionList != [])), "Distance: {0}m".format(distance(currentObjectivePosition if localPlayer.biomorphingResourceAmount > 0 else sorted(biomorphingResourcePositionList, lambda x: angleBetweenVectors(directionTowards(localPlayer.getEyePosition(), x), localPlayer.getFacingDirection()))[0], localPlayer.getPosition())), currentObjectivePosition if localPlayer.biomorphingResourceAmount > 0 else sorted(biomorphingResourcePositionList, lambda x: angleBetweenVectors(directionTowards(localPlayer.getEyePosition(), x), localPlayer.getFacingDirection()))[0], 1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.WHITE, SpecVisibility.NEVER)
+        createInWorldText(localPlayer.filter(lambda x: not x in objectivePlayerList and (localPlayer.biomorphingResourceAmount > 0 or biomorphingResourcePositionList != [])), "Distance: {0}m".format(distance(currentObjectivePosition if localPlayer.biomorphingResourceAmount > 0 else sorted(biomorphingResourcePositionList, lambda x: angleBetweenVectors(directionTowards(localPlayer.getEyePosition(), x), localPlayer.getFacingDirection()))[0], localPlayer)), currentObjectivePosition if localPlayer.biomorphingResourceAmount > 0 else sorted(biomorphingResourcePositionList, lambda x: angleBetweenVectors(directionTowards(localPlayer.getEyePosition(), x), localPlayer.getFacingDirection()))[0], 1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.WHITE, SpecVisibility.NEVER)
         objectiveEntityIdList.append(getLastCreatedText())
     #Survivor Rescue
     elif objectiveValue == ObjectiveType.SURVIVOR_RESCUE:
@@ -894,15 +894,15 @@ def explosionSequence():
     # Snapshot the audience after damage and consume it before the wait.
     #!define explosionAudience tmp2
     explosionAudience = getAllPlayers()
-    playEffect(explosionAudience, DynamicEffect.BAD_EXPLOSION, eventPlayer.explosionOuterColor, eventPlayer.getPosition(), 6 * eventPlayer.explosionScale)
-    playEffect(explosionAudience, DynamicEffect.BAD_EXPLOSION, eventPlayer.explosionInnerColor, eventPlayer.getPosition(), 3 * eventPlayer.explosionScale)
+    playEffect(explosionAudience, DynamicEffect.BAD_EXPLOSION, eventPlayer.explosionOuterColor, eventPlayer, 6 * eventPlayer.explosionScale)
+    playEffect(explosionAudience, DynamicEffect.BAD_EXPLOSION, eventPlayer.explosionInnerColor, eventPlayer, 3 * eventPlayer.explosionScale)
     # Both synchronous sounds use the same radius before the wait.
     #!define explosionSoundRadius tmp1
     explosionSoundRadius = 150 * eventPlayer.explosionScale
     #Scaled
-    playEffect(explosionAudience, DynamicEffect.EXPLOSION_SOUND, null, eventPlayer.getPosition(), explosionSoundRadius)
+    playEffect(explosionAudience, DynamicEffect.EXPLOSION_SOUND, null, eventPlayer, explosionSoundRadius)
     #Scaled
-    playEffect(explosionAudience, DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer.getPosition(), explosionSoundRadius)
+    playEffect(explosionAudience, DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer, explosionSoundRadius)
     wait(0.25)
 
 
@@ -937,7 +937,7 @@ def playPlacementWindupFeedback():
         eventPlayer.getHorizontalFacingAngle() + random.uniform(-5, 5),
         eventPlayer.getVerticalFacingAngle() + random.uniform(-5, 5)
     ) * 1.5, 0.1)
-    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 75)
+    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer, 75)
 
 
 def applyScaledMoveSpeed():
@@ -1073,7 +1073,7 @@ def resolveBotTeleportPoint():
 
 
 def playPersonalBuffSound():
-    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 50)
+    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer, 50)
 
 
 def startForwardBotDash():

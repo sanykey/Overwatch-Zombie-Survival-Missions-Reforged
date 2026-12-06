@@ -24,7 +24,7 @@ def stun():
         Color.SKY_BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS
     )
     eventPlayer.powerUpStunBeamId = getLastCreatedEntity()
-    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 30)
+    playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer, 30)
     #Stun beam lead
     eventPlayer.powerUpStunBeamPosition = eventPlayer.getPosition() + losOffsetConst
     #Stun origin player

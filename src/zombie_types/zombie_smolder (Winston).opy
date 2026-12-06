@@ -97,8 +97,8 @@ rule "SMOLDER SUPER SLAM":
     @Condition eventPlayer in bossStateList == true
     @Condition eventPlayer.isUsingAbility1() == true
 
-    playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, eventPlayer.getPosition(), 7.5 * eventPlayer.sizeScale)
-    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer.getPosition(), 100)
+    playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, eventPlayer, 7.5 * eventPlayer.sizeScale)
+    playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer, 100)
     # Share Winston's LoS origin across both synchronous target filters.
     #!define smolderShockwaveLoSOrigin tmp1
     smolderShockwaveLoSOrigin = eventPlayer.getPosition() + losOffsetConst

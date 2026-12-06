@@ -291,7 +291,7 @@ def dropCarriedPowerUps():
     # Spread the items so each can be aimed at independently.
     supplyPowerUpPositionList = supplyPowerUpPositionList.concat(droppedPowerUpIds.map(lambda _, index: droppedPowerUpPosition + index * 0.75 * Vector.RIGHT))
     eventPlayer.powerUpItemId = PowerUpItem.NONE
-    playEffect(eventPlayer, DynamicEffect.DEBUFF_IMPACT_SOUND, null, eventPlayer.getPosition(), 25)
+    playEffect(eventPlayer, DynamicEffect.DEBUFF_IMPACT_SOUND, null, eventPlayer, 25)
 
 
 def createTimedPowerUpHud():

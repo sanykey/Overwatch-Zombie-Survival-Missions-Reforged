@@ -180,7 +180,7 @@ rule "REVIVE PLAYER OR ADVANCE DEATH TIMER":
         goto reviveCleanup
     if hasNearbyReviver():
         eventPlayer.isReviving = true
-        playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.YELLOW, eventPlayer.getPosition(), REVIVE_RADIUS * 2)
+        playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.YELLOW, eventPlayer, REVIVE_RADIUS * 2)
         eventPlayer.reviveTimeRemaining += -0.5
         if eventPlayer.rescueTimeRemaining < 70:
             eventPlayer.rescueTimeRemaining += 0.5
