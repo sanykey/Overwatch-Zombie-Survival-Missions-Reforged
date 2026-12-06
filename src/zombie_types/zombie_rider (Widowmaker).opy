@@ -22,7 +22,25 @@ rule "RIDER DETACH":
     @Condition eventPlayer.botIsAttached == true
     # Keep target validity local to its original branch; teammate detachment also
     # requires a combat target and a Team 2 attachment. Neither branch waits.
-    @Condition ((eventPlayer.botAbilityTarget != null and (eventPlayer.botIsCrowdControlled or eventPlayer.botAbilityTarget.invisibilityCount or eventPlayer.isDead() or eventPlayer.botAbilityTarget.isDead() or eventPlayer.botAbilityTarget.hasStatus(Status.PHASED_OUT) or eventPlayer.botAbilityTarget.hasStatus(Status.INVINCIBLE) or not entityExists(eventPlayer.botAbilityTarget)) == true) or (eventPlayer.botTarget != null and eventPlayer.botAbilityTarget.getTeam() == Team.2 and (eventPlayer.botIsTeleporting or eventPlayer.botAbilityTarget.botIsTeleporting or distance(eventPlayer.getEyePosition(), eventPlayer.botTarget) < 3 or eventPlayer.botTarget.isOnGround() and not eventPlayer.getAbilityCooldown(Button.ABILITY_1) and distance(eventPlayer.getEyePosition(), eventPlayer.botTarget) < 10) == true)) == true
+    @Condition [eventPlayer.botAbilityTarget].any(lambda carriedTarget: (
+        (carriedTarget != null and (
+            eventPlayer.botIsCrowdControlled
+            or carriedTarget.invisibilityCount
+            or eventPlayer.isDead()
+            or carriedTarget.isDead()
+            or carriedTarget.hasStatus(Status.PHASED_OUT)
+            or carriedTarget.hasStatus(Status.INVINCIBLE)
+            or not entityExists(carriedTarget)
+        ) == true)
+        or (eventPlayer.botTarget != null and carriedTarget.getTeam() == Team.2 and (
+            eventPlayer.botIsTeleporting
+            or carriedTarget.botIsTeleporting
+            or distance(eventPlayer.getEyePosition(), eventPlayer.botTarget) < 3
+            or eventPlayer.botTarget.isOnGround()
+            and not eventPlayer.getAbilityCooldown(Button.ABILITY_1)
+            and distance(eventPlayer.getEyePosition(), eventPlayer.botTarget) < 10
+        ) == true)
+    )) == true
 
     eventPlayer.botAbilityTarget = null
     eventPlayer.botIsAttached = false
