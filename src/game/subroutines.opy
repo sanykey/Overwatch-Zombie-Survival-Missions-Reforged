@@ -210,7 +210,7 @@ macro botStatManagementMacro():
     elif eventPlayer.getHero() in [Hero.ANA, Hero.KIRIKO]:
         eventPlayer.setProjectileGravity(500)
     elif eventPlayer.getHero() == Hero.SIGMA:
-        eventPlayer.setProjectileSpeed(100 * eventPlayer.sizeScale * 0.5)
+        eventPlayer.setProjectileSpeed(50 * eventPlayer.sizeScale)
         eventPlayer.setPrimaryFireEnabled(true)
     elif eventPlayer.getHero() == Hero.MAUGA:
         eventPlayer.setKnockbackDealt(120)
