@@ -65,5 +65,5 @@ rule "DOMINA BARRIER ARRAY DURABILITY":
     # Recompute after the waits so changes to Bulking Season stacks take effect.
     calculateBulkingHealthScale()
     eventPlayer.setMaxHealth(bulkingHealthScalePct if eventPlayer.enhancementId == Enhancement.BULKING_SEASON else 100)
-    if eventPlayer.dominaHealthBeforeBarrier > 0:
+    if eventPlayer.dominaHealthBeforeBarrier:
         eventPlayer.setHealth(min(eventPlayer.dominaHealthBeforeBarrier, eventPlayer.getMaxHealth()))
