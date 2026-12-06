@@ -2,6 +2,9 @@
 
 subroutine refillAmmoPack
 
+# Synchronous input. Magazine setup sets true, and reload and ultimate refills set false.
+#!define ammoPackApplyCapacity tmp1
+
 macro ammoPackCapacity():
     # An unlisted hero has index -1 and uses the leading zero.
     numbersList[(NL_AMMO_PACK_OFFSET + 1) + heroCatalogConst.index(eventPlayer.getHero())]
@@ -23,7 +26,7 @@ rule "AMMO PACK MAGAZINES":
     @Condition eventPlayer.isAlive() == true
     @Condition ammoPackCapacity() >= 1
 
-    eventPlayer.setMaxAmmo(evalOnce(ammoPackClip()), evalOnce(ammoPackCapacity()))
+    ammoPackApplyCapacity = true
     refillAmmoPack()
 
 rule "AMMO PACK REFILL":
@@ -37,6 +40,7 @@ rule "AMMO PACK REFILL":
 
     waitUntil(not isAmmoPackReloading(), Math.INFINITY)
     if eventPlayer.isAlive() and eventPlayer.hasSpawned():
+        ammoPackApplyCapacity = false
         refillAmmoPack()
 
 
@@ -44,5 +48,10 @@ def refillAmmoPack():
     # Use one lookup per refill. The scratch slot is consumed without a wait.
     #!define ammoPackRefillCapacity tmp0
     ammoPackRefillCapacity = ammoPackCapacity()
+    # Resolve clip and capacity once, before the two synchronous writes.
+    #!define ammoPackRefillClip tmp2
+    ammoPackRefillClip = ammoPackClip()
+    if ammoPackApplyCapacity:
+        eventPlayer.setMaxAmmo(evalOnce(ammoPackRefillClip), evalOnce(ammoPackRefillCapacity))
     if ammoPackRefillCapacity >= 1:
-        eventPlayer.setAmmo(ammoPackClip(), ammoPackRefillCapacity)
+        eventPlayer.setAmmo(ammoPackRefillClip, ammoPackRefillCapacity)

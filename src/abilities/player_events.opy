@@ -49,6 +49,7 @@ rule "PLAYER STARTS ULTIMATE":
         noCooldownsDuration = CHARGE_BATTERY_NO_COOLDOWNS_DURATION
         noCooldowns()
     if eventPlayer.augmentId == Augment.AMMO_PACK:
+        ammoPackApplyCapacity = false
         refillAmmoPack()
 
 
