@@ -181,7 +181,7 @@ macro botStatManagementMacro():
     eventPlayer.botThrottleSpeed = botCurrentStatRow[BOT_STAT_THROTTLE]
     eventPlayer.setDamageDealt(eventPlayer.botDamageDealtPct)
     eventPlayer.botBlasterResistPct = 0
-    if eventPlayer.botAuspexExpiry > 0:
+    if eventPlayer.botAuspexExpiry:
         # Initialization can turn a live marked zombie into a boss or miniboss.
         applyBotAuspexFraction()
     else:

@@ -18,30 +18,30 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
         ENHANCEMENT_ICONS[localPlayer.enhancementId],
         padLeftHudText([
             " ",
-            f"Explosion: {ceil(localPlayer.enhancementHybridCooldown)}s CD" if localPlayer.enhancementHybridCooldown > 0 else f"2x [{inputBindingString(Button.CROUCH)}]: explode for {floor(localPlayer.infectionLevel * ZOMBIE_HYBRID_DAMAGE_PER_LEVEL)} dmg" if localPlayer.infectionLevel >= 1 else "Build infection",
+            f"Explosion: {ceil(localPlayer.enhancementHybridCooldown)}s CD" if localPlayer.enhancementHybridCooldown else f"2x [{inputBindingString(Button.CROUCH)}]: explode for {floor(localPlayer.infectionLevel * ZOMBIE_HYBRID_DAMAGE_PER_LEVEL)} dmg" if localPlayer.infectionLevel >= 1 else "Build infection",
             f"Stacks: {localPlayer.enhancementBulkStacks} | +{min((BULKING_SEASON_MAX_HP_MULTIPLIER - 1) * 100, localPlayer.enhancementBulkStacks * BULKING_SEASON_HP_PER_STACK_PCT)}% HP | Size: {round(localPlayer.sizeScale * 100) / 100}x | 2x [{inputBindingString(Button.CROUCH)}]: toggle size",
             f"+{BRAIN_KILLER_CRIT_BONUS_PCT}% crit dmg (+{BRAIN_KILLER_BOSS_CRIT_BONUS_PCT}% vs bosses)",
             f"Hits in {PYROTECHNIC_IGNITE_RANGE}m ignite zombies",
             f"Ability resets: {floor(localPlayer.enhancementBattleResetCharges * 100) / 100}/{BORN_TO_BATTLE_MAX_RESETS}",
-            f"Place: {ceil(localPlayer.enhancementBatteryPlacementCooldown)}s CD" if localPlayer.enhancementBatteryPlacementCooldown > 0 else f"Hold [{inputBindingString(Button.MELEE)}]: aim | Release: place",
+            f"Place: {ceil(localPlayer.enhancementBatteryPlacementCooldown)}s CD" if localPlayer.enhancementBatteryPlacementCooldown else f"Hold [{inputBindingString(Button.MELEE)}]: aim | Release: place",
             "Attacking" if localPlayer.enhancementIsPupBeamActive else "Drone idle",
             "{1} | {0}".format(f"Pull: {ceil(localPlayer.enhancementPullReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.enhancementPullReadyAt else f"2x [{inputBindingString(Button.CROUCH)}]: pull", f"[{inputBindingString(Button.INTERACT)}]: {'throw' if localPlayer.enhancementCarryState else 'grab'}"),
             f"Strike: {ceil(localPlayer.enhancementBoltReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.enhancementBoltReadyAt else f"2x [{inputBindingString(Button.CROUCH)}]: strike",
             f"Scrap: {floor(localPlayer.enhancementScrap)}/{ENGINEER_SCRAP_MAX} | 2x [{inputBindingString(Button.CROUCH)}]: +{ENGINEER_ARMOR_STACK} armor ({ENGINEER_ARMOR_ALLY_COST} ally/{ENGINEER_ARMOR_SELF_COST} self) | Hold [{inputBindingString(Button.MELEE)}]: turret ({ENGINEER_TURRET_COST})",
             f"Scan: {ceil(localPlayer.enhancementAuspexReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.enhancementAuspexReadyAt else f"2x [{inputBindingString(Button.CROUCH)}]: scan",
             f"Infection removed: {round(localPlayer.enhancementPlagueCureTotal)}",
-            "{0} | {1}".format(f"Energy: {floor(localPlayer.vitalChargeEnergy)}", f"Armed: +{floor(localPlayer.vitalChargeArmedDamage)} dmg/hit" if localPlayer.vitalChargeArmedDamage > 0 else f"2x [{inputBindingString(Button.CROUCH)}]: arm")
+            "{0} | {1}".format(f"Energy: {floor(localPlayer.vitalChargeEnergy)}", f"Armed: +{floor(localPlayer.vitalChargeArmedDamage)} dmg/hit" if localPlayer.vitalChargeArmedDamage else f"2x [{inputBindingString(Button.CROUCH)}]: arm")
         ][localPlayer.enhancementId]),
         ENHANCEMENT_NAMES[localPlayer.enhancementId],
         HudPosition.LEFT, 97, Color.WHITE, Color.WHITE,
         [
             Color.WHITE,
-            Color.RED if localPlayer.enhancementHybridCooldown > 0 else Color.GREEN if localPlayer.infectionLevel >= 1 else Color.WHITE,
+            Color.RED if localPlayer.enhancementHybridCooldown else Color.GREEN if localPlayer.infectionLevel >= 1 else Color.WHITE,
             Color.WHITE,
             Color.WHITE,
             Color.WHITE,
             [Color.WHITE, Color.SKY_BLUE, Color.GREEN][floor(localPlayer.enhancementBattleResetCharges)],
-            Color.RED if localPlayer.enhancementBatteryPlacementCooldown > 0 else Color.GREEN,
+            Color.RED if localPlayer.enhancementBatteryPlacementCooldown else Color.GREEN,
             Color.RED if localPlayer.enhancementIsPupBeamActive else Color.WHITE,
             Color.RED if getTotalTimeElapsed() < localPlayer.enhancementPullReadyAt else Color.GREEN,
             Color.RED if getTotalTimeElapsed() < localPlayer.enhancementBoltReadyAt else Color.GREEN,
@@ -50,7 +50,7 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
             Color.WHITE if localPlayer.enhancementScrap < ENGINEER_ARMOR_ALLY_COST else Color.SKY_BLUE if localPlayer.enhancementScrap < ENGINEER_TURRET_COST else Color.GREEN,
             null, # Auspex uses the Bolt Strike color because they share a deadline slot.
             Color.WHITE,
-            Color.YELLOW if localPlayer.vitalChargeArmedDamage > 0 else Color.GREEN if localPlayer.vitalChargeEnergy >= VITAL_CHARGE_MAX_CHARGE else Color.SKY_BLUE if localPlayer.vitalChargeEnergy >= 50 else Color.WHITE
+            Color.YELLOW if localPlayer.vitalChargeArmedDamage else Color.GREEN if localPlayer.vitalChargeEnergy >= VITAL_CHARGE_MAX_CHARGE else Color.SKY_BLUE if localPlayer.vitalChargeEnergy >= 50 else Color.WHITE
         ][Enhancement.BOLT_STRIKE if localPlayer.enhancementId == Enhancement.AUSPEX_SCAN else localPlayer.enhancementId],
         HudReeval.VISIBILITY_STRING_AND_COLOR
     )

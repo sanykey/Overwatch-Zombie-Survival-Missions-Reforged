@@ -20,7 +20,7 @@ macro initializeVitalChargeMacro():
 
 
 macro applyVitalChargeHitMacro(hitTarget):
-    if eventPlayer.vitalChargeArmedDamage > 0:
+    if eventPlayer.vitalChargeArmedDamage:
         if not eventPlayer.vitalChargeBurstDeadline:
             eventPlayer.vitalChargeBurstDeadline = getTotalTimeElapsed() + 0.3
         if getTotalTimeElapsed() < eventPlayer.vitalChargeBurstDeadline:

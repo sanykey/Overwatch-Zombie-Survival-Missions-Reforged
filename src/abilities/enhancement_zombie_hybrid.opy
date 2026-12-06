@@ -2,13 +2,13 @@
 
 
 macro useZombieHybridExplosion():
-    if eventPlayer.enhancementHybridCooldown > 0 or eventPlayer.infectionLevel < 1:
+    if eventPlayer.enhancementHybridCooldown or eventPlayer.infectionLevel < 1:
         return
     explosionSequence()
     stopDamageOverTime(eventPlayer.infectionDamageOverTimeId)
     eventPlayer.infectionLevel = 0
     eventPlayer.enhancementHybridCooldown = ZOMBIE_HYBRID_EXPLOSION_COOLDOWN
-    while eventPlayer.enhancementHybridCooldown > 0:
+    while eventPlayer.enhancementHybridCooldown:
         wait(1)
         eventPlayer.enhancementHybridCooldown += -1
 

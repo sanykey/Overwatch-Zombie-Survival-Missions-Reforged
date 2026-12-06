@@ -14,7 +14,7 @@ macro clearDashProtectionSmoke():
 #!define augmentDashVelocityDelta tmp0
 
 macro useDashAirActionMacro():
-    if eventPlayer.augmentDashCharges > 0:
+    if eventPlayer.augmentDashCharges:
         # The recharge timer starts when the meter first drops below full;
         # spending the last charge leaves the pending timer untouched.
         if eventPlayer.augmentDashCharges == DASH_MAX_CHARGES:

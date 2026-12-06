@@ -10,7 +10,7 @@ macro initializeChargeBatteryMacro():
     # enhancementBatteryReuseCooldown: remaining battery reuse cooldown in seconds, for the progress bar and availability visuals.
     # enhancementBatteryPlacementCooldown: remaining placement cooldown in seconds (20 on placement), for placement checks and HUD.
     #Battery placement visual
-    createEffect(eventPlayer.filter(lambda _: eventPlayer.isHoldingButton(Button.MELEE) and eventPlayer.enhancementBatteryPlacementCooldown <= 0 and distance(eventPlayer.getEyePosition(), raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 31, null, null, false)) <= 30), Effect.RING, Color.GREEN, worldVector(0.1 * Vector.UP, eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, getAllPlayers(), false)), 0.45, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+    createEffect(eventPlayer.filter(lambda _: eventPlayer.isHoldingButton(Button.MELEE) and not eventPlayer.enhancementBatteryPlacementCooldown and distance(eventPlayer.getEyePosition(), raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 31, null, null, false)) <= 30), Effect.RING, Color.GREEN, worldVector(0.1 * Vector.UP, eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, getAllPlayers(), false)), 0.45, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Battery ring
     createEffect(getAllPlayers().filter(lambda _: eventPlayer.enhancementBatteryPosition != 0), Effect.RING, Color.YELLOW, eventPlayer.enhancementBatteryPosition, 0.45, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Battery sphere
@@ -44,7 +44,7 @@ rule "[CHARGE_BATTERY] PLACE BATTERY":
     playEffect(getAllPlayers(), DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer.enhancementBatteryPosition, 50)
     smallMessage(eventPlayer, "  Battery placed!")
     eventPlayer.enhancementBatteryReuseCooldown = 0
-    while eventPlayer.enhancementBatteryPlacementCooldown > 0:
+    while eventPlayer.enhancementBatteryPlacementCooldown:
         wait(1)
         eventPlayer.enhancementBatteryPlacementCooldown += -1
 
