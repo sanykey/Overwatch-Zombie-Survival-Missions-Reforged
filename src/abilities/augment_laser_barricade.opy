@@ -58,7 +58,7 @@ macro initializeLaserBarricadeAugmentMacro():
     # augmentBarrierHealth: current barrier health (10000 on placement), for blocking, damage, regeneration and HUD.
     # HUD lives in AUGMENT HUD (PERMANENT TABLE).
     #Barricade placement visual
-    createBeam(eventPlayer.filter(lambda _: eventPlayer.augmentBarrierPlacementCooldown == -1 and eventPlayer.isHoldingButton(Button.INTERACT) and distance(eventPlayer.getEyePosition(), raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 31, null, null, false)) <= 30), Beam.BAD, worldVector(vect(-0.5 * LASER_BARRICADE_AUGMENT_WIDTH, 0.1, 0), eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, getAllPlayers(), false)), worldVector(vect(0.5 * LASER_BARRICADE_AUGMENT_WIDTH, 0.1, 0), eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, getAllPlayers(), false)), Color.GREEN, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+    createBeam(eventPlayer.filter(lambda _: eventPlayer.augmentBarrierPlacementCooldown == -1 and eventPlayer.isHoldingButton(Button.INTERACT) and distance(eventPlayer.getEyePosition(), raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 31, null, null, false)) <= 30), Beam.BAD, worldVector(vect(-0.5 * LASER_BARRICADE_AUGMENT_WIDTH, 0.1, 0), eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, null, false)), worldVector(vect(0.5 * LASER_BARRICADE_AUGMENT_WIDTH, 0.1, 0), eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, null, false)), Color.GREEN, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Barricade bottom
     createBeam(getAllPlayers().filter(lambda _: eventPlayer.augmentBarrierPosition != null), Beam.BAD, eventPlayer.augmentBarrierCorner1, eventPlayer.augmentBarrierCorner2, Color.BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Barricade side 1
@@ -117,7 +117,7 @@ macro pushLaserBarricadeContacts():
         # Reuse its slot for the vertical angle after the ray consumes the position.
         #!define barrierImpulseVertical tmp3
         barrierImpulseVertical = (-1 if barrierCollisionPosition.y > eventPlayer.augmentBarrierPosition.y else 1) * (
-            90 + verticalAngleOfDirection(raycastHitNormal(barrierCollisionPosition, barrierCollisionPosition + Vector.DOWN, null, getAllPlayers(), false))
+            90 + verticalAngleOfDirection(raycastHitNormal(barrierCollisionPosition, barrierCollisionPosition + Vector.DOWN, null, null, false))
         )
         if not magnitude(barrierCollisionTarget.getThrottle()):
             # Choose the nearer side. A tie keeps the first reference point.

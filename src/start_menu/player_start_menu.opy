@@ -36,7 +36,7 @@ rule "PLAYER MENU INITIALIZATION":
         eventPlayer.pregameObjectiveVote = objectiveTypeSetting
     eventPlayer.pregamePosition = startCamPos + -1.5 * Vector.UP + ((directionFromAngles(horizontalAngleOfDirection(directionTowards(startCamPos, startPos)) + startMenuSpacingAngle + (eventPlayer.getSlot() * (startMenuSpacingAngle * -2 / (max(getNumberOfSlots(Team.1) - 1, 1)))), 0)) * START_CAM_DISTANCE)
     if not isSpecialGameMode:
-        eventPlayer.pregamePosition = raycastHitPosition(eventPlayer.pregamePosition + 3 * Vector.UP, eventPlayer.pregamePosition, getAllPlayers(), getAllPlayers(), false)
+        eventPlayer.pregamePosition = raycastHitPosition(eventPlayer.pregamePosition + 3 * Vector.UP, eventPlayer.pregamePosition, null, null, false)
     enableDisableAbilities()
 
 

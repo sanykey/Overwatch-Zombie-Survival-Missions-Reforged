@@ -42,7 +42,7 @@ rule "BEHEMOTH (ROAD) TOXIC CLOUD":
         eventPlayer.setStatusEffect(null, Status.STUNNED, 1)
         waitUntil(not eventPlayer.botIsCrowdControlled, 2)
         eventPlayer.botGasProjectilePosition = eventPlayer.getEyePosition()
-        eventPlayer.botGasAimPosition = raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 20 * eventPlayer.sizeScale, null, getAllPlayers(), false)
+        eventPlayer.botGasAimPosition = raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 20 * eventPlayer.sizeScale, null, null, false)
         #Launch Gas Projectile
         chaseAtRate(eventPlayer.botGasProjectilePosition, eventPlayer.botGasAimPosition, 20 * eventPlayer.sizeScale / 3, ChaseRateReeval.NONE)
         resumeBotFacingAndMovement()

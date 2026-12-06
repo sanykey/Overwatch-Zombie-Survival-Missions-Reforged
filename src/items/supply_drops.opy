@@ -21,7 +21,7 @@ macro findSupplyDropLandingPosition():
             # current anchor's range before grounding a point from the snapshot.
             resolveSupplyDropAnchor()
             if distance(supplyDropClosestPlayer, supplyDropCandidatePosition) < 35:
-                supplyDropLandingPosition = raycastHitPosition(supplyDropCandidatePosition + 2 * Vector.UP, supplyDropCandidatePosition + vect(0, 0, 0), getAllPlayers(), getAllPlayers(), false)
+                supplyDropLandingPosition = raycastHitPosition(supplyDropCandidatePosition + 2 * Vector.UP, supplyDropCandidatePosition + vect(0, 0, 0), null, null, false)
                 if supplyDropLandingPosition != null:
                     break
         del supplyDropSearchCandidates[0]
