@@ -430,10 +430,10 @@ macro globalObjectiveEntityManagementMacro():
         hudSubheader(getAllPlayers(), "Objectives Remaining: {0}".format(len(objectivePositionList) - 1) if objectiveTypeSetting != ObjectiveType.BIOMORPHING else "Giant Zombies Remaining: {0}".format(len(objectivePositionList) - 1), HudPosition.TOP, 1, Color.RED, HudReeval.VISIBILITY)
         objectiveEntityIdList.append(getLastCreatedText())
         #Boss icon
-        createIcon(getAllPlayers().filter(lambda _: not isObjectiveComplete), bossesStateList[0].getEyePosition() + Vector.UP if bossesStateList != [] else currentObjectivePosition, Icon.SKULL, IconReeval.VISIBILITY_AND_POSITION, Color.RED)
+        createIcon(getAllPlayers().filter(lambda _: not isObjectiveComplete), bossesStateList[0].getEyePosition() + Vector.UP if bossesStateList else currentObjectivePosition, Icon.SKULL, IconReeval.VISIBILITY_AND_POSITION, Color.RED)
         objectiveEntityIdList.append(getLastCreatedEntity())
         #Boss Distance
-        createInWorldText(getAllPlayers().filter(lambda player: not isObjectiveComplete and (bossesStateList == [] or not player in bossesStateList[0].botPotentialTargetList)), "Distance: {0}m".format(distance(localPlayer, bossesStateList[0] if bossesStateList != [] else currentObjectivePosition)), bossesStateList[0].getPosition() if bossesStateList != [] else currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.RED, SpecVisibility.NEVER)
+        createInWorldText(getAllPlayers().filter(lambda player: not isObjectiveComplete and (not bossesStateList or not player in bossesStateList[0].botPotentialTargetList)), "Distance: {0}m".format(distance(localPlayer, bossesStateList[0] if bossesStateList else currentObjectivePosition)), bossesStateList[0].getPosition() if bossesStateList else currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.RED, SpecVisibility.NEVER)
         objectiveEntityIdList.append(getLastCreatedText())
     #Biomoprhing
     elif objectiveValue == ObjectiveType.BIOMORPHING:

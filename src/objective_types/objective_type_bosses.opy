@@ -45,7 +45,7 @@ rule "BOT BECOMES BOSS":
         eventPlayer.botIsAttached = false
         eventPlayer.detach()
     eventPlayer.setInvisibility(Invis.NONE)
-    if bossesAvailableHeroList == []:
+    if not bossesAvailableHeroList:
         if zombieSetting == ZombieMode.ZOMBIE_SHUFFLE:
             bossesAvailableHeroList = botHeroList
         else:
