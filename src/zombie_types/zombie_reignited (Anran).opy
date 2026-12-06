@@ -85,14 +85,14 @@ rule "ZOMBIES SPAWN AT REIGNITED":
     @Condition (eventPlayer.isUsingUltimate() and eventPlayer.getHero() == Hero.ANRAN) != true
     @Condition eventPlayer.isMissionBoss != true
     @Condition eventPlayer.isActiveMiniboss != true
-    @Condition getPlayersOnHero(Hero.ANRAN, Team.2).any(lambda player: player.botReigniteSpawnPoints != false)
+    @Condition getPlayersOnHero(Hero.ANRAN, Team.2).any(lambda player: player.botReigniteSpawnPoints)
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.botIsCrowdControlled != true
     @Condition eventPlayer.hasStatus(Status.HACKED) != true
     @Condition eventPlayer.botReigniteDestination == false
 
     # Each zombie rolls independently from the first Anran's nonempty snapshot.
-    eventPlayer.botReigniteDestination = random.choice(getPlayersOnHero(Hero.ANRAN, Team.2).filter(lambda player: player.botReigniteSpawnPoints != false)[0].botReigniteSpawnPoints)
+    eventPlayer.botReigniteDestination = random.choice(getPlayersOnHero(Hero.ANRAN, Team.2).filter(lambda player: player.botReigniteSpawnPoints)[0].botReigniteSpawnPoints)
     if eventPlayer.botReigniteDestination == null:
         return
     playEffect(getAllPlayers(), DynamicEffect.BAD_PICKUP_EFFECT, Color.ORANGE, eventPlayer, 0.5)
