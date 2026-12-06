@@ -55,20 +55,20 @@ macro initializeLaserBarricadeAugmentMacro():
     # augmentBarrierPosition: placed barrier center in world coordinates, for collision checks, push points and HP text.
     # augmentBarrierCorner1: first lower corner in world coordinates, for beams and collision geometry.
     # augmentBarrierCorner2: second lower corner in world coordinates, for beams and the along-barrier direction.
-    # augmentBarrierHealth: current barrier health (10000 on placement), for blocking, damage, regeneration and HUD.
+    # Barrier HP stays nonnegative. Contact damage is capped at the remaining HP.
     # HUD lives in AUGMENT HUD (PERMANENT TABLE).
     #Barricade placement visual
     createBeam(eventPlayer.filter(lambda _: eventPlayer.augmentBarrierPlacementCooldown == -1 and eventPlayer.isHoldingButton(Button.INTERACT) and distance(eventPlayer.getEyePosition(), raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 31, null, null, false)) <= 30), Beam.BAD, worldVector(vect(-0.5 * LASER_BARRICADE_AUGMENT_WIDTH, 0.1, 0), eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, null, false)), worldVector(vect(0.5 * LASER_BARRICADE_AUGMENT_WIDTH, 0.1, 0), eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, null, false)), Color.GREEN, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Barricade bottom
     createBeam(getAllPlayers().filter(lambda _: eventPlayer.augmentBarrierPosition != null), Beam.BAD, eventPlayer.augmentBarrierCorner1, eventPlayer.augmentBarrierCorner2, Color.BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Barricade side 1
-    createBeam(getAllPlayers().filter(lambda _: eventPlayer.augmentBarrierHealth > 0), Beam.BAD, eventPlayer.augmentBarrierCorner1 + LASER_BARRICADE_AUGMENT_HEIGHT * Vector.UP, eventPlayer.augmentBarrierCorner1, Color.BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+    createBeam(getAllPlayers().filter(lambda _: eventPlayer.augmentBarrierHealth), Beam.BAD, eventPlayer.augmentBarrierCorner1 + LASER_BARRICADE_AUGMENT_HEIGHT * Vector.UP, eventPlayer.augmentBarrierCorner1, Color.BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Barricade side 2
-    createBeam(getAllPlayers().filter(lambda _: eventPlayer.augmentBarrierHealth > 0), Beam.BAD, eventPlayer.augmentBarrierCorner2, eventPlayer.augmentBarrierCorner2 + LASER_BARRICADE_AUGMENT_HEIGHT * Vector.UP, Color.BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+    createBeam(getAllPlayers().filter(lambda _: eventPlayer.augmentBarrierHealth), Beam.BAD, eventPlayer.augmentBarrierCorner2, eventPlayer.augmentBarrierCorner2 + LASER_BARRICADE_AUGMENT_HEIGHT * Vector.UP, Color.BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Barricade top
-    createBeam(getAllPlayers().filter(lambda _: eventPlayer.augmentBarrierHealth > 0), Beam.BAD, eventPlayer.augmentBarrierCorner2 + LASER_BARRICADE_AUGMENT_HEIGHT * Vector.UP, eventPlayer.augmentBarrierCorner1 + LASER_BARRICADE_AUGMENT_HEIGHT * Vector.UP, Color.BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+    createBeam(getAllPlayers().filter(lambda _: eventPlayer.augmentBarrierHealth), Beam.BAD, eventPlayer.augmentBarrierCorner2 + LASER_BARRICADE_AUGMENT_HEIGHT * Vector.UP, eventPlayer.augmentBarrierCorner1 + LASER_BARRICADE_AUGMENT_HEIGHT * Vector.UP, Color.BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Barricade health
-    createInWorldText(getAllPlayers() if eventPlayer.augmentBarrierHealth > 0 else null, "{0}HP".format(ceil(eventPlayer.augmentBarrierHealth)), eventPlayer.augmentBarrierPosition + Vector.UP, 1.5, Clip.SURFACES, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.BLUE)
+    createInWorldText(getAllPlayers() if eventPlayer.augmentBarrierHealth else null, "{0}HP".format(ceil(eventPlayer.augmentBarrierHealth)), eventPlayer.augmentBarrierPosition + Vector.UP, 1.5, Clip.SURFACES, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.BLUE)
 
 macro barrierHorizontalOffset(target, origin):
     (target - origin) * horizontalMaskConst
@@ -140,7 +140,7 @@ rule "[LASER_BARRICADE AUGMENT] BLOCKS ZOMBIES":
     @Condition eventPlayer.augmentId == Augment.LASER_BARRICADE
     @Condition eventPlayer.augmentBarrierPosition != null
 
-    if eventPlayer.augmentBarrierHealth > 0:
+    if eventPlayer.augmentBarrierHealth:
         # Use scratch for the scan. Only contact passes publish the list for the push loop.
         #!define barrierContacts tmp0
         barrierContacts = getLivingPlayers(Team.2).filter(lambda target: isLaserBarricadeContact(target))
@@ -154,10 +154,10 @@ rule "[LASER_BARRICADE AUGMENT] BLOCKS ZOMBIES":
             loop()
 
     if eventPlayer.augmentBarrierRegenAt == -1:
-        eventPlayer.augmentBarrierRegenAt = getTotalTimeElapsed() + (3 if eventPlayer.augmentBarrierHealth > 0 else 6)
+        eventPlayer.augmentBarrierRegenAt = getTotalTimeElapsed() + (3 if eventPlayer.augmentBarrierHealth else 6)
     if eventPlayer.augmentBarrierRegenAt > 0 and getTotalTimeElapsed() >= eventPlayer.augmentBarrierRegenAt:
         eventPlayer.augmentBarrierRegenAt = 0
-        if eventPlayer.augmentBarrierHealth <= 0:
+        if not eventPlayer.augmentBarrierHealth:
             eventPlayer.augmentBarrierHealth = 1
         chaseAtRate(eventPlayer.augmentBarrierHealth, 10000, 500, ChaseRateReeval.NONE)
     # Idle walls sample less often. Contacts keep the original minimum wait between impulses.
