@@ -96,7 +96,7 @@ rule "SPAWN BOTS":
     botHeroRandomizationMacro()
     if isBotRespawnReady():
         del botSpawnTimeList[0]
-        wait(0.25)
+        waitQuarterSecond()
     else:
         wait(3)
     if ruleCondition:
@@ -151,10 +151,10 @@ rule "SKIP ASSEMBLING HEROES":
             disableInspector()
         setMatchTime(0)
         isPregameSetup = true
-        wait(0.25)
+        waitQuarterSecond()
     if (isSpecialGameMode == true or getCurrentGamemode() == Gamemode.FLASHPOINT) and isInSetup():
         setMatchTime(0)
-        wait(0.25)
+        waitQuarterSecond()
     setMatchTime(3599)
     waitUntil(getPlayers(Team.1).any(lambda player: player.hasSpawned()) and mapGridList != [], Math.INFINITY)
     setMatchTime(PREGAME_VOTING_DURATION + PREGAME_PREPARATION_DURATION)
@@ -177,7 +177,7 @@ rule "PREGAME SPAWN ROOM ROTATION":
     #Records spawn room locations
     while len(attackSpawnRooms) < (2 if getCurrentGamemode() == Gamemode.ASSAULT else 3):
         startForcingSpawn(Team.2, spawnRoomIndex)
-        wait(0.25)
+        waitQuarterSecond()
         getPlayers(Team.2).respawn()
         while not getPlayers(Team.2)[0].isInSpawnRoom():
             wait()
@@ -185,7 +185,7 @@ rule "PREGAME SPAWN ROOM ROTATION":
         spawnRoomIndex++
     #Accounts for first attack spawn rooms generally being bigger than other spawn rooms
     attackSpawnRooms[0] += directionTowards(attackSpawnRooms[0], getObjectivePosition(0)) * 10
-    wait(0.25)
+    waitQuarterSecond()
     destroyAllDummies()
     #Rotates spawn rooms while waiting for game to start
     while isPregameSetup:
@@ -281,7 +281,7 @@ rule "START GAME":
     
     if isInSetup():
         setMatchTime(0)
-        wait(0.25)
+        waitQuarterSecond()
     disableScoring()
     disableAnnouncer()
     pauseMatchTime()
@@ -303,7 +303,7 @@ rule "START GAME":
     biomorphingGoalText = null
     # Preserve the color's original value before the first biogoal.
     biomorphingGoalColor = null
-    wait(0.25)
+    waitQuarterSecond()
     setMatchTime(START_TIME + matchEndTime)
     matchStartReviveEndsAt = getTotalTimeElapsed() + MATCH_START_REVIVE_DURATION
     unpauseMatchTime()

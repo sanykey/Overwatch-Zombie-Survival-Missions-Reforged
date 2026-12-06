@@ -38,7 +38,7 @@ rule "BRUTE, GLADIATOR, AND SMOLDER ALTERNATE ATTACK CONTROL":
         return
     eventPlayer.setPrimaryFireEnabled(true)
     eventPlayer.startForcingButton(Button.ABILITY_2 if eventPlayer.getHero() == Hero.JUNKER_QUEEN else Button.PRIMARY_FIRE)
-    wait(0.25)
+    waitQuarterSecond()
     if eventPlayer.getHero() == Hero.JUNKER_QUEEN:
         wait(7.75)
     eventPlayer.setPrimaryFireEnabled(false)
@@ -140,7 +140,7 @@ def abilityThrowdown():
     eventPlayer.allowButton(Button.MELEE)
     restoreDefaultFacingMovement()
     if eventPlayer.getHero() == Hero.HAZARD:
-        wait(0.25)
+        waitQuarterSecond()
         if eventPlayer.botIsCrowdControlled or eventPlayer.hasStatus(Status.HACKED):
             return
         (getPlayersInRadius(eventPlayer, 2, Team.2, LosCheck.SURFACES).filter(lambda player: player != eventPlayer)).applyImpulse(Vector.UP, 3, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)

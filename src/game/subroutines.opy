@@ -1,4 +1,5 @@
 #!mainFile "../../main.opy"
+subroutine waitQuarterSecond
 subroutine pressAbility1
 subroutine pressAbility2
 subroutine pressPrimaryFire
@@ -667,7 +668,7 @@ def objectivesManagement():
         refreshCurrentObjectiveType()
         bossStateList = []
         satelliteLaserTarget = null
-    wait(0.25)
+    waitQuarterSecond()
     if len(objectivePositionList) == 1:
         objectivePlayerList = []
         objectiveDescription = "Proceed to the extraction point"
@@ -903,7 +904,7 @@ def explosionSequence():
     playEffect(explosionAudience, DynamicEffect.EXPLOSION_SOUND, null, eventPlayer, explosionSoundRadius)
     #Scaled
     playEffect(explosionAudience, DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer, explosionSoundRadius)
-    wait(0.25)
+    waitQuarterSecond()
 
 
 def illariUlt():
@@ -1084,3 +1085,7 @@ def startForwardBotDash():
 def waitUntilBotLandsFromDash():
     waitUntil(eventPlayer.getVerticalSpeed() <= 0, Math.INFINITY)
     eventPlayer.stopThrottleInDirection()
+
+
+def waitQuarterSecond():
+    wait(0.25, Wait.IGNORE_CONDITION)

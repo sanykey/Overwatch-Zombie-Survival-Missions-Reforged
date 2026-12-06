@@ -88,7 +88,7 @@ rule "BEHEMOTH GAS STREAM (BOSS)":
     eventPlayer.botSpecialTargetList.startDamageOverTime(eventPlayer, 2.5, eventPlayer.botBiteDamage * 0.1)
     if eventPlayer.damageOverTimeRemaining < 2.5 and eventPlayer.botSpecialTargetList != []:
         eventPlayer.damageOverTimeRemaining = 2.5
-    wait(0.25)
+    waitQuarterSecond()
     if ruleCondition:
         loop()
 

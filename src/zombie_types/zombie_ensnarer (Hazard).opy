@@ -29,7 +29,7 @@ rule "ENSNARER (HAZARD) BLOCKS PLAYERS":
         wait(8)
     else:
         eventPlayer.startFacing(directionTowards(eventPlayer, eventPlayer.botTarget) + -0.3 * Vector.UP, 999)
-        wait(0.25)
+        waitQuarterSecond()
         pressAbility2()
         eventPlayer.botAbilityCooldown += 7
         restoreDefaultFacingMovement()

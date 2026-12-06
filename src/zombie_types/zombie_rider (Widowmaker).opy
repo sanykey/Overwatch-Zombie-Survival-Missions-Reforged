@@ -65,15 +65,15 @@ rule "RIDER USE GRAPPLING HOOK":
     eventPlayer.setFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botRiderGrapplePosition), Relativity.TO_WORLD)
     pressAbility1()
     waitUntil(eventPlayer.isUsingAbility1(), 1)
-    wait(0.25)
+    waitQuarterSecond()
     eventPlayer.botIsFacingOverridden = false
     startRule(restoreDefaultFacingMovement, StartRuleBehavior.NOOP)
     waitUntil(not eventPlayer.isUsingAbility1() or distance(eventPlayer, eventPlayer.botTarget) < 4 or distance(eventPlayer, eventPlayer.botRiderGrapplePosition) < 3.5, 3)
     if eventPlayer.isUsingAbility1():
         eventPlayer.startForcingButton(Button.JUMP)
-        wait(0.25)
+        waitQuarterSecond()
         eventPlayer.stopForcingButton(Button.JUMP)
     eventPlayer.setAbilityCooldown(Button.ABILITY_1, 8)
-    wait(0.25)
+    waitQuarterSecond()
     if ruleCondition:
         loop()

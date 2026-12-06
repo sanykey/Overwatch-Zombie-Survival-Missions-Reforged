@@ -49,7 +49,7 @@ rule "BOT BECOMES ZOMBIE EGG":
         zombieEggStateList[1] = distance(eventPlayer, eventPlayer.getEyePosition())
         if not eventPlayer.isUsingAbility1() and eventPlayer.isAlive():
             pressAbility1()
-        wait(0.25)
+        waitQuarterSecond()
         waitUntil(isObjectiveComplete or not eventPlayer.isUsingAbility1(), Math.INFINITY)
 
 

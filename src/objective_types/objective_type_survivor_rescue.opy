@@ -99,7 +99,7 @@ rule "SURVIVOR TO BE RESCUED DIES":
     
     eventPlayer.teleport(nearestWalkablePosition(eventPlayer.getPosition()))
     eventPlayer.resurrect()
-    wait(0.25)
+    waitQuarterSecond()
     if eventPlayer.isDead():
         loop()
 
@@ -126,7 +126,7 @@ rule "SURVIVOR FOLLOW TARGET":
         #Add surivor to player target list
         playerTargetList.append(rescueSurvivor)
         objectiveRad = 30
-    wait(0.25)
+    waitQuarterSecond()
     if ruleCondition:
         loop()
     #Remove survivor from player target list

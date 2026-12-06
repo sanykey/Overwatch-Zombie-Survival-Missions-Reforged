@@ -111,7 +111,7 @@ rule "EFFECTS/TEXTS":
     @Condition eventPlayer.isDummy() == false
     @Condition eventPlayer.isHeroSwitchRespawn == false
     
-    wait(0.25)
+    waitQuarterSecond()
     #Infected aura
     createEffect(getAllPlayers().filter(lambda _: eventPlayer.isInfected), Effect.BAD_AURA, Color.BLACK if eventPlayer.enhancementId == Enhancement.ZOMBIE_HYBRID else Color.LIME_GREEN, eventPlayer, 0.1 if localPlayer == eventPlayer else 0.5, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Need revive text
@@ -246,7 +246,7 @@ rule "PLAYER CLEARS DAMAGE OVER TIME":
     
     eventPlayer.stopAllDamageOverTime()
     eventPlayer.clearStatusEffect(Status.BURNING)
-    wait(0.25)
+    waitQuarterSecond()
     if ruleCondition:
         loop()
 

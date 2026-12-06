@@ -68,7 +68,7 @@ def findSupplyDropLandingPosition():
                 if supplyDropLandingPosition != null:
                     break
         del supplyDropSearchCandidates[0]
-        wait(0.25)
+        waitQuarterSecond()
     supplyDropSearchCandidates = []
 
 

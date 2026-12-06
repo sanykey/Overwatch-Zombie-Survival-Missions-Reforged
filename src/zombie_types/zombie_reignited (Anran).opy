@@ -73,7 +73,7 @@ rule "REIGNITED USES ULTIMATE NEAR PLAYER":
         eventPlayer.botReigniteSpawnPoints = mapGridList.filter(
             lambda point: abs(distance(eventPlayer, point) - 4.5) < 2.5
         )
-    wait(0.25)
+    waitQuarterSecond()
     eventPlayer.botReigniteSpawnPoints = []
     waitForUltimateEnd()
     eventPlayer.addHealthPool(Health.ARMOR, 100, false, false)

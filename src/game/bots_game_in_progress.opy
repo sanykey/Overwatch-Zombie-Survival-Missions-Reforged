@@ -175,7 +175,7 @@ rule "BOT DIES":
         eventPlayer.botIsTeleportConfirmed = false
     eventPlayer.botIsTeleporting = true
     eventPlayer.teleport(vect(500, 50, 500))
-    wait(0.25)
+    waitQuarterSecond()
     eventPlayer.resurrect()
 
 
@@ -541,7 +541,7 @@ def teleportBots():
                     break
                 else:
                     eventPlayer.botTeleportPosition = nearestWalkablePosition(eventPlayer.botTeleportCenter + directionFromAngles(random.uniform(0, 360), random.uniform(-20, 10)) * random.uniform(0, BOT_MAX_TELEPORT_RANGE))
-                wait(0.25)
+                waitQuarterSecond()
             if playerTargetList.all(lambda x: distance(eventPlayer.botTeleportPosition, x) > 10) and playerTargetList.filter(lambda x: x.isInViewAngle(eventPlayer.botTeleportPosition, 55)).all(lambda x: not isInLoS(x.getEyePosition(), eventPlayer.botTeleportPosition + losOffsetConst)):
                 eventPlayer.teleport(eventPlayer.botTeleportPosition)
                 eventPlayer.botIsTeleporting = false

@@ -17,8 +17,8 @@ def ultimateCharger():
         while getTotalTimeElapsed() < eventPlayer.powerUpUltimateEndsAt:
             if eventPlayer.getUltCharge() < 100:
                 eventPlayer.setUltCharge(eventPlayer.getUltCharge() + 4)
-            wait(0.25)
-        wait(0.25)
+            waitQuarterSecond()
+        waitQuarterSecond()
         if getTotalTimeElapsed() >= eventPlayer.powerUpUltimateEndsAt:
             break
     destroyHudText(eventPlayer.powerUpUltimateChargerHudId)

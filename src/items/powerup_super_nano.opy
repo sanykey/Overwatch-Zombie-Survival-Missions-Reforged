@@ -35,7 +35,7 @@ def superNano():
         if eventPlayer.isDead():
             # Expire on death but keep ownership of the modifiers until cleanup.
             eventPlayer.powerUpSuperNanoEndsAt = getTotalTimeElapsed()
-        wait(0.25)
+        waitQuarterSecond()
         # A refresh during the cleanup delay keeps the same modifiers and HUD.
         if getTotalTimeElapsed() >= eventPlayer.powerUpSuperNanoEndsAt:
             break

@@ -30,7 +30,7 @@ rule "SMOLDER (WINSTON) SEES PLAYER":
     stopChasing(eventPlayer.botSmolderAnger)
     playEffect(getAllPlayers(), DynamicEffect.EXPLOSION_SOUND, null, eventPlayer, 50)
     playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.RED, eventPlayer, 1.5 * eventPlayer.sizeScale)
-    wait(0.25)
+    waitQuarterSecond()
     eventPlayer.clearStatusEffect(Status.UNKILLABLE)
     kill(eventPlayer)
 
@@ -50,7 +50,7 @@ rule "SMOLDER ACTIVATES FROM DAMAGE":
     eventPlayer.botLastTarget = attacker
     eventPlayer.botTarget = attacker
     smolderBoost()
-    wait(0.25)
+    waitQuarterSecond()
     restoreDefaultFacingMovement()
     wait(5)
     pressAbility1()
@@ -81,7 +81,7 @@ rule "SMOLDER BOSS SLAM":
         if not eventPlayer.botIsCrowdControlled and not eventPlayer.hasStatus(Status.HACKED):
             eventPlayer.applyImpulse(Vector.DOWN, 4, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
             waitUntil(eventPlayer.isOnGround(), 2)
-    wait(0.25)
+    waitQuarterSecond()
     eventPlayer.botSmolderState = 0
     wait(4)
 

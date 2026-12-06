@@ -49,7 +49,7 @@ rule "BLASTER (PHARAH) CHARGES ROCKET THEN FIRES":
             eventPlayer.setUltCharge(100)
             eventPlayer.setProjectileSpeed(35)
             pressUltimate()
-            wait(0.25)
+            waitQuarterSecond()
         waitUntil(not eventPlayer.isUsingUltimate(), 5)
         eventPlayer.setAbilityCooldown(Button.ABILITY_1, 4)
     else:

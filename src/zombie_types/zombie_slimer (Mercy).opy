@@ -68,7 +68,7 @@ rule "SLIMER (MERCY) TENTACLE GRAB":
     if eventPlayer in bossStateList and eventPlayer.isUsingUltimate():
         if eventPlayer.slimerTentacleReturnCheckIndex >= SLIMER_TENTACLE_RETURN_CHECKS:
             restoreBotThrottle()
-        wait(0.25)
+        waitQuarterSecond()
     else:
         restoreBotThrottle()
         wait(2.25 if eventPlayer.botTarget.isInAir() else 4.5)

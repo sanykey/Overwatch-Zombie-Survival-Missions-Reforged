@@ -31,4 +31,4 @@ rule "CARRION (JETPACK CAT) TRANSPORT":
 
     # Teammates request transport, not just the cat. Preserve the source's one-shot input.
     eventPlayer.forceButtonPress(Button.INTERACT)
-    wait(0.25)
+    waitQuarterSecond()

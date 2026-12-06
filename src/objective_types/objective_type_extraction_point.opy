@@ -107,7 +107,7 @@ rule "WIN/LOSS CONDITIONS":
     if not hasExtractionSurvivors():
         getPlayers(Team.1).teleport(500 * Vector.UP)
         getAllPlayers().setInvisibility(Invis.ALL)
-        wait(0.25)
+        waitQuarterSecond()
         getPlayers(Team.1).resurrect()
         getPlayers(Team.1).startCamera(mapGridList + ((directionFromAngles(localPlayer.getHorizontalFacingAngle() * -2 + getTotalTimeElapsed() * -7.5, -30)) * 200), mapGridList, 10)
         startRule(nukeMap, StartRuleBehavior.NOOP)

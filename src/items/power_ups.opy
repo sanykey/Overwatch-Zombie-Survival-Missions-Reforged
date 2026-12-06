@@ -273,7 +273,7 @@ rule "PLAYER DROPS POWER UP (DEATH)":
     # drop position immediately for Scavenger instead of waiting for the corpse.
     if eventPlayer.augmentId != Augment.SCAVENGER:
         while not eventPlayer.isOnGround():
-            wait(0.25)
+            waitQuarterSecond()
     dropCarriedPowerUps()
 
 

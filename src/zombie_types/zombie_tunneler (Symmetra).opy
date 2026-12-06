@@ -25,4 +25,4 @@ rule "TUNNELER PORTAL LETS ZOMBIES THROUGH":
     @Condition isHeroBeingPlayed(Hero.SYMMETRA, Team.2) == true
 
     eventPlayer.forceButtonPress(Button.INTERACT)
-    wait(0.25)
+    waitQuarterSecond()

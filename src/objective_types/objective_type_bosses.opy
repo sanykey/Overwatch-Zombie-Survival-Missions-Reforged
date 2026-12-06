@@ -81,7 +81,7 @@ rule "BOT BECOMES BOSS":
     waitUntil(eventPlayer.isOnGround(), 1)
     bossesStateList[1] = distance(eventPlayer, eventPlayer.getEyePosition())
     waitUntil(eventPlayer.botTarget == null, 1)
-    wait(0.25)
+    waitQuarterSecond()
     # Wake on a visible target or health loss. Actual max health may differ from botBaseHealth.
     waitUntil(eventPlayer.botTarget != null or eventPlayer.getNormalizedHealth() < 1, Math.INFINITY)
     eventPlayer.clearStatusEffect(Status.ROOTED)

@@ -21,7 +21,7 @@ rule "BASIC (REAPER) SHADOW STEP (BOSS)":
             break
         pressAbility2()
     pressAbility1()
-    wait(0.25)
+    waitQuarterSecond()
     beginBotOverride()
     eventPlayer.startFacing(Vector.RIGHT, 180, Relativity.TO_PLAYER)
     while eventPlayer.isUsingAbility1():

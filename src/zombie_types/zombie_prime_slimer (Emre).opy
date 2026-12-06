@@ -49,7 +49,7 @@ rule "PRIME SLIMER (EMRE) FLIGHT (BOSS)":
                     eventPlayer.botAbilityTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer, eventPlayer.botAbilityTarget)), -20), 0.75, Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
             wait(0.032)
         resumeBotMovementAndFacing()
-        wait(0.25)
+        waitQuarterSecond()
     restoreBotThrottle()
     wait(10)
     if ruleCondition:

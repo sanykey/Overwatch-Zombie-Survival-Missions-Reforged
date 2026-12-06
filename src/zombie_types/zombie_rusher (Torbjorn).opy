@@ -34,7 +34,7 @@ rule "RUSHER MOLTEN CORE (BOSS)":
     while not eventPlayer.isUsingAbility2():
         waitUntil(not eventPlayer.isMeleeing() and not eventPlayer.botIsCrowdControlled, Math.INFINITY)
         pressAbility2()
-        wait(0.25)
+        waitQuarterSecond()
         if eventPlayer.isDead():
             return
     eventPlayer.addHealthPool(Health.ARMOR, 1000, false)
@@ -47,11 +47,11 @@ rule "RUSHER MOLTEN CORE (BOSS)":
     while not eventPlayer.isUsingUltimate() and eventPlayer.isAlive():
         waitUntil(not eventPlayer.isMeleeing() and not eventPlayer.botIsCrowdControlled, Math.INFINITY)
         pressUltimate()
-        wait(0.25)
+        waitQuarterSecond()
     wait(1)
     while eventPlayer.isUsingUltimate():
         pressPrimaryFire()
-        wait(0.25)
+        waitQuarterSecond()
     eventPlayer.cancelPrimaryAction()
     eventPlayer.clearStatusEffect(Status.ROOTED)
     resumeBotFacingAndMovement()
