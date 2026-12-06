@@ -350,11 +350,8 @@ def setObjectiveType():
     waitUntil(isGameInProgress() and not isPregameSetup, Math.INFINITY)
     #Create objective positions
     while len(objectiveTypeList) < createWorkshopSettingInt("General", "Number of Objectives", DEFAULT_OBJECTIVE_COUNT, 0, 100) + 1:
-        if objectiveTypeSetting != ObjectiveType.MIXED_OBJECTIVES:
-            objectiveTypeList.append(objectiveTypeSetting)
-        else:
-            # Exclude at most the last pool-size minus one assignments.
-            objectiveTypeList.append(random.choice(mixedObjectiveTypeList.exclude(objectiveTypeList.filter(lambda _, i: i > len(objectiveTypeList) - len(mixedObjectiveTypeList)))))
+        # Exclude at most the last pool-size minus one assignments.
+        objectiveTypeList.append(objectiveTypeSetting if objectiveTypeSetting != ObjectiveType.MIXED_OBJECTIVES else random.choice(mixedObjectiveTypeList.exclude(objectiveTypeList.filter(lambda _, i: i > len(objectiveTypeList) - len(mixedObjectiveTypeList)))))
         refreshCurrentObjectiveType()
         missionPlacementAttemptCount = 0
         while len(objectivePositionList) < len(objectiveTypeList):
