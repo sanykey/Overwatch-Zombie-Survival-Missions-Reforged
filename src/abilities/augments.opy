@@ -30,7 +30,7 @@ rule "CROUCH + INTERACT (LASER BARRICADE)":
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.isHoldingButton(Button.CROUCH) == true
     @Condition eventPlayer.isHoldingButton(Button.INTERACT) == true
-    @Condition (eventPlayer.enhancementId != Enhancement.WRESTLER or eventPlayer.enhancementCarryState == WrestlerCarryState.NONE) == true
+    @Condition (eventPlayer.enhancementId != Enhancement.WRESTLER or not eventPlayer.enhancementCarryState) == true
     @Condition canPlaceLaserBarricade() == true
 
     placeLaserBarricadeAugmentMacro()
