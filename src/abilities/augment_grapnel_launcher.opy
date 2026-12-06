@@ -38,25 +38,25 @@ macro useGrapnelLauncherMacro():
     # Keep world/player collisions and attack inputs intact. Only an active pull
     # updates movement; every exit reaches cleanup, even after releasing the chord.
     # Teams are fixed for the match, so the locked target's team cannot change.
-    checkGrapnelCaster()
-    while (
-        isGameplayActive and grapnelCasterCanMove
-        and eventPlayer.augmentGrapnelTarget.isAlive()
-        and (eventPlayer.augmentGrapnelTarget.getTeam() == Team.1 or not eventPlayer.augmentGrapnelTarget.botIsTeleporting)
-        and getTotalTimeElapsed() < eventPlayer.augmentMovementReadyAt - (AUGMENT_GRAPNEL_COOLDOWN - AUGMENT_GRAPNEL_TIMEOUT)
-    ):
+    while isGameplayActive and getTotalTimeElapsed() < eventPlayer.augmentMovementReadyAt - (AUGMENT_GRAPNEL_COOLDOWN - AUGMENT_GRAPNEL_TIMEOUT):
+        checkGrapnelCaster()
+        # The target slot remains owned by this pull across its waits.
+        #!define currentGrapnelTarget tmp0
+        currentGrapnelTarget = eventPlayer.augmentGrapnelTarget
+        if not grapnelCasterCanMove or not currentGrapnelTarget.isAlive() or (currentGrapnelTarget.getTeam() != Team.1 and currentGrapnelTarget.botIsTeleporting):
+            break
         # These endpoints are used only in this iteration, before damage or a wait.
         #!define grapnelPullOrigin tmp1
         #!define grapnelPullAnchor tmp2
         grapnelPullOrigin = augmentGrapnelCenter(eventPlayer)
-        grapnelPullAnchor = augmentGrapnelCenter(eventPlayer.augmentGrapnelTarget)
+        grapnelPullAnchor = augmentGrapnelCenter(currentGrapnelTarget)
         if not isInLoS(grapnelPullOrigin, grapnelPullAnchor):
             break
-        if distance(grapnelPullOrigin, grapnelPullAnchor) <= 1.5 * eventPlayer.sizeScale + 0.5 * eventPlayer.augmentGrapnelTarget.sizeScale:
+        if distance(grapnelPullOrigin, grapnelPullAnchor) <= 1.5 * eventPlayer.sizeScale + 0.5 * currentGrapnelTarget.sizeScale:
             playAugmentPushRing()
             # The impact uses the same tmp3 as damageWithEnhancements; its handler preserves the victim.
             #!define grapnelImpactTarget tmp3
-            grapnelImpactTarget = eventPlayer.augmentGrapnelTarget
+            grapnelImpactTarget = currentGrapnelTarget
             # Pull endpoints are consumed. Reuse scratch for the wave before the direct hit.
             #!define grapnelPushTargets tmp0
             #!define grapnelPushTargetIndex tmp1
@@ -88,7 +88,6 @@ macro useGrapnelLauncherMacro():
         augmentGrapnelVelocityDelta = directionTowards(grapnelPullOrigin, grapnelPullAnchor) * AUGMENT_GRAPNEL_SPEED - eventPlayer.getVelocity()
         eventPlayer.applyImpulse(augmentGrapnelVelocityDelta, magnitude(augmentGrapnelVelocityDelta), Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
         wait(0.05, Wait.IGNORE_CONDITION)
-        checkGrapnelCaster()
     grapnelExitUpSpeed = 0
     grapnelCleanup:
     destroyEffect(eventPlayer.augmentGrapnelState[1])
