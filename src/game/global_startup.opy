@@ -37,7 +37,7 @@ macro enableEnhancementsMacro():
 
 
 macro isBotRespawnReady():
-    botSpawnTimeList != [] and botSpawnTimeList[0] <= getTotalTimeElapsed()
+    botSpawnTimeList and botSpawnTimeList[0] <= getTotalTimeElapsed()
 
 
 macro botHeroRandomizationMacro():
