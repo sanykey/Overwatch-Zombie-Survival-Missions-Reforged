@@ -77,7 +77,7 @@ rule "BRUTE, GLADIATOR, SUCESSOR, ENSNARER AND PROTECTOR USE ABILITIY (MINIBOSS)
     @Condition eventPlayer.isOnGround() == true
     @Condition angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition())) < 20
     @Condition distance(eventPlayer, eventPlayer.botTarget) < 30 * eventPlayer.sizeScale
-    @Condition eventPlayer in miniBossList == true
+    @Condition eventPlayer.isActiveMiniboss == true
     @Condition eventPlayer.getHero() in [Hero.REINHARDT, Hero.JUNKER_QUEEN, Hero.KIRIKO, Hero.DOOMFIST, Hero.HAZARD] == true
 
     playEffect(getAllPlayers(), DynamicEffect.BAD_PICKUP_EFFECT, Color.ORANGE, eventPlayer, 2.5)
@@ -101,7 +101,7 @@ rule "CHARGER, STRIKER, SUCCESSOR USE ULT ON POINT (MINIBOSS)":
     @Event eachPlayer
     @Team 2
     @Condition eventPlayer.isAlive() == true
-    @Condition eventPlayer in miniBossList == true
+    @Condition eventPlayer.isActiveMiniboss == true
     @Condition (distance(eventPlayer, currentObjectivePosition) <= objectiveRad or len(objectivePositionList) == 1 and eventPlayer.isOnObjective()) == true
     @Condition eventPlayer.getHero() in [Hero.DOOMFIST, Hero.WRECKING_BALL, Hero.MAUGA] == true
 

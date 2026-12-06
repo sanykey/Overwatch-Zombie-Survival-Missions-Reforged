@@ -158,7 +158,7 @@ rule "BOT DIES":
             showdownCapturePercent += 10 if eventPlayer.botBaseHealth > 500 else eventPlayer.botBaseHealth * (0.04 if difficultySetting <= Difficulty.HARD else 0.035)
             smallMessage(getAllPlayers(), " {0}  Kill Bonus".format(iconString(Icon.PLUS)))
             #Miniboss kill bonus
-            if eventPlayer in miniBossList:
+            if eventPlayer.isActiveMiniboss:
                 showdownCapturePercent += 10
             playEffect(getAllPlayers(), DynamicEffect.BUFF_EXPLOSION_SOUND, null, currentObjectivePosition, 100)
     wait(3 if eventPlayer.getHero() in [Hero.SYMMETRA, Hero.ANA] else 0)
@@ -168,6 +168,7 @@ rule "BOT DIES":
     eventPlayer.stopThrottleInDirection()
     eventPlayer.stopFacing()
     if not eventWasEnvironment or attacker.getTeam() == Team.1:
+        eventPlayer.isActiveMiniboss = false
         miniBossList.remove(eventPlayer)
         retireDeadBot()
         return
@@ -288,7 +289,7 @@ rule "BOT TAKES DAMAGE AND SWITCHES TARGETS":
     @Event playerTookDamage
     @Team 2
     @Condition eventPlayer.botTarget != null
-    @Condition (attacker != eventPlayer.botTarget or eventPlayer in miniBossList) == true
+    @Condition (attacker != eventPlayer.botTarget or eventPlayer.isActiveMiniboss) == true
     @Condition eventPlayer.isAlive() == true
     @Condition attacker.getTeam() != victim.getTeam()
     
@@ -454,7 +455,7 @@ rule "BOTS INFLICT DAMAGE OVER TIME (INFECTION LEVEL MANAGEMENT)":
     # Bulk stacks raise the infection threshold with native max health; only overheal above it protects.
     # Keep initialMaxHealth native for Hitchhiker pools and Nemesis detection.
     if isMeleeInfectionEnabled and not eventPlayer.hasStatus(Status.HACKED) and not victim.isDummy() and (victim.enhancementId == Enhancement.ZOMBIE_HYBRID or victim.getHealth() <= (victim.getMaxHealth() if victim.hitchhikerPassenger else victim.initialMaxHealth * (min(BULKING_SEASON_MAX_HP_MULTIPLIER, 1 + victim.enhancementBulkStacks * (BULKING_SEASON_HP_PER_STACK_PCT / 100)) if victim.enhancementId == Enhancement.BULKING_SEASON else 1))):
-        victim.infectionLevel += (2 if eventPlayer.isMissionBoss or eventPlayer in miniBossList or eventPlayer.botMutationId == 4 else 1) / ((3 if not victim.isInfected and victim.getHero() in [Hero.REINHARDT, Hero.HAZARD, Hero.VENDETTA, Hero.DMON] else 2) if victim.enhancementId != Enhancement.ZOMBIE_HYBRID else 1)
+        victim.infectionLevel += (2 if eventPlayer.isMissionBoss or eventPlayer.isActiveMiniboss or eventPlayer.botMutationId == 4 else 1) / ((3 if not victim.isInfected and victim.getHero() in [Hero.REINHARDT, Hero.HAZARD, Hero.VENDETTA, Hero.DMON] else 2) if victim.enhancementId != Enhancement.ZOMBIE_HYBRID else 1)
         if not victim.isInfected and victim.infectionLevel >= 1:
             victim.isInfected = true
 
@@ -605,7 +606,7 @@ def updateBotSpawnPoints():
 rule "MINIBOSS MESSAGE":
     @Event eachPlayer
     @Team 2
-    @Condition eventPlayer in miniBossList == true
+    @Condition eventPlayer.isActiveMiniboss == true
     @Condition currentObjectiveType != ObjectiveType.SHOWDOWN
     @Condition isGameplayActive == true
     @Condition eventPlayer.botIsInitializing != false

@@ -84,7 +84,7 @@ rule "ZOMBIES SPAWN AT REIGNITED":
     @Team 2
     @Condition (eventPlayer.isUsingUltimate() and eventPlayer.getHero() == Hero.ANRAN) != true
     @Condition eventPlayer.isMissionBoss != true
-    @Condition eventPlayer in miniBossList != true
+    @Condition eventPlayer.isActiveMiniboss != true
     @Condition getPlayersOnHero(Hero.ANRAN, Team.2).any(lambda player: player.botReigniteSpawnPoints != false)
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.botIsCrowdControlled != true

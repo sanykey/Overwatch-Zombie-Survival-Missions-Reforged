@@ -21,7 +21,7 @@ macro useWrestlerPull():
     wrestlerPullTarget.setStatusEffect(eventPlayer, Status.KNOCKED_DOWN, WRESTLER_PULL_KNOCKDOWN)
     damage(wrestlerPullTarget, eventPlayer, WRESTLER_PULL_DAMAGE)
     # Bosses and minibosses take damage and knockdown without the impulse.
-    if not wrestlerPullTarget.isMissionBoss and wrestlerPullTarget not in miniBossList:
+    if not wrestlerPullTarget.isMissionBoss and not wrestlerPullTarget.isActiveMiniboss:
         # Strength scales with distance, approaching zero at contact.
         # Keep the pull's horizontal bearing with a fixed 15-degree upward pitch.
         wrestlerPullTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(wrestlerPullTarget, eventPlayer)), -15), distance(wrestlerPullTarget, eventPlayer) * WRESTLER_PULL_FORCE_MULTIPLIER, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
@@ -59,7 +59,7 @@ def useWrestlerGrabOrThrow():
     wrestlerGrabTarget.setStatusEffect(
         eventPlayer,
         Status.KNOCKED_DOWN,
-        WRESTLER_BOSS_GRAB_DURATION if wrestlerGrabTarget.isMissionBoss or wrestlerGrabTarget in miniBossList else WRESTLER_GRAB_DURATION
+        WRESTLER_BOSS_GRAB_DURATION if wrestlerGrabTarget.isMissionBoss or wrestlerGrabTarget.isActiveMiniboss else WRESTLER_GRAB_DURATION
     )
     # Attachment offsets are local; use eye height to follow hero size changes.
     wrestlerGrabTarget.attachTo(eventPlayer, localVector(eventPlayer.getEyePosition(), eventPlayer, Transform.ROTATION_AND_TRANSLATION) + vect(0, 0.6, 1))

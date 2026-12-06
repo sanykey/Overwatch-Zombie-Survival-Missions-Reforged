@@ -7,7 +7,7 @@ subroutine bossReturn
 
 
 macro canSpawnAsObjectiveBoss(player):
-    player.hasSpawned() and not player.botIsTeleporting and not player.botTarget and player not in miniBossList
+    player.hasSpawned() and not player.botIsTeleporting and not player.botTarget and not player.isActiveMiniboss
 
 
 rule "SPAWN BOSS":
@@ -42,6 +42,7 @@ rule "BOT BECOMES BOSS":
     @Condition isObjectiveComplete == false
     @Condition eventPlayer.isMissionBoss == true
     
+    eventPlayer.isActiveMiniboss = false
     miniBossList.remove(eventPlayer)
     if eventPlayer.botIsAttached:
         eventPlayer.botIsAttached = false
