@@ -218,7 +218,6 @@ rule "VARIABLE ASSIGNMENT":
         walkCenter = getObjectivePosition(getCurrentObjective())
     startRule(generateMapGrid, StartRuleBehavior.NOOP)
     #objectiveValue = ObjectiveType.NO_PREFERENCE  #Uninitialized Workshop variables already compare equal to 0 at match start.
-    objectiveEntityIdList = []
     botSpawnPointList = []
     botSpawnWaypointList = []
     botSpawnPointLoadUntilList = []
@@ -247,7 +246,6 @@ rule "VARIABLE ASSIGNMENT":
     supplyPowerUpEffectIdList = []
     supplyPowerUpTextIdList = []
     playerTargetList = []
-    bossesAvailableHeroList = []
     botSpawnTimeList = []
     customTeleportPositionList = []
     enableMutationsMacro()
