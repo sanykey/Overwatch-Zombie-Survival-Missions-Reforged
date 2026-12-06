@@ -1,53 +1,9 @@
 #!mainFile "../../main.opy"
 
-subroutine findSupplyDropLandingPosition
-
 #!define SUPPLY_DROP_SEARCH_LIMIT 12
 
 
-rule "GENERATE SUPPLY DROPS":
-    #Only activates if last supply drop has been opened
-    @Condition isSupplyDropOpen == true
-    #Waits for all objectives to be determined before activating
-    @Condition isGameplayActive == true
-    #Limited to 12 power ups on the ground at a time
-    @Condition len(supplyPowerUpPositionList) < 12
-    
-    # Stop the next-drop delay early if gameplay ends.
-    waitUntil(not isGameplayActive, 30)
-    if not isGameplayActive:
-        return
-    supplyDropLandingPosition = null
-    supplyDropPosition = null
-    isSupplyDropOpen = false
-    # The full generation delay is 120-150 seconds.
-    waitUntil(not isGameplayActive, random.uniform(1.5, 2) * 60)
-    findSupplyDropLandingPosition()
-    if supplyDropLandingPosition == null:
-        # Release the pending drop and let the next normal cycle try again.
-        isSupplyDropOpen = true
-        if ruleCondition:
-            loop()
-        return
-    if DEBUG_ENABLE_INSPECTOR:
-        logToInspector(f"[supply drop] Starting descent to {supplyDropLandingPosition}")
-    supplyDropPosition = supplyDropLandingPosition + 200 * Vector.UP
-    chaseOverTime(supplyDropPosition, supplyDropLandingPosition, 15)
-    bigMessage(getPlayers(Team.1), "Supply drop incoming!")
-    waitUntil(supplyDropPosition == supplyDropLandingPosition, Math.INFINITY)
-    stopChasing(supplyDropPosition)
-    playEffect(getPlayers(Team.1), DynamicEffect.RING_EXPLOSION, Color.AQUA, supplyDropLandingPosition, 4)
-    playEffect(getPlayers(Team.1), DynamicEffect.RING_EXPLOSION_SOUND, null, supplyDropLandingPosition, 50)
-    wait(10, Wait.RESTART_WHEN_TRUE)
-    if len(supplyPowerUpPositionList) < 12:
-        loop()
-
-
-def findSupplyDropLandingPosition():
-    @Name "findSupplyDropLandingPosition"
-
-    if not isGameplayActive or not playerTargetList:
-        return
+macro findSupplyDropLandingPosition():
     # Build the grid snapshot once. The closest player and candidate are
     # synchronous scratch, consumed before the next wait.
     #!define supplyDropClosestPlayer tmp0
@@ -70,6 +26,45 @@ def findSupplyDropLandingPosition():
         del supplyDropSearchCandidates[0]
         waitQuarterSecond()
     supplyDropSearchCandidates = []
+
+
+rule "GENERATE SUPPLY DROPS":
+    #Only activates if last supply drop has been opened
+    @Condition isSupplyDropOpen == true
+    #Waits for all objectives to be determined before activating
+    @Condition isGameplayActive == true
+    #Limited to 12 power ups on the ground at a time
+    @Condition len(supplyPowerUpPositionList) < 12
+    
+    # Stop the next-drop delay early if gameplay ends.
+    waitUntil(not isGameplayActive, 30)
+    if not isGameplayActive:
+        return
+    supplyDropLandingPosition = null
+    supplyDropPosition = null
+    isSupplyDropOpen = false
+    # The full generation delay is 120-150 seconds.
+    waitUntil(not isGameplayActive, random.uniform(1.5, 2) * 60)
+    if isGameplayActive and playerTargetList:
+        findSupplyDropLandingPosition()
+    if supplyDropLandingPosition == null:
+        # Release the pending drop and let the next normal cycle try again.
+        isSupplyDropOpen = true
+        if ruleCondition:
+            loop()
+        return
+    if DEBUG_ENABLE_INSPECTOR:
+        logToInspector(f"[supply drop] Starting descent to {supplyDropLandingPosition}")
+    supplyDropPosition = supplyDropLandingPosition + 200 * Vector.UP
+    chaseOverTime(supplyDropPosition, supplyDropLandingPosition, 15)
+    bigMessage(getPlayers(Team.1), "Supply drop incoming!")
+    waitUntil(supplyDropPosition == supplyDropLandingPosition, Math.INFINITY)
+    stopChasing(supplyDropPosition)
+    playEffect(getPlayers(Team.1), DynamicEffect.RING_EXPLOSION, Color.AQUA, supplyDropLandingPosition, 4)
+    playEffect(getPlayers(Team.1), DynamicEffect.RING_EXPLOSION_SOUND, null, supplyDropLandingPosition, 50)
+    wait(10, Wait.RESTART_WHEN_TRUE)
+    if len(supplyPowerUpPositionList) < 12:
+        loop()
 
 
 rule "EFFECT/TEXT (GLOBAL)":
