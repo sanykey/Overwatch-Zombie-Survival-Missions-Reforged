@@ -22,7 +22,7 @@ rule "PYROTECHNIC APPLIES DAMAGE":
 
     #!define pyroBurnTarget tmp0
     #!define pyroBurnDamagePerSecond tmp1
-    while eventPlayer.enhancementPyroHitList != []:
+    while eventPlayer.enhancementPyroHitList:
         pyroBurnTarget = eventPlayer.enhancementPyroHitList[0]
         if pyroBurnTarget.isAlive():
             pyroBurnDamagePerSecond = min(4 * len(eventPlayer.enhancementPyroHitList.filter(lambda x: x == pyroBurnTarget)), 30)

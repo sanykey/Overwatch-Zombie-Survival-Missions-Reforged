@@ -295,7 +295,7 @@ rule "PLAYER DROPS POWER UP (MANUAL)":
 rule "PLAYER DROPS POWER UP (DEATH)":
     @Event playerDied
     @Team 1
-    @Condition (eventPlayer.powerUpItemId != PowerUpItem.NONE or (eventPlayer.augmentId == Augment.SCAVENGER and len(eventPlayer.augmentScavengerBackpack) > 0)) == true
+    @Condition (eventPlayer.powerUpItemId != PowerUpItem.NONE or (eventPlayer.augmentId == Augment.SCAVENGER and eventPlayer.augmentScavengerBackpack)) == true
     
     # Reserve slots must be emptied before respawn initialization; use a walkable
     # drop position immediately for Scavenger instead of waiting for the corpse.
