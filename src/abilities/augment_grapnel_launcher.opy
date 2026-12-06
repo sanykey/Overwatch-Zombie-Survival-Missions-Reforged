@@ -62,7 +62,7 @@ macro useGrapnelLauncherMacro():
             #!define grapnelPushTargetIndex tmp1
             #!define grapnelPushTarget tmp2
             # Push surrounding zombies; the anchor retains its separate impact behavior.
-            grapnelPushTargets = getPlayersInRadius(grapnelImpactTarget, AUGMENT_GRAPNEL_PUSH_RADIUS, Team.2, LosCheck.SURFACES).exclude(bossStateList.concat(grapnelImpactTarget)).filter(lambda zombie: zombie.isAlive() and not zombie.botIsTeleporting and not zombie.botIsAttached and zombie.botKnockbackScale > 0)
+            grapnelPushTargets = getPlayersInRadius(grapnelImpactTarget, AUGMENT_GRAPNEL_PUSH_RADIUS, Team.2, LosCheck.SURFACES).exclude(bossStateList.concat(grapnelImpactTarget)).filter(lambda zombie: zombie.isAlive() and not zombie.botIsTeleporting and not zombie.botIsAttached and zombie.botKnockbackScale)
             for grapnelPushTargetIndex in range(len(grapnelPushTargets)):
                 grapnelPushTarget = grapnelPushTargets[grapnelPushTargetIndex]
                 grapnelPushTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(grapnelImpactTarget, grapnelPushTarget)), -15), AUGMENT_GRAPNEL_PUSH_IMPULSE * grapnelPushTarget.botKnockbackScale, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)

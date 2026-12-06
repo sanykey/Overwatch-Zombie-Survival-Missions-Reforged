@@ -125,7 +125,7 @@ def pushZombiesInAimCone():
         getPlayersInRadius(eventPlayer.conePushSource, conePushRange, Team.2, LosCheck.SURFACES)
         .exclude(eventPlayer)
         .filter(lambda zombie: zombie.isAlive() and not zombie.botIsTeleporting and not zombie.botIsAttached
-            and zombie.botKnockbackScale > 0 and eventPlayer.conePushSource.isInViewAngle(zombie.getEyePosition(), ZOMBIE_CONE_PUSH_ANGLE))
+            and zombie.botKnockbackScale and eventPlayer.conePushSource.isInViewAngle(zombie.getEyePosition(), ZOMBIE_CONE_PUSH_ANGLE))
     )
     if eventPlayer.conePushSource == eventPlayer:
         eventPlayer.augmentMeleePushReadyAt = getTotalTimeElapsed() + TELEKINESIS_MELEE_PUSH_COOLDOWN
