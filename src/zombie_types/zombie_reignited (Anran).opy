@@ -14,7 +14,7 @@ rule "REIGNITED (ANRAN) ABILITIES":
     eventPlayer.botIsFacingOverridden = true
     eventPlayer.stopThrottleInDirection()
     eventPlayer.botIsWallPhaseAllowed = false
-    eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), vect(eventPlayer.botTarget.getEyePosition().x, 10000, eventPlayer.botTarget.getEyePosition().z)), 10000)
+    eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition() * horizontalMaskConst + 10000 * Vector.UP), 10000)
     eventPlayer.startForcingButton(Button.CROUCH)
     waitHalfSecond()
     eventPlayer.stopForcingButton(Button.CROUCH)
