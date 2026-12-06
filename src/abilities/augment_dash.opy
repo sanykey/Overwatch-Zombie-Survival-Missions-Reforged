@@ -48,7 +48,7 @@ macro useDashAirActionMacro():
         # A zero throttle vector compares equal to False and opens only the
         # protection window. Otherwise subtract current velocity to cancel
         # falling and prevent repeated dashes from stacking speed.
-        if augmentDashDirection != false:
+        if augmentDashDirection:
             augmentDashVelocityDelta = directionFromAngles(eventPlayer.getHorizontalFacingAngle() + horizontalAngleOfDirection(augmentDashDirection), DASH_LAUNCH_PITCH) * DASH_LAUNCH_SPEED - eventPlayer.getVelocity()
             eventPlayer.applyImpulse(augmentDashVelocityDelta, magnitude(augmentDashVelocityDelta), Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
 
