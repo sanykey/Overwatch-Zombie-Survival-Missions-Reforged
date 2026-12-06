@@ -285,17 +285,15 @@ def determineChallenge():
     # challengeAverageVote: average challenge vote, to choose the closer challenge when vote counts tie.
     #!define challengeAverageVote tmp1
     challengeAverageVote /= len(getPlayers(Team.1).filter(lambda player: player.pregameChallengeVote > Challenge.NO_PREFERENCE))
-    # challengeVoteIndex: candidate challenge index, to choose the winner using votes and distance from challengeAverageVote.
-    for challengeVoteIndex in range(Challenge.NONE, len(challengeVoteList)):
-        #If challenge being compared has more votes than current challenge
-        if challengeVoteList[challengeSetting] < challengeVoteList[challengeVoteIndex]:
-            challengeSetting = challengeVoteIndex
-        elif challengeVoteList[challengeVoteIndex] > 0 and challengeVoteList[challengeSetting] == challengeVoteList[challengeVoteIndex]:
-            #Pick challenge closest to the average challenge vote
-            if abs(challengeSetting - challengeAverageVote) > abs(challengeVoteIndex - challengeAverageVote):
-                challengeSetting = challengeVoteIndex
-    #Default challenge
-    if not challengeSetting:
+    # Reuse the exhausted count-loop index to hold the highest vote count.
+    #!define challengeHighestVotes tmp0
+    challengeHighestVotes = sorted(challengeVoteList).last()
+    if challengeHighestVotes > 0:
+        # Index of the minimum distance keeps the earliest candidate on a tie.
+        #!define challengeTieDistances tmp2
+        challengeTieDistances = challengeVoteList.map(lambda votes, index: abs(index - challengeAverageVote) if votes == challengeHighestVotes else Math.INFINITY)
+        challengeSetting = challengeTieDistances.index(sorted(challengeTieDistances)[0])
+    else:
         challengeSetting = Challenge.NONE
     startRule(determineObjectiveType)
 
