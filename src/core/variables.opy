@@ -342,9 +342,8 @@ playervar augmentState1
 playervar augmentState2
 # Team 2 Wrestler: carrier hero at pickup, retained until release. No human reader.
 #!define wrestlerCarryHero augmentState2
-# Laser Barricade: -1 latches aiming until Interact release/death/cancel; 0 is ready,
-# positive values are cooldown seconds. Owned by placement across waits; read by
-# preview and HUD. Clear the latch before every abort.
+# Laser Barricade: 0 is ready, positive values are placement cooldown seconds.
+# Owned by placement across waits and read by the HUD.
 #!define augmentBarrierPlacementCooldown augmentState2
 # Telekinesis's additional primary-weapon controller owns this profile across waits.
 # D.Mon / Ramattra quick melee cancels the primary windup; other quick-melee users do not
@@ -881,3 +880,5 @@ playervar isActiveMiniboss  # Set with miniBossList; cleared when that actor lea
 #!include "immutable_variables.opy"
 
 playervar barrierPushThrottle  # Contact-loop scratch. Written and consumed before any wait.
+
+playervar isBarricadeAiming  # Laser Barricade placement owns the aim latch through release, death or cancellation.

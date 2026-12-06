@@ -4,22 +4,22 @@
 
 
 macro canPlaceLaserBarricade():
-    eventPlayer.augmentId == Augment.LASER_BARRICADE and eventPlayer.augmentBarrierPlacementCooldown == 0
+    eventPlayer.augmentId == Augment.LASER_BARRICADE and not eventPlayer.augmentBarrierPlacementCooldown and not eventPlayer.isBarricadeAiming
 
 
 macro placeLaserBarricadeAugmentMacro():
-    # -1 latches aiming until Interact release or death.
+    # The aim latch is independent of the nonnegative placement cooldown.
     # After entry, placement and cooldown ignore the common input conditions.
     # Clear the placement latch on every exit before starting the normal cooldown.
-    eventPlayer.augmentBarrierPlacementCooldown = -1
+    eventPlayer.isBarricadeAiming = true
     waitUntil(not eventPlayer.isHoldingButton(Button.INTERACT) or eventPlayer.isDead(), 0.5)
     if not eventPlayer.isHoldingButton(Button.INTERACT) or eventPlayer.isDead():
-        eventPlayer.augmentBarrierPlacementCooldown = 0
+        eventPlayer.isBarricadeAiming = false
         return
     placementWindupColor = Color.BLUE
     playPlacementWindupFeedback()
     waitUntil(not eventPlayer.isHoldingButton(Button.INTERACT) or eventPlayer.isDead(), Math.INFINITY)
-    eventPlayer.augmentBarrierPlacementCooldown = 0
+    eventPlayer.isBarricadeAiming = false
     checkEnhancementPlacement()
     if isEnhancementPlacementInvalid:
         return
@@ -43,7 +43,7 @@ macro placeLaserBarricadeAugmentMacro():
     smallMessage(eventPlayer, "  Barricade placed!")
     #Laser Barrier cooldown
     eventPlayer.augmentBarrierPlacementCooldown = LASER_BARRICADE_AUGMENT_COOLDOWN
-    while eventPlayer.augmentBarrierPlacementCooldown > 0:
+    while eventPlayer.augmentBarrierPlacementCooldown:
         wait(1)
         eventPlayer.augmentBarrierPlacementCooldown += -1
 
@@ -51,14 +51,14 @@ macro initializeLaserBarricadeAugmentMacro():
     #Augment: Laser Barricade
     # augmentBarrierFacing: horizontal unit direction saved at placement, to reconstruct both push reference points.
     # augmentBarrierEdgeDirection: unit direction from corner 1 to corner 2, cached for zombie collision checks.
-    # augmentBarrierPlacementCooldown: -1 while aiming; otherwise remaining placement cooldown in seconds (LASER_BARRICADE_AUGMENT_COOLDOWN on placement), for checks and HUD.
+    # augmentBarrierPlacementCooldown: remaining placement cooldown in seconds, for checks and HUD.
     # augmentBarrierPosition: placed barrier center in world coordinates, for collision checks, push points and HP text.
     # augmentBarrierCorner1: first lower corner in world coordinates, for beams and collision geometry.
     # augmentBarrierCorner2: second lower corner in world coordinates, for beams and the along-barrier direction.
     # Barrier HP stays nonnegative. Contact damage is capped at the remaining HP.
     # HUD lives in AUGMENT HUD (PERMANENT TABLE).
     #Barricade placement visual
-    createBeam(eventPlayer.filter(lambda _: eventPlayer.augmentBarrierPlacementCooldown == -1 and eventPlayer.isHoldingButton(Button.INTERACT) and distance(eventPlayer.getEyePosition(), raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 31, null, null, false)) <= 30), Beam.BAD, worldVector(vect(-0.5 * LASER_BARRICADE_AUGMENT_WIDTH, 0.1, 0), eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, null, false)), worldVector(vect(0.5 * LASER_BARRICADE_AUGMENT_WIDTH, 0.1, 0), eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, null, false)), Color.GREEN, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+    createBeam(eventPlayer.filter(lambda _: eventPlayer.isBarricadeAiming and eventPlayer.isHoldingButton(Button.INTERACT) and distance(eventPlayer.getEyePosition(), raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 31, null, null, false)) <= 30), Beam.BAD, worldVector(vect(-0.5 * LASER_BARRICADE_AUGMENT_WIDTH, 0.1, 0), eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, null, false)), worldVector(vect(0.5 * LASER_BARRICADE_AUGMENT_WIDTH, 0.1, 0), eventPlayer, Transform.ROTATION) + (raycastHitPosition(eventPlayer.getEyePosition(), eventPlayer.getEyePosition() + eventPlayer.getFacingDirection() * 30, null, null, false)), Color.GREEN, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Barricade bottom
     createBeam(getAllPlayers().filter(lambda _: eventPlayer.augmentBarrierPosition != null), Beam.BAD, eventPlayer.augmentBarrierCorner1, eventPlayer.augmentBarrierCorner2, Color.BLUE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
     #Barricade side 1
