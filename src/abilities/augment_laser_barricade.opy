@@ -143,7 +143,7 @@ rule "[LASER_BARRICADE AUGMENT] BLOCKS ZOMBIES":
         # Use scratch for the scan. Only contact passes publish the list for the push loop.
         #!define barrierContacts tmp0
         barrierContacts = getLivingPlayers(Team.2).filter(lambda target: isLaserBarricadeContact(target))
-        if barrierContacts != []:
+        if barrierContacts:
             eventPlayer.augmentBarrierTargetList = barrierContacts
             if eventPlayer.augmentBarrierRegenAt != -1:
                 stopChasing(eventPlayer.augmentBarrierHealth)

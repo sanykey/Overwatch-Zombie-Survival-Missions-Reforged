@@ -61,7 +61,7 @@ rule "PLAYER INTERACT (1: OPEN SUPPLY DROP, 2: PICK UP POWER UP, 3: USE POWER UP
     if canOpenSupplyDrop():
         openSupplyDrop()
 
-    elif aimedPowerUpPositions != [] and not (isScavengerCrouchHeld and scavengerBackpackFull()):
+    elif aimedPowerUpPositions and not (isScavengerCrouchHeld and scavengerBackpackFull()):
         # Commit pickup and all four aligned ground lists without waits: another
         # player's pickup or a Reload drop must never observe a half-finished trade.
         # Synchronous scratch; the removal subroutine only reads the shared index.

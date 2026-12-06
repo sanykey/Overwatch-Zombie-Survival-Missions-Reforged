@@ -94,7 +94,7 @@ rule "SET UP TERMINAL POSITIONS":
         # With no spacing requirement, the terminals must still occupy distinct points.
         satelliteTerminalCandidatePositionList = satelliteTerminalCandidatePositionList.exclude(satelliteTerminalPositionList)
 
-    if satelliteTerminalCandidatePositionList != []:
+    if satelliteTerminalCandidatePositionList:
         satelliteTerminalPositionList.append(random.choice(satelliteTerminalCandidatePositionList))
     elif satelliteMinTerminalSpacing > 0:
         del satelliteTerminalPositionList[len(satelliteTerminalPositionList) - 1]

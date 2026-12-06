@@ -14,7 +14,7 @@ rule "SPAWN SURVIVOR TO BE RESCUED OR COMPLETE OBJECTIVE":
         #!define rescueNearbySpawnDistances tmp1
         rescueSpawnDistances = mapGridList.map(lambda point: distance(point, currentObjectivePosition))
         rescueNearbySpawnDistances = sorted(rescueSpawnDistances.filter(lambda spawnDistance: spawnDistance < 120))
-        if rescueNearbySpawnDistances == []:
+        if not rescueNearbySpawnDistances:
             # Use the existing objective completion path when no spawn is possible.
             isObjectiveComplete = true
             return

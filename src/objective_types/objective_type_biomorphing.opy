@@ -15,7 +15,7 @@ macro biowasteOutputMacro():
     #!define biowasteOutputType tmp0
     biowasteOutputType = biomorphingQueuedTypeList[0]
     del biomorphingQueuedTypeList[0]
-    if biomorphingQueuedTypeList == []:
+    if not biomorphingQueuedTypeList:
         shuffleBiowasteQueue()
 
 
@@ -193,7 +193,7 @@ rule "BIOWASTE HOLDER DIES, ORB IS QUEUED AND RESOURCE AMOUNT REMOVED":
 rule "BIOWASTE MANAGEMENT":
     @Condition biomorphingDeferredTypeList != []
     
-    while biomorphingDeferredTypeList != []:
+    while biomorphingDeferredTypeList != false:
         # deferredBiowasteType: first queued biowaste type, passed to biowasteAssignmentMacro to create the dropped orb.
         #!define deferredBiowasteType tmp0
         deferredBiowasteType = biomorphingDeferredTypeList[0]

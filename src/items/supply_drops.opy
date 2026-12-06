@@ -46,7 +46,7 @@ rule "GENERATE SUPPLY DROPS":
 def findSupplyDropLandingPosition():
     @Name "findSupplyDropLandingPosition"
 
-    if not isGameplayActive or playerTargetList == []:
+    if not isGameplayActive or not playerTargetList:
         return
     # Build the grid snapshot once. The closest player and candidate are
     # synchronous scratch, consumed before the next wait.
@@ -57,7 +57,7 @@ def findSupplyDropLandingPosition():
     supplyDropSearchCandidates = random.shuffle(mapGridList.filter(
         lambda point: abs(distance(supplyDropClosestPlayer, point) - 27.5) < 7.5
     )).slice(0, SUPPLY_DROP_SEARCH_LIMIT)
-    while isGameplayActive and playerTargetList != [] and supplyDropSearchCandidates != []:
+    while isGameplayActive and playerTargetList and supplyDropSearchCandidates:
         supplyDropCandidatePosition = supplyDropSearchCandidates[0]
         if playerTargetList.all(lambda player: distance(supplyDropCandidatePosition, player) > 20):
             # Players or the objective can move during the search. Recheck the

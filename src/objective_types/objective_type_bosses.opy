@@ -225,7 +225,7 @@ def bossReturn():
         )
         bossReturnCandidateList = bossReturnCandidateList.filter(lambda point: isInLoS(point, eventPlayer.botReturnTarget.getEyePosition()))
         # Keep the walkable recovery position if no valid destination exists.
-        if bossReturnCandidateList != []:
+        if bossReturnCandidateList:
             eventPlayer.teleport(Vector.UP + random.choice(bossReturnCandidateList))
     wait()
     playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.BLACK, eventPlayer, 3)

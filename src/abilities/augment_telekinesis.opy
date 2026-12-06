@@ -138,7 +138,7 @@ def extendAugmentMelee():
     for eventPlayer.augmentMeleeTargetIndex in range(len(augmentMeleeTargets)):
         # Shared on-hit helpers preserve the target list (tmp0) and damage (tmp1).
         damageWithEnhancements(augmentMeleeDamage, augmentMeleeTargets[eventPlayer.augmentMeleeTargetIndex])
-    if augmentMeleeTargets != []:
+    if augmentMeleeTargets:
         # One impact per swing, on the nearest hit target. Rounded from 0.3 to 0.4
         # (about one third larger); Grapnel Launcher uses the same impact size.
         playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, sorted(augmentMeleeTargets, lambda target: distance(eventPlayer, target))[0].getPosition() + Vector.UP, AUGMENT_IMPACT_SIZE)

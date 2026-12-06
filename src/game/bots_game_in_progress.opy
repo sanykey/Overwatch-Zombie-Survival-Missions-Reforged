@@ -57,7 +57,7 @@ macro botTeleportCenterMacro():
     #Satellite Uplink
     elif currentObjectiveType == ObjectiveType.SATELLITE_UPLINK:
         #Checks if any players are currently repairing terminals
-        if objectivePlayerList != []:
+        if objectivePlayerList:
             eventPlayer.botTeleportCenter = random.choice(objectivePlayerList).getPosition()
         else:
             #Closest player to sattelite firing position
@@ -277,7 +277,7 @@ rule "BOT TARGET VISIBLE":
     wait(random.uniform(0.125, 0.25), Wait.ABORT_WHEN_FALSE)
     botTargetProbeCandidates = playerTargetList.filter(lambda player: not player.invisibilityCount and distance(eventPlayer, player) < 150)
     botTargetProbeVisible = botTargetProbeCandidates.filter(lambda player: isInLoS(player.getEyePosition(), eventPlayer.getPosition() + losOffsetConst))
-    if botTargetProbeVisible != []:
+    if botTargetProbeVisible:
         selectBotTarget()
         wait(1)
     if ruleCondition:
@@ -521,7 +521,7 @@ def teleportBots():
             while eventPlayer.botTeleportPosition == 0 or playerTargetList.any(lambda x: distance(eventPlayer.botTeleportPosition, x) < 15) or playerTargetList.all(lambda x: distance(eventPlayer.botTeleportPosition, x) > BOT_MAX_TELEPORT_RANGE):
                 if DEBUG_BOT_AI_LOGS_ACTIVE:
                     debugBotTeleportAttempts++
-                    if playerTargetList == []:
+                    if not playerTargetList:
                         debugBotTeleportNoTargets++
                 # Use the original position index for the aligned deadline, with one cache pass.
                 #!define teleportCandidateSpawnPointList tmp0
@@ -532,7 +532,7 @@ def teleportBots():
                     distance(point, eventPlayer.botTeleportCenter) < BOT_MAX_TELEPORT_RANGE
                     and botSpawnPointLoadUntilList[index] < botSpawnCacheReuseCutoff
                 ))
-                if teleportCandidateSpawnPointList != []:
+                if teleportCandidateSpawnPointList:
                     eventPlayer.botTeleportPosition = random.choice(teleportCandidateSpawnPointList)
                     resolveBotTeleportPoint()
                     botSpawnPointLoadUntilList[botSpawnCacheIndex] = max(botSpawnPointLoadUntilList[botSpawnCacheIndex], botSpawnCacheSecond) + BOT_SPAWN_POINT_USE_PENALTY
@@ -565,8 +565,8 @@ def locateAveragePlayerLocation():
     eventPlayer.botTeleportCenter = vect(0, 0, 0)
     # Snapshot the selected players once; consume the list synchronously before any wait or call.
     #!define averageTargetPlayerList tmp1
-    averageTargetPlayerList = playerTargetList.filter(lambda player: magnitude(player.getThrottle())) if objectivePlayerList == [] else playerTargetList
-    if averageTargetPlayerList == []:
+    averageTargetPlayerList = playerTargetList.filter(lambda player: magnitude(player.getThrottle())) if not objectivePlayerList else playerTargetList
+    if not averageTargetPlayerList:
         averageTargetPlayerList = playerTargetList
     # Preserve player order and the original loop counter as the divisor, including an empty list.
     #!define averageTargetPositionIndex tmp0
