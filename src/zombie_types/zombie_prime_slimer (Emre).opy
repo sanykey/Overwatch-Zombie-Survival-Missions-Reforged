@@ -27,7 +27,7 @@ rule "PRIME SLIMER (EMRE) FLIGHT (BOSS)":
         waitUntil(eventPlayer.isJumping(), 1)
     eventPlayer.applyImpulse(Vector.UP, random.uniform(6, 10) * eventPlayer.sizeScale, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
     wait()
-    waitUntil(eventPlayer.getVelocity().y < 0, 3)
+    waitUntil(eventPlayer.getVerticalSpeed() < 0, 3)
     pressUltimate()
     waitUntil(eventPlayer.isUsingUltimate(), 1)
     playEffect(getAllPlayers(), DynamicEffect.BAD_PICKUP_EFFECT, Color.BLACK, eventPlayer, 5 * eventPlayer.sizeScale)
