@@ -87,7 +87,7 @@ macro useGrapnelLauncherMacro():
         # with one corrective impulse per pull update. Consumed before wait.
         #!define augmentGrapnelVelocityDelta tmp0
         augmentGrapnelVelocityDelta = directionTowards(grapnelPullOrigin, grapnelPullAnchor) * AUGMENT_GRAPNEL_SPEED - eventPlayer.getVelocity()
-        eventPlayer.applyImpulse(augmentGrapnelVelocityDelta, magnitude(augmentGrapnelVelocityDelta), Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
+        applyVelocityImpulse()
         wait(0.05, Wait.IGNORE_CONDITION)
     grapnelExitUpSpeed = 0
     grapnelCleanup:
@@ -97,7 +97,7 @@ macro useGrapnelLauncherMacro():
     checkGrapnelCaster()
     if grapnelCasterCanMove:
         augmentGrapnelVelocityDelta = vect(0, grapnelExitUpSpeed, 0) - eventPlayer.getVelocity()
-        eventPlayer.applyImpulse(augmentGrapnelVelocityDelta, magnitude(augmentGrapnelVelocityDelta), Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
+        applyVelocityImpulse()
     eventPlayer.augmentGrapnelTarget = null
     eventPlayer.augmentGrapnelLaunchHero = null
     eventPlayer.grapnelBeamEntity = null

@@ -886,3 +886,5 @@ playervar grapnelBeamEntity  # Grapnel beam remains owned by the player until cl
 
 # Scratch for synchronous vote counting and tie resolution.
 globalvar modeVoteMargin
+
+subroutine applyVelocityImpulse

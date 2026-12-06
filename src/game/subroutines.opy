@@ -1142,3 +1142,9 @@ def applyObjectiveBossBaseStats():
     eventPlayer.botBaseHealth = BOSS_OBJECTIVE_BASE_HEALTH
     eventPlayer.botBossHealth = BOSS_OBJECTIVE_BASE_HEALTH
     eventPlayer.sizeScale = BOSS_BASE_SIZE
+
+# Synchronous input from Dash and Grapnel, consumed before either caller waits.
+#!define velocityImpulseDelta tmp0
+
+def applyVelocityImpulse():
+    eventPlayer.applyImpulse(velocityImpulseDelta, magnitude(velocityImpulseDelta), Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
