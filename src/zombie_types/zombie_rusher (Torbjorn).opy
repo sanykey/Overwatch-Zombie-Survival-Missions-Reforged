@@ -1,4 +1,5 @@
 #!mainFile "../../main.opy"
+subroutine waitForRusherAbilityInput
 
 rule "RUSHER (TORB) SPEED MECHANICS":
     @Event eachPlayer
@@ -32,7 +33,7 @@ rule "RUSHER MOLTEN CORE (BOSS)":
     waitQuarterSecondWhileActive()
     refillUltimateCharge()
     while not eventPlayer.isUsingAbility2():
-        waitUntil(not eventPlayer.isMeleeing() and not eventPlayer.botIsCrowdControlled, Math.INFINITY)
+        waitForRusherAbilityInput()
         pressAbility2()
         waitQuarterSecond()
         if eventPlayer.isDead():
@@ -45,7 +46,7 @@ rule "RUSHER MOLTEN CORE (BOSS)":
     eventPlayer.botIsFacingOverridden = true
     eventPlayer.startFacing(directionFromAngles(evalOnce(random.uniform(0, 360)), evalOnce(random.uniform(-80, -87))), 0 if eventPlayer.botIsCrowdControlled else 144, Relativity.TO_PLAYER)
     while not eventPlayer.isUsingUltimate() and eventPlayer.isAlive():
-        waitUntil(not eventPlayer.isMeleeing() and not eventPlayer.botIsCrowdControlled, Math.INFINITY)
+        waitForRusherAbilityInput()
         pressUltimate()
         waitQuarterSecond()
     wait(1)
@@ -72,3 +73,7 @@ rule "RUSHER MOLTEN CORE BURNS PLAYERS (BOSS)":
     victim.startDamageOverTime(attacker, 1, eventPlayer.botBiteDamage * 0.5)
     victim.setStatusEffect(attacker, Status.BURNING, 0.5)
     victim.damageOverTimeRemaining = max(victim.damageOverTimeRemaining, 0.5)
+
+
+def waitForRusherAbilityInput():
+    waitUntil(not eventPlayer.isMeleeing() and not eventPlayer.botIsCrowdControlled, Math.INFINITY)

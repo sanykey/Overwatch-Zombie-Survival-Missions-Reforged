@@ -3,7 +3,6 @@ subroutine useWrestlerGrabOrThrow
 
 subroutine createTimedPowerUpHud
 
-subroutine powerUpUsage
 subroutine playerForceField
 subroutine airStrike
 subroutine instantRevive
@@ -37,6 +36,63 @@ enum PowerUpTimerHud:
 # Render the shared expiry without writing a countdown on every worker tick.
 macro powerUpSecondsRemaining(deadline):
     max(0, ceil(deadline - getTotalTimeElapsed()))
+
+
+#!include "powerup_cure.opy"
+#!include "powerup_revive.opy"
+#!include "powerup_force_field.opy"
+#!include "powerup_no_cooldowns.opy"
+#!include "powerup_air_strike.opy"
+#!include "powerup_healing_beacon.opy"
+#!include "powerup_sentry_turret.opy"
+#!include "powerup_cloaking_device.opy"
+#!include "powerup_super_nano.opy"
+#!include "powerup_ultimate_charger.opy"
+#!include "powerup_stun.opy"
+
+
+macro powerUpUsage():
+    if eventPlayer.powerUpItemId in eventPlayer.activePowerUpIds:
+        smallMessage(eventPlayer, "This power-up is already active")
+        return
+
+    switch eventPlayer.powerUpItemId:
+        case PowerUpItem.CURE:
+            useCurePowerUp()
+            break
+        case PowerUpItem.REVIVE:
+            useRevivePowerUp()
+            break
+        case PowerUpItem.FORCE_FIELD:
+            useForceFieldPowerUp()
+            break
+        case PowerUpItem.NO_COOLDOWNS:
+            useNoCooldownsPowerUp()
+            break
+        case PowerUpItem.AIR_STRIKE:
+            useAirStrikePowerUp()
+            break
+        case PowerUpItem.HEALING_BEACON:
+            useHealingBeaconPowerUp()
+            break
+        case PowerUpItem.SENTRY_TURRET:
+            deploySentryTurret()
+            break
+        case PowerUpItem.CLOAKING_DEVICE:
+            activateCloakingDevice()
+            break
+        case PowerUpItem.SUPER_NANO:
+            activateSuperNano()
+            break
+        case PowerUpItem.ULTIMATE_CHARGER:
+            useUltimateChargerPowerUp()
+            break
+        case PowerUpItem.STUN:
+            useStunPowerUp()
+            break
+    if DEBUG_ENABLE_INSPECTOR:
+        logToInspector(f"[powerup] {eventPlayer} activated ID {eventPlayer.powerUpItemId}")
+    eventPlayer.powerUpItemId = PowerUpItem.NONE
 
 
 rule "PLAYER INTERACT (1: OPEN SUPPLY DROP, 2: PICK UP POWER UP, 3: USE POWER UP)":
@@ -98,63 +154,30 @@ rule "PLAYER INTERACT (1: OPEN SUPPLY DROP, 2: PICK UP POWER UP, 3: USE POWER UP
             powerUpUsage()
 
 
-#!include "powerup_cure.opy"
-#!include "powerup_revive.opy"
-#!include "powerup_force_field.opy"
-#!include "powerup_no_cooldowns.opy"
-#!include "powerup_air_strike.opy"
-#!include "powerup_healing_beacon.opy"
-#!include "powerup_sentry_turret.opy"
-#!include "powerup_cloaking_device.opy"
-#!include "powerup_super_nano.opy"
-#!include "powerup_ultimate_charger.opy"
-#!include "powerup_stun.opy"
+rule "NO COOLDOWNS":
+    @Event eachPlayer
+    @Team 1
+    @Condition eventPlayer.noCooldownsEndTime > 0
 
-
-def powerUpUsage():
-    @Name "powerUpUsage"
-
-    if eventPlayer.powerUpItemId in eventPlayer.activePowerUpIds:
-        smallMessage(eventPlayer, "This power-up is already active")
-        return
-
-    switch eventPlayer.powerUpItemId:
-        case PowerUpItem.CURE:
-            useCurePowerUp()
-            break
-        case PowerUpItem.REVIVE:
-            useRevivePowerUp()
-            break
-        case PowerUpItem.FORCE_FIELD:
-            useForceFieldPowerUp()
-            break
-        case PowerUpItem.NO_COOLDOWNS:
-            useNoCooldownsPowerUp()
-            break
-        case PowerUpItem.AIR_STRIKE:
-            useAirStrikePowerUp()
-            break
-        case PowerUpItem.HEALING_BEACON:
-            useHealingBeaconPowerUp()
-            break
-        case PowerUpItem.SENTRY_TURRET:
-            deploySentryTurret()
-            break
-        case PowerUpItem.CLOAKING_DEVICE:
-            activateCloakingDevice()
-            break
-        case PowerUpItem.SUPER_NANO:
-            activateSuperNano()
-            break
-        case PowerUpItem.ULTIMATE_CHARGER:
-            useUltimateChargerPowerUp()
-            break
-        case PowerUpItem.STUN:
-            useStunPowerUp()
-            break
-    if DEBUG_ENABLE_INSPECTOR:
-        logToInspector(f"[powerup] {eventPlayer} activated ID {eventPlayer.powerUpItemId}")
-    eventPlayer.powerUpItemId = PowerUpItem.NONE
+    # Own one HUD and reset loop per player, including after a pickup refresh.
+    hudHeader(eventPlayer, f"No Cooldowns: {ceil(eventPlayer.noCooldownsEndTime - getTotalTimeElapsed())}s", HudPosition.RIGHT, 0.2, Color.RED, HudReeval.VISIBILITY_AND_STRING)
+    eventPlayer.powerUpNoCooldownsHudId = getLastCreatedText()
+    while eventPlayer.noCooldownsEndTime > getTotalTimeElapsed():
+        eventPlayer.setAbilityCooldown(Button.ABILITY_1, 0)
+        eventPlayer.setAbilityCooldown(Button.ABILITY_2, 0)
+        eventPlayer.setAbilityCooldown(Button.PRIMARY_FIRE, 0)
+        eventPlayer.setAbilityCooldown(Button.SECONDARY_FIRE, 0)
+        eventPlayer.setAbilityCooldown(Button.INTERACT, 0)
+        eventPlayer.setAbilityCooldown(Button.CROUCH, 0)
+        eventPlayer.setAbilityCooldown(Button.JUMP, 0)
+        eventPlayer.setAbilityCharge(Button.ABILITY_1, 2)
+        if eventPlayer.getHero() != Hero.REAPER:
+            eventPlayer.setAbilityCharge(Button.ABILITY_2, 2)
+        eventPlayer.setAbilityCharge(Button.SECONDARY_FIRE, 2)
+        eventPlayer.setAbilityCooldown(Button.RELOAD, 0)
+        wait(0.096)
+    destroyHudText(eventPlayer.powerUpNoCooldownsHudId)
+    eventPlayer.noCooldownsEndTime = 0
 
 
 subroutine dropCarriedPowerUps
