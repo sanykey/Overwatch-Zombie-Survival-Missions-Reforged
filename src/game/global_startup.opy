@@ -268,7 +268,7 @@ macro revivePlayersAtMatchStart():
     openingRevivePlayers = getDeadPlayers(Team.1).filter(lambda player: not player.isDummy())
     for openingReviveIndex in range(len(openingRevivePlayers)):
         openingRevivePlayer = openingRevivePlayers[openingReviveIndex]
-        openingRevivePlayer.teleport(nearestWalkablePosition(openingRevivePlayer))
+        openingRevivePlayer.teleport(nearestWalkablePosition(openingRevivePlayer.getPosition()))
     openingRevivePlayers.resurrect()
 
 

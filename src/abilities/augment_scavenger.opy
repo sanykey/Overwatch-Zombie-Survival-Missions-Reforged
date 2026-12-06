@@ -51,4 +51,4 @@ macro collectScavengerLoot(collector):
                 smallMessage(collector, "Scavenger: powerup added to backpack")
             else:
                 supplyPowerUpIdList.append(scavengerLootItemId)
-                supplyPowerUpPositionList.append(nearestWalkablePosition(victim) + offsetUpQuarterConst)
+                supplyPowerUpPositionList.append(nearestWalkablePosition(victim.getPosition()) + offsetUpQuarterConst)

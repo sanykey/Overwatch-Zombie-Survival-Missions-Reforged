@@ -138,7 +138,7 @@ rule "BOSS DIES (ALL BOSS OBJECTIVES)":
         else:
             eventPlayer.botBossHealth = eventDamage
         if eventPlayer.botBossHealth > 0:
-            if __yComponentOf__(eventPlayer) - nearestWalkablePosition(eventPlayer).y < -50:
+            if eventPlayer.getPosition().y - nearestWalkablePosition(eventPlayer.getPosition()).y < -50:
                 #Teleport boss if they fall very far below the map
                 bossReturn()
             else:
@@ -147,7 +147,7 @@ rule "BOSS DIES (ALL BOSS OBJECTIVES)":
                 bossRecoveryTarget = getRealClosestPlayer(eventPlayer, Team.1)
                 if entityExists(bossRecoveryTarget):
                     # Use the same valid target for direction and height; 17.532 is gravity acceleration.
-                    eventPlayer.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer, bossRecoveryTarget)), -75), max(1, sqrt(2 * 17.532 * (__yComponentOf__(bossRecoveryTarget) + 3 - __yComponentOf__(eventPlayer)))), Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
+                    eventPlayer.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer, bossRecoveryTarget)), -75), max(1, sqrt(2 * 17.532 * (bossRecoveryTarget.getPosition().y + 3 - eventPlayer.getPosition().y))), Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION)
             wait()
             eventPlayer.resurrect()
             waitUntil(eventPlayer.isAlive(), 0.25)
@@ -212,7 +212,7 @@ def bossReturn():
     stopChasing(eventPlayer.botReturnTime)
     eventPlayer.enableEnvironmentCollision()
     eventPlayer.botReturnPosition = eventPlayer.getEyePosition()
-    eventPlayer.teleport(nearestWalkablePosition(eventPlayer))
+    eventPlayer.teleport(nearestWalkablePosition(eventPlayer.getPosition()))
     waitTenthSecond()
     # Select after the wait so a dead, despawned or departed previous target is replaced.
     eventPlayer.botReturnTarget = eventPlayer.botLastTarget if entityExists(eventPlayer.botLastTarget) and eventPlayer.botLastTarget.isAlive() and eventPlayer.botLastTarget.hasSpawned() and eventPlayer.botLastTarget.getTeam() == Team.1 else getRealClosestPlayer(eventPlayer, Team.1)

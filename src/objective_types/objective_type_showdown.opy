@@ -9,7 +9,7 @@ rule "PLAYERS ON OBJECTIVE CONTROL":
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.hasSpawned() == true
     #Objective Cylinder Height As Above, So Below
-    @Condition abs(currentObjectivePosition.y - __yComponentOf__(eventPlayer)) < 12
+    @Condition abs(currentObjectivePosition.y - eventPlayer.getPosition().y) < 12
     #Objective Cylinder Radius
     @Condition magnitude((currentObjectivePosition - eventPlayer.getPosition()) * horizontalMaskConst) < objectiveRad
     

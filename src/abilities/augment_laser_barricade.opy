@@ -71,13 +71,13 @@ macro initializeLaserBarricadeAugmentMacro():
     createInWorldText(getAllPlayers() if eventPlayer.augmentBarrierHealth else null, "{0}HP".format(ceil(eventPlayer.augmentBarrierHealth)), eventPlayer.augmentBarrierPosition + Vector.UP, 1.5, Clip.SURFACES, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.BLUE)
 
 macro barrierHorizontalOffset(target, origin):
-    (target - origin) * horizontalMaskConst
+    (target.getPosition() - origin) * horizontalMaskConst
 
 
 macro isLaserBarricadeContact(target):
     (
         magnitude(barrierHorizontalOffset(target, eventPlayer.augmentBarrierPosition)) < 0.5 * LASER_BARRICADE_AUGMENT_WIDTH
-        and __yComponentOf__(target) < eventPlayer.augmentBarrierPosition.y + LASER_BARRICADE_AUGMENT_HEIGHT
+        and target.getPosition().y < eventPlayer.augmentBarrierPosition.y + LASER_BARRICADE_AUGMENT_HEIGHT
         and target.getEyePosition().y > eventPlayer.augmentBarrierPosition.y
         # The wall direction keeps its vertical component on slopes. Only the target offset is projected onto XZ.
         and magnitude(barrierHorizontalOffset(target, eventPlayer.augmentBarrierCorner1) - eventPlayer.augmentBarrierEdgeDirection * min(

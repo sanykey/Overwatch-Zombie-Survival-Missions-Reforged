@@ -5,7 +5,7 @@ def deploySentryTurret():
     @Name "deploySentryTurret"
 
     # Both the Engineer and the item move the same turret and refresh its expiry.
-    eventPlayer.powerUpTurretPosition = (eventPlayer.getPosition() if eventPlayer.isOnGround() else nearestWalkablePosition(eventPlayer)) + Vector.UP
+    eventPlayer.powerUpTurretPosition = (eventPlayer.getPosition() if eventPlayer.isOnGround() else nearestWalkablePosition(eventPlayer.getPosition())) + Vector.UP
     eventPlayer.powerUpTurretDirection = null
     eventPlayer.powerUpTurretEndsAt = getTotalTimeElapsed() + 30
     playEffect(getAllPlayers(), DynamicEffect.GOOD_EXPLOSION, Color.ORANGE, eventPlayer.powerUpTurretPosition, 5)

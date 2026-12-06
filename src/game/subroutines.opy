@@ -324,7 +324,7 @@ macro botEntityManagementMacro():
                 eventPlayer.startForcingHero(Hero.EMRE)
         elif eventPlayer.getHero() == Hero.WRECKING_BALL:
             #Ground strike location
-            createEffect(getAllPlayers().filter(lambda _: eventPlayer.botIsStrikerStrikeActive), Effect.RING, Color.TEAM_2, raycastHitPosition(eventPlayer.getPosition(), eventPlayer + offsetDownHundredConst, null, null, false) if eventPlayer.botIsStrikerStrikeActive else offsetDownHundredConst, 1 * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+            createEffect(getAllPlayers().filter(lambda _: eventPlayer.botIsStrikerStrikeActive), Effect.RING, Color.TEAM_2, raycastHitPosition(eventPlayer.getPosition(), eventPlayer.getPosition() + offsetDownHundredConst, null, null, false) if eventPlayer.botIsStrikerStrikeActive else offsetDownHundredConst, 1 * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
             eventPlayer.setMaxAmmo(0, 40)
         elif eventPlayer.getHero() == Hero.REAPER:
@@ -360,7 +360,7 @@ macro botEntityManagementMacro():
                 eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
         elif eventPlayer.getHero() == Hero.DOOMFIST:
             #Meteor strike/Seismic Slam location
-            createEffect(getAllPlayers().filter(lambda _: eventPlayer.isUsingUltimate() or eventPlayer.isUsingAbility1()), Effect.RING, Color.ORANGE, raycastHitPosition(eventPlayer.getPosition(), eventPlayer + offsetDownHundredConst, null, null, false) if eventPlayer.isUsingUltimate() or eventPlayer.isUsingAbility1() else offsetDownHundredConst, 2, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+            createEffect(getAllPlayers().filter(lambda _: eventPlayer.isUsingUltimate() or eventPlayer.isUsingAbility1()), Effect.RING, Color.ORANGE, raycastHitPosition(eventPlayer.getPosition(), eventPlayer.getPosition() + offsetDownHundredConst, null, null, false) if eventPlayer.isUsingUltimate() or eventPlayer.isUsingAbility1() else offsetDownHundredConst, 2, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
 
 
@@ -410,10 +410,10 @@ macro globalObjectiveEntityManagementMacro():
             createInWorldText(getAllPlayers().exclude(objectivePlayerList), "Distance: {0}m".format(distance(localPlayer, currentObjectivePosition)), currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_STRING_AND_COLOR, objectiveColor, SpecVisibility.NEVER)
             objectiveEntityIdList.append(getLastCreatedText())
             #Zone Ring
-            createEffect(localPlayer.filter(lambda _: __yComponentOf__(localPlayer) > currentObjectivePosition.y + 4), Effect.RING, objectiveColor, currentObjectivePosition, objectiveRad)
+            createEffect(localPlayer.filter(lambda _: localPlayer.getPosition().y > currentObjectivePosition.y + 4), Effect.RING, objectiveColor, currentObjectivePosition, objectiveRad)
             objectiveEntityIdList.append(getLastCreatedEntity())
             #Zone Ring
-            createEffect(getAllPlayers(), Effect.RING, objectiveColor, currentObjectivePosition * horizontalMaskConst + __yComponentOf__(localPlayer) * Vector.UP, objectiveRad)
+            createEffect(getAllPlayers(), Effect.RING, objectiveColor, vect(currentObjectivePosition.x, localPlayer.getPosition().y, currentObjectivePosition.z), objectiveRad)
             objectiveEntityIdList.append(getLastCreatedEntity())
             #Objective boundary (Light Shaft)
             createEffect(objectivePlayerList, Effect.LIGHT_SHAFT, objectiveColor, currentObjectivePosition + -30 * Vector.UP, objectiveRad)
@@ -906,15 +906,15 @@ def explosionSequence():
     # Snapshot the audience after damage and consume it before the wait.
     #!define explosionAudience tmp2
     explosionAudience = getAllPlayers()
-    playEffect(explosionAudience, DynamicEffect.BAD_EXPLOSION, eventPlayer.explosionOuterColor, eventPlayer, 6 * eventPlayer.explosionScale)
-    playEffect(explosionAudience, DynamicEffect.BAD_EXPLOSION, eventPlayer.explosionInnerColor, eventPlayer, 3 * eventPlayer.explosionScale)
+    playEffect(explosionAudience, DynamicEffect.BAD_EXPLOSION, eventPlayer.explosionOuterColor, eventPlayer.getPosition(), 6 * eventPlayer.explosionScale)
+    playEffect(explosionAudience, DynamicEffect.BAD_EXPLOSION, eventPlayer.explosionInnerColor, eventPlayer.getPosition(), 3 * eventPlayer.explosionScale)
     # Both synchronous sounds use the same radius before the wait.
     #!define explosionSoundRadius tmp1
     explosionSoundRadius = 150 * eventPlayer.explosionScale
     #Scaled
-    playEffect(explosionAudience, DynamicEffect.EXPLOSION_SOUND, null, eventPlayer, explosionSoundRadius)
+    playEffect(explosionAudience, DynamicEffect.EXPLOSION_SOUND, null, eventPlayer.getPosition(), explosionSoundRadius)
     #Scaled
-    playEffect(explosionAudience, DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer, explosionSoundRadius)
+    playEffect(explosionAudience, DynamicEffect.RING_EXPLOSION_SOUND, null, eventPlayer.getPosition(), explosionSoundRadius)
     waitQuarterSecond()
 
 
