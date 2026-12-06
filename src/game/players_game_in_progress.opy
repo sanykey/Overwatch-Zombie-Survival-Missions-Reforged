@@ -137,7 +137,7 @@ rule "EFFECTS/TEXTS":
         eventPlayer.getSlot(),
         Color.BLUE if eventPlayer.isAlive() else Color.RED,
         Color.WHITE,
-        Color.BLUE if eventPlayer.getNormalizedHealth() > 0.97 else Color.GREEN if eventPlayer.getNormalizedHealth() > 0.66 else Color.YELLOW if eventPlayer.getNormalizedHealth() > 0.33 else Color.ORANGE if eventPlayer.getNormalizedHealth() > 0 else Color.RED,
+        Color.BLUE if eventPlayer.getNormalizedHealth() > 0.97 else Color.GREEN if eventPlayer.getNormalizedHealth() > 0.66 else Color.YELLOW if eventPlayer.getNormalizedHealth() > 0.33 else Color.ORANGE if eventPlayer.getNormalizedHealth() else Color.RED,
         HudReeval.VISIBILITY_STRING_AND_COLOR
     )
 
