@@ -30,7 +30,7 @@ rule "BASIC (REAPER) SHADOW STEP (BOSS)":
         #!define shadowStepFloatTargetIndex tmp0
         for shadowStepFloatTargetIndex in range(len(eventPlayer.botSpecialTargetList)):
             selectIndexedAbilityTarget()
-            if eventPlayer.botAbilityTarget.getPosition().y < eventPlayer.getPosition().y + 4 * eventPlayer.sizeScale:
+            if __yComponentOf__(eventPlayer.botAbilityTarget) < __yComponentOf__(eventPlayer) + 4 * eventPlayer.sizeScale:
                 #Make target float up
                 eventPlayer.botAbilityTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer.botAbilityTarget, eventPlayer)), -50), 1, Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
             else:

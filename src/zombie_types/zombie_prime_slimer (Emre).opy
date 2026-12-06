@@ -41,7 +41,7 @@ rule "PRIME SLIMER (EMRE) FLIGHT (BOSS)":
             #!define slimerFlightTargetIndex tmp0
             for slimerFlightTargetIndex in range(len(eventPlayer.botSpecialTargetList)):
                 selectIndexedAbilityTarget()
-                if eventPlayer.botAbilityTarget.getPosition().y < eventPlayer.getPosition().y:
+                if __yComponentOf__(eventPlayer.botAbilityTarget) < __yComponentOf__(eventPlayer):
                     #Make target float up
                     eventPlayer.botAbilityTarget.applyImpulse(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer.botAbilityTarget, eventPlayer)), -75), 0.75, Relativity.TO_WORLD, Impulse.INCORPORATE_CONTRARY_MOTION)
                 else:

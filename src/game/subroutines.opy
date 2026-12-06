@@ -401,10 +401,10 @@ macro globalObjectiveEntityManagementMacro():
             createInWorldText(getAllPlayers().exclude(objectivePlayerList), "Distance: {0}m".format(distance(localPlayer, currentObjectivePosition)), currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_STRING_AND_COLOR, objectiveColor, SpecVisibility.NEVER)
             objectiveEntityIdList.append(getLastCreatedText())
             #Zone Ring
-            createEffect(localPlayer.filter(lambda _: localPlayer.getPosition().y > currentObjectivePosition.y + 4), Effect.RING, objectiveColor, currentObjectivePosition, objectiveRad)
+            createEffect(localPlayer.filter(lambda _: __yComponentOf__(localPlayer) > currentObjectivePosition.y + 4), Effect.RING, objectiveColor, currentObjectivePosition, objectiveRad)
             objectiveEntityIdList.append(getLastCreatedEntity())
             #Zone Ring
-            createEffect(getAllPlayers(), Effect.RING, objectiveColor, currentObjectivePosition * horizontalMaskConst + localPlayer.getPosition().y * Vector.UP, objectiveRad)
+            createEffect(getAllPlayers(), Effect.RING, objectiveColor, currentObjectivePosition * horizontalMaskConst + __yComponentOf__(localPlayer) * Vector.UP, objectiveRad)
             objectiveEntityIdList.append(getLastCreatedEntity())
             #Objective boundary (Light Shaft)
             createEffect(objectivePlayerList, Effect.LIGHT_SHAFT, objectiveColor, currentObjectivePosition + -30 * Vector.UP, objectiveRad)
@@ -487,10 +487,10 @@ macro globalObjectiveEntityManagementMacro():
         createEffect(getAllPlayers().filter(lambda player: distance(player, killZoneCenter) > objectiveRad), Effect.SPHERE, Color.GRAY, killZoneCenter, objectiveRad, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         objectiveEntityIdList.append(getLastCreatedEntity())
         #Kill Zone Ring
-        createEffect(getAllPlayers(), Effect.RING, Color.RED, killZoneCenter * horizontalMaskConst + localPlayer.getPosition().y * Vector.UP, sqrt(objectiveRad ** 2 - (localPlayer.getPosition().y - killZoneCenter.y) ** 2), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+        createEffect(getAllPlayers(), Effect.RING, Color.RED, killZoneCenter * horizontalMaskConst + __yComponentOf__(localPlayer) * Vector.UP, sqrt(objectiveRad ** 2 - (__yComponentOf__(localPlayer) - killZoneCenter.y) ** 2), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         objectiveEntityIdList.append(getLastCreatedEntity())
         #Kill Zone light shaft
-        createEffect(getAllPlayers().filter(lambda player: distance(player, killZoneCenter) < objectiveRad), Effect.LIGHT_SHAFT, Color.RED, killZoneCenter * horizontalMaskConst + (localPlayer.getPosition().y - 29) * Vector.UP, sqrt(objectiveRad ** 2 - (localPlayer.getPosition().y - killZoneCenter.y) ** 2), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+        createEffect(getAllPlayers().filter(lambda player: distance(player, killZoneCenter) < objectiveRad), Effect.LIGHT_SHAFT, Color.RED, killZoneCenter * horizontalMaskConst + (__yComponentOf__(localPlayer) - 29) * Vector.UP, sqrt(objectiveRad ** 2 - (__yComponentOf__(localPlayer) - killZoneCenter.y) ** 2), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         objectiveEntityIdList.append(getLastCreatedEntity())
     #Zombie Egg
     elif objectiveValue == ObjectiveType.ZOMBIE_EGG:
@@ -767,7 +767,7 @@ def selectBotTarget():
     # Both height groups keep distance order. Reuse tmp0 for the LoS loop below.
     #!define botDistanceSortedTargets tmp0
     botDistanceSortedTargets = sorted(playerTargetList.exclude(botSelectionCandidateList), lambda x: distance(eventPlayer, x))
-    botSelectionCandidateList.append(botDistanceSortedTargets.filter(lambda x: x.getPosition().y - eventPlayer.getPosition().y < 2.5))
+    botSelectionCandidateList.append(botDistanceSortedTargets.filter(lambda x: __yComponentOf__(x) - __yComponentOf__(eventPlayer) < 2.5))
     botSelectionCandidateList.append(botDistanceSortedTargets.exclude(botSelectionCandidateList))
     #Remove invisible players
     botSelectionCandidateList = botSelectionCandidateList.filter(lambda x: not x.invisibilityCount)

@@ -199,7 +199,7 @@ rule "REVIVE PLAYER OR ADVANCE DEATH TIMER":
         else:
             eventPlayer.rescueTimeRemaining -= 0.5
         #Player's body falls off of map
-        if eventPlayer.getPosition().y - nearestWalkablePosition(eventPlayer.getPosition()).y < -0.1:
+        if __yComponentOf__(eventPlayer) - nearestWalkablePosition(eventPlayer.getPosition()).y < -0.1:
             teleportDownedPlayerToWalkable()
     if eventPlayer.reviveTimeRemaining <= 0:
         eventPlayer.reviveDuration++
