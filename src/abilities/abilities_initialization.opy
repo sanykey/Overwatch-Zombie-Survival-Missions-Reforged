@@ -48,10 +48,10 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
             # White below ally armor cost; sky blue when ally armor is affordable; green
             # when scrap also covers a turret. Keep thresholds tied to costs.
             Color.WHITE if localPlayer.enhancementScrap < ENGINEER_ARMOR_ALLY_COST else Color.SKY_BLUE if localPlayer.enhancementScrap < ENGINEER_TURRET_COST else Color.GREEN,
-            Color.RED if getTotalTimeElapsed() < localPlayer.enhancementAuspexReadyAt else Color.GREEN,
+            null, # Auspex uses the Bolt Strike color because they share a deadline slot.
             Color.WHITE,
             Color.YELLOW if localPlayer.vitalChargeArmedDamage > 0 else Color.GREEN if localPlayer.vitalChargeEnergy >= VITAL_CHARGE_MAX_CHARGE else Color.SKY_BLUE if localPlayer.vitalChargeEnergy >= 50 else Color.WHITE
-        ][localPlayer.enhancementId],
+        ][Enhancement.BOLT_STRIKE if localPlayer.enhancementId == Enhancement.AUSPEX_SCAN else localPlayer.enhancementId],
         HudReeval.VISIBILITY_STRING_AND_COLOR
     )
 
@@ -88,14 +88,15 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
         ][localPlayer.augmentId]),
         AUGMENT_NAMES[localPlayer.augmentId],
         HudPosition.LEFT, 98, Color.WHITE, Color.WHITE,
-        [
+        (Color.RED if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else Color.GREEN)
+        if localPlayer.augmentId in [Augment.HIGHRISE, Augment.TELEKINESIS, Augment.GRAPNEL_LAUNCHER] else [
             Color.WHITE,
             Color.WHITE,
             [Color.RED, Color.SKY_BLUE, Color.GREEN][localPlayer.augmentDashCharges],
-            Color.RED if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else Color.GREEN,
-            Color.RED if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else Color.GREEN,
+            null,
+            null,
             Color.WHITE,
-            Color.RED if getTotalTimeElapsed() < localPlayer.augmentMovementReadyAt else Color.GREEN,
+            null,
             Color.RED if localPlayer.augmentBarrierPlacementCooldown > 0 else Color.GREEN,
             [Color.WHITE, Color.SKY_BLUE, Color.GREEN][len(localPlayer.augmentScavengerBackpack)],
             Color.WHITE,
