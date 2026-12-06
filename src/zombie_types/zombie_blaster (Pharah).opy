@@ -34,13 +34,11 @@ rule "BLASTER (PHARAH) CHARGES ROCKET THEN FIRES":
     #!define blasterLaunchPoint tmp0
     blasterLaunchPoint = eventPlayer.getEyePosition() + worldVector(vect(0, 11, 5), eventPlayer, Transform.ROTATION)
     if isInLoS(eventPlayer.getPosition(), blasterLaunchPoint) and isInLoS(eventPlayer.botLastTarget.getEyePosition(), blasterLaunchPoint):
-        waitUntil(not eventPlayer.botIsCrowdControlled, Math.INFINITY)
-        eventPlayer.startThrottleInDirection(Vector.FORWARD, 1, Relativity.TO_PLAYER, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE)
+        startForwardBotDash()
         pressAbility1()
         eventPlayer.setAmmo(0, eventPlayer.getMaxAmmo())
         wait()
-        waitUntil(eventPlayer.getVerticalSpeed() <= 0, Math.INFINITY)
-        eventPlayer.stopThrottleInDirection()
+        waitUntilBotLandsFromDash()
         #Cooldown after flying
         eventPlayer.setAbilityCooldown(Button.ABILITY_1, 2)
     else:

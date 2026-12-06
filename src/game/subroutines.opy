@@ -10,6 +10,8 @@ subroutine calculateBulkingHealthScale
 subroutine detachZombieAbilityTarget
 subroutine enableBotWallCollision
 subroutine disableBotWallCollision
+subroutine startForwardBotDash
+subroutine waitUntilBotLandsFromDash
 subroutine detachAbilityTarget
 subroutine detachHitchhikerPassenger
 
@@ -1062,3 +1064,13 @@ def resolveBotTeleportPoint():
     # The caller consumes this index before any wait or nested call.
     #!define resolvedBotTeleportPointIndex tmp0
     resolvedBotTeleportPointIndex = botSpawnPointList.index(eventPlayer.botTeleportPosition)
+
+
+def startForwardBotDash():
+    waitUntil(not eventPlayer.botIsCrowdControlled, Math.INFINITY)
+    eventPlayer.startThrottleInDirection(Vector.FORWARD, 1, Relativity.TO_PLAYER, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE)
+
+
+def waitUntilBotLandsFromDash():
+    waitUntil(eventPlayer.getVerticalSpeed() <= 0, Math.INFINITY)
+    eventPlayer.stopThrottleInDirection()

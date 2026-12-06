@@ -45,8 +45,7 @@ rule "DAYTAKER (ILLARI) BURST":
     if eventPlayer.isDead():
         daytakerAbortReset()
         return
-    waitUntil(not eventPlayer.botIsCrowdControlled, Math.INFINITY)
-    eventPlayer.startThrottleInDirection(Vector.FORWARD, 1, Relativity.TO_PLAYER, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE)
+    startForwardBotDash()
     #Eject zombies
     if eventPlayer.isAlive() and eventPlayer.botAbilityTarget.isAlive():
         detachZombieAbilityTarget()
@@ -68,8 +67,7 @@ rule "DAYTAKER (ILLARI) BURST":
     lbl_1:
     wait(0.1)
     #Cooldown
-    waitUntil(eventPlayer.getVerticalSpeed() <= 0, Math.INFINITY)
-    eventPlayer.stopThrottleInDirection()
+    waitUntilBotLandsFromDash()
     eventPlayer.setAbilityCooldown(Button.ABILITY_1, 7 if 0 in bossStateList else 1 if eventPlayer.botTarget.isInAir() else 3)
     #Boss Collision
     if eventPlayer in bossStateList:
