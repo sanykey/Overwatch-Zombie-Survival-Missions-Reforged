@@ -854,7 +854,7 @@ def botRespawnInitialization():
     eventPlayer.botIsSelectingTarget = false
     eventPlayer.botBossHealth = -1
     #Chance for a minboss on high difficulties
-    if difficultySetting >= Difficulty.EXPERT and not eventPlayer.isMissionBoss and not miniBossList.any(lambda x: entityExists(x)):
+    if difficultySetting >= Difficulty.EXPERT and not eventPlayer.isMissionBoss and not entityExists(miniBossList[0]):
         if random.randint(1, 27 if currentObjectiveType == ObjectiveType.SHOWDOWN else 189) == 1:
             minibossMutationMacro()
             waitTwoSeconds()
