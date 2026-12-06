@@ -192,8 +192,8 @@ macro powerUpAssignmentMacro():
     groundPowerUpItemId = supplyPowerUpIdList[len(supplyPowerUpEffectIdList)]
     if isStandardPowerUpId(groundPowerUpItemId):
         groundPowerUpVisualPosition = supplyPowerUpPositionList[len(supplyPowerUpEffectIdList)]
-        createEffect(getAllPlayers(), Effect.ORB, powerUpColorListConst[groundPowerUpItemId - 1], groundPowerUpVisualPosition, 1, EffectReeval.VISIBILITY)
-        createInWorldText(getAllPlayers(), ["Cure+", "Revive", "Force Field", "No Cooldowns", "Air Strike", "Beacon of Healing", "Sentry Turret", "Cloaking Device", "Super Nano", "Ultimate Charger", "Stun"][groundPowerUpItemId - 1], groundPowerUpVisualPosition, 1, Clip.SURFACES, WorldTextReeval.VISIBILITY)
+        createEffect(getAllPlayers(), Effect.ORB, powerUpColorListConst[groundPowerUpItemId], groundPowerUpVisualPosition, 1, EffectReeval.VISIBILITY)
+        createInWorldText(getAllPlayers(), [" ", "Cure+", "Revive", "Force Field", "No Cooldowns", "Air Strike", "Beacon of Healing", "Sentry Turret", "Cloaking Device", "Super Nano", "Ultimate Charger", "Stun"][groundPowerUpItemId], groundPowerUpVisualPosition, 1, Clip.SURFACES, WorldTextReeval.VISIBILITY)
 
 
 rule "POWER UP EFFECT/TEXT MANAGEMENT":
@@ -235,6 +235,7 @@ rule "EFFECT/TEXT (PERMANENT)":
     hudText(
         localPlayer if localPlayer.getTeam() == Team.1 and localPlayer.isAlive() and isStandardPowerUpId(localPlayer.powerUpItemId) else null,
         [
+            " ",
             "Cure+",
             "REVIVE",
             "Force Field",
@@ -246,12 +247,13 @@ rule "EFFECT/TEXT (PERMANENT)":
             "Super Nano",
             "Ultimate Charger",
             "Stun"
-        ][localPlayer.powerUpItemId - 1],
+        ][localPlayer.powerUpItemId],
         padLeftHudText("Hold [{0}] to drop your power up".format(inputBindingString(Button.RELOAD))),
         "{0} [{1}] {2}".format(
             "Look at a teammate and hold" if localPlayer.powerUpItemId == PowerUpItem.REVIVE else "Hold",
             inputBindingString(Button.INTERACT),
             [
+                " ",
                 "to stop dmg over time and cure infection or vaccinate",
                 "to revive them",
                 "to place a force field",
@@ -263,13 +265,13 @@ rule "EFFECT/TEXT (PERMANENT)":
                 "to increase your dmg and speed",
                 "to rapidly charge your ultimate",
                 "to stun nearby enemies"
-            ][localPlayer.powerUpItemId - 1]
+            ][localPlayer.powerUpItemId]
         ),
         HudPosition.LEFT,
         100,
-        powerUpColorListConst[localPlayer.powerUpItemId - 1],
-        powerUpColorListConst[localPlayer.powerUpItemId - 1],
-        powerUpColorListConst[localPlayer.powerUpItemId - 1],
+        powerUpColorListConst[localPlayer.powerUpItemId],
+        powerUpColorListConst[localPlayer.powerUpItemId],
+        powerUpColorListConst[localPlayer.powerUpItemId],
         HudReeval.VISIBILITY_STRING_AND_COLOR
     )
 
