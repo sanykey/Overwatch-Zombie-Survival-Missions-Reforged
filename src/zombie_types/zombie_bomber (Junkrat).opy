@@ -15,7 +15,9 @@ rule "BOMBER (JUNKRAT) SELF DESTRUCT":
     #Pre-explosion sound
     playReignitedWarningPair()
     eventPlayer.explosionScale = eventPlayer.sizeScale
-    applyBriefBurnAndRoot()
+
+    eventPlayer.setStatusEffect(null, Status.BURNING, 0.6)
+    eventPlayer.setStatusEffect(null, Status.ROOTED, 0.6)
     waitHalfSecond()
     eventPlayer.botIsBomberPrimed = false
     if not eventPlayer.isDead():

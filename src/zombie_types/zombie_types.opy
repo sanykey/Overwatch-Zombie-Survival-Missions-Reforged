@@ -2,7 +2,6 @@
 subroutine daytakerAbortReset
 subroutine waitForZombieChargeRecovery
 subroutine updateSmolderActivation
-subroutine applyBriefBurnAndRoot
 subroutine restoreBotThrottle
 subroutine beginBotOverride
 
@@ -217,11 +216,6 @@ def restoreBotThrottle():
     startRule(restoreDefaultFacingMovement, StartRuleBehavior.NOOP)
 
 
-def applyBriefBurnAndRoot():
-    @Name "applyBriefBurnAndRoot"
-
-    eventPlayer.setStatusEffect(null, Status.BURNING, 0.6)
-    eventPlayer.setStatusEffect(null, Status.ROOTED, 0.6)
 
 
 # Blaster and Daytaker share the charge slot and keep it live during this wait.

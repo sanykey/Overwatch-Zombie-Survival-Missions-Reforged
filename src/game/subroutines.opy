@@ -1,4 +1,5 @@
 #!mainFile "../../main.opy"
+subroutine applyObjectiveBossBaseStats
 subroutine waitTenthSecond
 subroutine waitEighthSecond
 subroutine waitFiveSeconds
@@ -1123,3 +1124,9 @@ def waitTenthSecond():
 def recordBossEyeHeight():
     # Bosses and the Egg share this state array during their objective.
     bossStateList[1] = distance(eventPlayer, eventPlayer.getEyePosition())
+
+def applyObjectiveBossBaseStats():
+    # Bosses and the Egg share the base health and size before native scaling.
+    eventPlayer.botBaseHealth = BOSS_OBJECTIVE_BASE_HEALTH
+    eventPlayer.botBossHealth = BOSS_OBJECTIVE_BASE_HEALTH
+    eventPlayer.sizeScale = BOSS_BASE_SIZE
