@@ -155,7 +155,7 @@ rule "[LASER_BARRICADE AUGMENT] BLOCKS ZOMBIES":
 
     if eventPlayer.augmentBarrierRegenAt == -1:
         eventPlayer.augmentBarrierRegenAt = getTotalTimeElapsed() + (3 if eventPlayer.augmentBarrierHealth else 6)
-    if eventPlayer.augmentBarrierRegenAt > 0 and getTotalTimeElapsed() >= eventPlayer.augmentBarrierRegenAt:
+    if eventPlayer.augmentBarrierRegenAt and getTotalTimeElapsed() >= eventPlayer.augmentBarrierRegenAt:
         eventPlayer.augmentBarrierRegenAt = 0
         if not eventPlayer.augmentBarrierHealth:
             eventPlayer.augmentBarrierHealth = 1
