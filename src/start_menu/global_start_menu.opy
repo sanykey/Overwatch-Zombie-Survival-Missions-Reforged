@@ -8,7 +8,6 @@ subroutine determineZombieMode
 subroutine setZombieMode
 subroutine determineObjectiveType
 subroutine setObjectiveType
-subroutine selectVoteWinner
 subroutine countModeVotes
 
 #!define PREGAME_MAX_DROP_BELOW_OBJECTIVE 3
@@ -251,7 +250,6 @@ def determineZombieMode():
     isZombieModeVote = true
     countModeVotes()
     zombieVoteList = voteWinnerCounts
-    selectVoteWinner()
     zombieSetting = voteWinnerResult
     # Default to All Zombies when no enabled mode received votes.
     if zombieSetting == ZombieMode.NO_PREFERENCE:
@@ -311,7 +309,6 @@ def determineObjectiveType():
     isZombieModeVote = false
     countModeVotes()
     objectiveTypeVoteList = voteWinnerCounts
-    selectVoteWinner()
     objectiveTypeSetting = voteWinnerResult
     # Default to Mixed Objectives when enabled; otherwise pick an enabled type.
     if objectiveTypeSetting == ObjectiveType.NO_PREFERENCE:
@@ -333,8 +330,6 @@ def countModeVotes():
             and (player.pregameZombieVote if isZombieModeVote else player.pregameObjectiveVote) == voteWinnerIndex
         )) if voteWinnerCounts[voteWinnerIndex] else -1
 
-
-def selectVoteWinner():
     # Synchronous only: no waits, asynchronous work, nested calls or reevaluated readers of tmp0..2.
     # Keep the original traversal and sequential coin flips; a uniform pick among tied options differs.
     # Callers publish the result immediately, then handle their own no-preference defaults.
