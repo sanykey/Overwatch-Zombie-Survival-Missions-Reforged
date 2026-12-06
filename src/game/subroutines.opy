@@ -641,6 +641,10 @@ def playObjectiveCompletionSound():
     )
 
 
+macro isStandardMissionObjective():
+    abs(currentObjectiveType - (ObjectiveType.SHOWDOWN + ObjectiveType.SATELLITE_UPLINK) / 2) <= (ObjectiveType.SATELLITE_UPLINK - ObjectiveType.SHOWDOWN) / 2
+
+
 def objectivesManagement():
     @Name "objectivesManagement"
 
@@ -667,7 +671,7 @@ def objectivesManagement():
         elif currentObjectiveType == ObjectiveType.SATELLITE_UPLINK:
             playObjectiveCompletionSound()
         # Objective IDs 1..7 are contiguous; unsupported IDs previously produced no completion message.
-        if currentObjectiveType >= ObjectiveType.SHOWDOWN and currentObjectiveType <= ObjectiveType.SATELLITE_UPLINK:
+        if isStandardMissionObjective():
             bigMessage(getAllPlayers(), ["Showdown Conquered!", "Giant zombie eliminated!", "Biomorphing completed!", "The survivors have been rescued!", "The kill zone has been cleared!", "The egg has been destroyed!", "Firing sequence complete!"][currentObjectiveType - 1])
         wait()
         del objectivePositionList[0]
@@ -686,7 +690,7 @@ def objectivesManagement():
         bigMessage(getAllPlayers(), "Get to the extraction point!")
     else:
         # Unsupported objective IDs keep the previous description and skip the start message.
-        if currentObjectiveType >= ObjectiveType.SHOWDOWN and currentObjectiveType <= ObjectiveType.SATELLITE_UPLINK:
+        if isStandardMissionObjective():
             objectiveDescription = ["Keep zombies away in the Showdown!", "Eliminate the boss", "Convert biowaste into powerups!", "Rescue survivors", "Clear the kill zone", "Destroy the egg", "Repair satellite control terminals"][currentObjectiveType - 1]
             bigMessage(getAllPlayers(), ["Proceed to the Showdown!", "Eliminate the giant zombie!", "Find the indicated material and deposit it!", "Locate survivors and bring them to the extraction site!", "Get to the kill zone and clear zombies!", "Destroy the zombie egg!", "Repair the satellite control terminals!"][currentObjectiveType - 1])
         if currentObjectiveType == ObjectiveType.SHOWDOWN:
