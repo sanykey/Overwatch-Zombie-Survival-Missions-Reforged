@@ -220,7 +220,7 @@ rule "TELEPORT BOTS WHEN NOT USED FOR TOO LONG":
     @Condition eventPlayer.botTarget == null
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer in bossStateList == false
-    @Condition (playerTargetList.filter(lambda x: x.invisibilityCount).all(lambda x: not isInLoS(x.getEyePosition(), eventPlayer.getPosition() + losOffsetConst))) == true
+    @Condition playerTargetList.any(lambda player: player.invisibilityCount and isInLoS(player.getEyePosition(), eventPlayer.getPosition() + losOffsetConst)) == false
     
     if eventPlayer.botIsTeleportConfirmed:
         wait(5, Wait.ABORT_WHEN_FALSE)
