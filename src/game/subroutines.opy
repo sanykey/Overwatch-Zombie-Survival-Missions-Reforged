@@ -763,7 +763,7 @@ def selectBotTarget():
     #For projectile firing heroes
     if not eventPlayer in bossStateList and eventPlayer.getHero() == Hero.PHARAH:
         #Players in Air
-        botSelectionCandidateList.append(playerTargetList.filter(lambda x: distance(x, nearestWalkablePosition(x.getPosition())) > 5))
+        botSelectionCandidateList.append(playerTargetList.filter(lambda x: distance(x, nearestWalkablePosition(x)) > 5))
     # Both height groups keep distance order. Reuse tmp0 for the LoS loop below.
     #!define botDistanceSortedTargets tmp0
     botDistanceSortedTargets = sorted(playerTargetList.exclude(botSelectionCandidateList), lambda x: distance(eventPlayer, x))

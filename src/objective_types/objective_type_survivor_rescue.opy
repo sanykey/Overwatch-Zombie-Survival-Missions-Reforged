@@ -97,7 +97,7 @@ rule "SURVIVOR TO BE RESCUED DIES":
     @Condition currentObjectiveType == ObjectiveType.SURVIVOR_RESCUE
     @Condition rescueSurvivor == eventPlayer
     
-    eventPlayer.teleport(nearestWalkablePosition(eventPlayer.getPosition()))
+    eventPlayer.teleport(nearestWalkablePosition(eventPlayer))
     eventPlayer.resurrect()
     waitQuarterSecond()
     if eventPlayer.isDead():

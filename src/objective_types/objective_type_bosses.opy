@@ -138,7 +138,7 @@ rule "BOSS DIES (ALL BOSS OBJECTIVES)":
         else:
             eventPlayer.botBossHealth = eventDamage
         if eventPlayer.botBossHealth > 0:
-            if __yComponentOf__(eventPlayer) - nearestWalkablePosition(eventPlayer.getPosition()).y < -50:
+            if __yComponentOf__(eventPlayer) - nearestWalkablePosition(eventPlayer).y < -50:
                 #Teleport boss if they fall very far below the map
                 bossReturn()
             else:

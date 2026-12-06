@@ -286,7 +286,7 @@ def dropCarriedPowerUps():
     #!define droppedPowerUpPosition tmp1
     droppedPowerUpIds = [eventPlayer.powerUpItemId] if eventPlayer.powerUpItemId != PowerUpItem.NONE else []
     appendDroppedScavengerPowerUps(droppedPowerUpIds)
-    droppedPowerUpPosition = eventPlayer.getPosition() + offsetUpQuarterConst if eventPlayer.isOnGround() else nearestWalkablePosition(eventPlayer.getPosition())
+    droppedPowerUpPosition = eventPlayer.getPosition() + offsetUpQuarterConst if eventPlayer.isOnGround() else nearestWalkablePosition(eventPlayer)
     supplyPowerUpIdList = supplyPowerUpIdList.concat(droppedPowerUpIds)
     # Spread the items so each can be aimed at independently.
     supplyPowerUpPositionList = supplyPowerUpPositionList.concat(droppedPowerUpIds.map(lambda _, index: droppedPowerUpPosition + index * 0.75 * Vector.RIGHT))

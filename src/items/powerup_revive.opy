@@ -11,7 +11,7 @@ macro useRevivePowerUp():
 def instantRevive():
     @Name "instantRevive (0-9)"
 
-    eventPlayer.powerUpReviveTarget = (sorted(getDeadPlayers(Team.1).filter(lambda player: distance(eventPlayer, player) <= REVIVE_RADIUS), lambda x: angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), x.getPosition()))))[0]
+    eventPlayer.powerUpReviveTarget = (sorted(getDeadPlayers(Team.1).filter(lambda player: distance(eventPlayer, player) <= REVIVE_RADIUS), lambda x: angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), x))))[0]
     wait()
     eventPlayer.powerUpReviveTarget.setStatusEffect(null, Status.INVINCIBLE, 5)
     eventPlayer.powerUpReviveTarget.resurrect()
