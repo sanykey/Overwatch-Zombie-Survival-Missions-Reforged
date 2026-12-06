@@ -55,7 +55,7 @@ rule "DAYTAKER (ILLARI) BURST":
         eventPlayer.cancelPrimaryAction()
         pressAbility1()
         wait(0.2)
-        playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, eventPlayer.botAbilityTarget.getPosition(), 1.5 * eventPlayer.botAbilityTarget.sizeScale)
+        playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, eventPlayer.botAbilityTarget, 1.5 * eventPlayer.botAbilityTarget.sizeScale)
         eventPlayer.botAbilityTarget.applyImpulse(
             directionTowards(
                 eventPlayer.botAbilityTarget,

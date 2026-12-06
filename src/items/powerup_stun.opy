@@ -43,7 +43,7 @@ def stun():
         waitUntil(distance(eventPlayer.powerUpStunBeamPosition, eventPlayer.powerUpStunTarget + losOffsetConst) < 0.1, 3)
         eventPlayer.powerUpStunTarget.setStatusEffect(eventPlayer, Status.STUNNED, 0.5 if eventPlayer.powerUpStunTarget.isMissionBoss else 1.5)
         playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.WHITE, eventPlayer.powerUpStunTarget, 0.5)
-        playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, null, eventPlayer.powerUpStunTarget.getPosition(), 50)
+        playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, null, eventPlayer.powerUpStunTarget, 50)
         wait()
         #Previous target is new origin
         eventPlayer.powerUpStunOrigin = eventPlayer.powerUpStunTarget
