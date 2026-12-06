@@ -1,6 +1,5 @@
 #!mainFile "../../main.opy"
 
-subroutine resetBattleAbilityCharge
 subroutine startPupDefaultChase
 subroutine resetPupColorAndBeam
 subroutine applyBulkingSeasonStats

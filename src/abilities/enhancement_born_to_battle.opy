@@ -19,33 +19,25 @@ rule "BORN TO BATTLE PLAYER USES ABILITY CHARGE":
         .filter(lambda button: eventPlayer.isHoldingButton(button))
         .concat(eventPlayer.enhancementBattleAbilityButton)
     )[0]
-    #Temp rein fix ability 2
+    # Retain the native skill checks for Rein and Zarya before granting a charge.
     if eventPlayer.getHero() in [Hero.REINHARDT, Hero.ZARYA] and eventPlayer.enhancementBattleAbilityButton == Button.ABILITY_2:
         waitUntil(eventPlayer.isUsingAbility2(), 0.016)
-        if not eventPlayer.isUsingAbility2():
-            resetBattleAbilityCharge()
-        return
-    #Temp zarya fix ability 1
-    if eventPlayer.getHero() == Hero.ZARYA and eventPlayer.enhancementBattleAbilityButton == Button.ABILITY_1:
-        waitUntil(eventPlayer.isUsingAbility1(), 0.016)
-        if not eventPlayer.isUsingAbility1():
-            resetBattleAbilityCharge()
-        return
-    if eventPlayer.getHero() == Hero.REAPER:
-        goto lbl_0
-    eventPlayer.setAbilityCharge(eventPlayer.enhancementBattleAbilityButton, eventPlayer.getAbilityCharge(eventPlayer.enhancementBattleAbilityButton) + 1)
-    lbl_0:
-    if not eventPlayer.getAbilityCharge(eventPlayer.enhancementBattleAbilityButton):
-        if eventPlayer.getAbilityCooldown(eventPlayer.enhancementBattleAbilityButton) <= 0.5:
+        if eventPlayer.isUsingAbility2():
             return
-        eventPlayer.setAbilityCooldown(eventPlayer.enhancementBattleAbilityButton, 0)
-    spendBornToBattleReset()
-
-
-def resetBattleAbilityCharge():
-    @Name "resetBattleAbilityCharge"
-
+    elif eventPlayer.getHero() == Hero.ZARYA and eventPlayer.enhancementBattleAbilityButton == Button.ABILITY_1:
+        waitUntil(eventPlayer.isUsingAbility1(), 0.016)
+        if eventPlayer.isUsingAbility1():
+            return
+    else:
+        if eventPlayer.getHero() != Hero.REAPER:
+            eventPlayer.setAbilityCharge(eventPlayer.enhancementBattleAbilityButton, eventPlayer.getAbilityCharge(eventPlayer.enhancementBattleAbilityButton) + 1)
+        if not eventPlayer.getAbilityCharge(eventPlayer.enhancementBattleAbilityButton):
+            if eventPlayer.getAbilityCooldown(eventPlayer.enhancementBattleAbilityButton) <= 0.5:
+                return
+            eventPlayer.setAbilityCooldown(eventPlayer.enhancementBattleAbilityButton, 0)
+        goto bornToBattleSpendReset
     eventPlayer.setAbilityCharge(eventPlayer.enhancementBattleAbilityButton, 1)
+    bornToBattleSpendReset:
     spendBornToBattleReset()
 
 

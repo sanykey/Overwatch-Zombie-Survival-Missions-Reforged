@@ -3,6 +3,7 @@ subroutine waitTenthSecond
 subroutine waitEighthSecond
 subroutine waitFiveSeconds
 subroutine waitTwoSeconds
+subroutine recordBossEyeHeight
 subroutine waitQuarterSecondWhileActive
 subroutine waitHalfSecond
 subroutine waitQuarterSecond
@@ -1128,3 +1129,8 @@ def waitEighthSecond():
 
 def waitTenthSecond():
     wait(0.1, Wait.IGNORE_CONDITION)
+
+
+def recordBossEyeHeight():
+    # Bosses and the Egg share this state array during their objective.
+    bossStateList[1] = distance(eventPlayer, eventPlayer.getEyePosition())

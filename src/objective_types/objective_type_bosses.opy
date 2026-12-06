@@ -79,13 +79,13 @@ rule "BOT BECOMES BOSS":
     eventPlayer.setKnockbackReceived(50)
     eventPlayer.setHealingReceived(0)
     waitUntil(eventPlayer.isOnGround(), 1)
-    bossesStateList[1] = distance(eventPlayer, eventPlayer.getEyePosition())
+    recordBossEyeHeight()
     waitUntil(eventPlayer.botTarget == null, 1)
     waitQuarterSecond()
     # Wake on a visible target or health loss. Actual max health may differ from botBaseHealth.
     waitUntil(eventPlayer.botTarget != null or eventPlayer.getNormalizedHealth() < 1, Math.INFINITY)
     eventPlayer.clearStatusEffect(Status.ROOTED)
-    bossesStateList[1] = distance(eventPlayer, eventPlayer.getEyePosition())
+    recordBossEyeHeight()
     wait(1)
     enableBotWallCollision()
 

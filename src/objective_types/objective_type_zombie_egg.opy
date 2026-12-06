@@ -46,7 +46,7 @@ rule "BOT BECOMES ZOMBIE EGG":
         # Keep this write. Removing it broke the Zombie Egg health bar in-game;
         # restoring it fixed the bar. The HUD reevaluates First Of(bossStateList).
         # The engine mechanism behind the dependency on index 1 is unconfirmed.
-        zombieEggStateList[1] = distance(eventPlayer, eventPlayer.getEyePosition())
+        recordBossEyeHeight()
         if not eventPlayer.isUsingAbility1() and eventPlayer.isAlive():
             pressAbility1()
         waitQuarterSecond()
