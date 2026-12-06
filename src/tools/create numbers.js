@@ -222,6 +222,7 @@ result += `  #!define NL_BOT_STAT_TABLE_LEN ${botStatTableLength}\n`;
 const spawnModeOffsets = [0];
 const spawnModeWeightTotals = [0];
 let numberIndex = 0;
+const packedValues = [];
 numbers.forEach(group => {
   result += "\n";
   if (group.spawnMode) {
@@ -242,7 +243,7 @@ numbers.forEach(group => {
     result += `  #!define ${group.offset} ${numberIndex}\n`;
   }
   group.list.forEach(number => {
-    result += `  ${number},\n`;
+    packedValues.push(Math.round(number * 1000) / 1000);
     numberIndex++;
   });
   if (group.len) {
@@ -260,4 +261,16 @@ result += `  #!define NL_SPAWN_MODE_OFFSETS [${spawnModeOffsets.join(", ")}]\n`;
 result += `  #!define NL_SPAWN_MODE_WEIGHT_TOTALS [${spawnModeWeightTotals.join(", ")}]\n`;
 result += `  #!define SHARED_COLOR_PALETTE [${sharedColorPalette.map(color => color === null ? "null" : "Color." + color).join(", ")}]\n`;
 
-result
+
+const dictionary = [...new Set(packedValues)];
+const alphabet = Array.from({length: 190}, (_, index) => String.fromCharCode(index + 1))
+  .filter(char => !"0{}\\\"".includes(char)).slice(0, dictionary.length).join("");
+if (alphabet.length !== dictionary.length) throw new Error("Unrepresentable number dictionary");
+const encoded = packedValues.map(value => alphabet[dictionary.indexOf(value)]).join("");
+if ([...encoded].some((char, index) => dictionary[alphabet.indexOf(char)] !== packedValues[index])) {
+  throw new Error("Numeric table did not round-trip");
+}
+const literal = value => JSON.stringify(value);
+result += "  #!define NUMBER_DICTIONARY_KEYS " + literal(encoded) + "\n";
+result += "  #!define NUMBER_DICTIONARY_ALPHABET " + literal(alphabet) + "\n";
+result + dictionary.join(", ")

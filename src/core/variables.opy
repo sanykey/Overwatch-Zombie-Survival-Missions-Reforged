@@ -37,7 +37,8 @@
 # Finish scratch use before wait/waitUntil or async calls; use separate slots for simultaneous values.
 # Synchronous helper arguments/results require an explicit, audited contract; other calls may overwrite scratch.
 # Capture scratch references in reevaluated visuals with evalOnce, and document each assignment locally.
-globalvar tmp0  # Synchronous scratch, including Rescue path index and Anran spawn source; assign before use, never retain across waits/async work.
+#!define createNumberDictionary() __script__("../tools/create numbers.js")
+globalvar tmp0 = compressed([createNumberDictionary()])  # Synchronous scratch, including Rescue path index and Anran spawn source; assign before use, never retain across waits/async work.
 # Duration in seconds, consumed synchronously by noCooldowns().
 #!define noCooldownsDuration tmp0
 # Set immediately before detachHitchhikerPassenger(); read only by that synchronous call.

@@ -1,11 +1,7 @@
 #!mainFile "../../main.opy"
 
-#!define createNumbers() __script__("../tools/create numbers.js")
-
-# Shared compressed numeric tables.
-globalvar numbersList = compressed([ # Shared compressed numeric lookup data for stat tables and spawn weights.
-    createNumbers()
-])
+# Decode the full initial table before gameplay can use the scratch.
+globalvar numbersList = NUMBER_DICTIONARY_KEYS.split("").map(lambda key: tmp0[NUMBER_DICTIONARY_ALPHABET.strIndex(key)])
 
 # The zombie roster is the prefix. Ammo Pack capacities follow the full catalog after a leading zero.
 globalvar heroCatalogConst = HERO_CATALOG
