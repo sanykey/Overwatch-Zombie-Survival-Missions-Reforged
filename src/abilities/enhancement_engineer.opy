@@ -117,7 +117,7 @@ rule "ENGINEER SCRAP ARMOR DEPLETION":
     @Team 1
 
     # Event eligibility stays synchronous; WORKSHOP_NATIVE_UI_CORRUPTION.md.
-    if (eventPlayer.scrapArmorAmount > 0) and (eventDamage > 0):
+    if (eventPlayer.scrapArmorAmount) and (eventDamage > 0):
         # Damage order on armored targets: scrap stacks absorb first, the older
         # recoverable Kevlar pool last. Subtracting the full hit capped at the
         # modeled remainder is therefore exact: overflow into Kevlar and health

@@ -99,7 +99,7 @@ rule "PLAYER DIED":
     applyDamageReceivedModifier()
     # Health pools vanish with death, so any player's scrap-armor stacks must
     # go with them, whatever their enhancement or augment.
-    if eventPlayer.scrapArmorAmount > 0:
+    if eventPlayer.scrapArmorAmount:
         eventPlayer.scrapArmorAmount = 0
 
 
