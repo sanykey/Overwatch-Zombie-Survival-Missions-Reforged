@@ -1,4 +1,5 @@
 #!mainFile "../../main.opy"
+subroutine chooseAimSortedEyeTarget
 subroutine applyObjectiveBossBaseStats
 subroutine waitTenthSecond
 subroutine waitEighthSecond
@@ -1125,6 +1126,14 @@ def waitTenthSecond():
 def recordBossEyeHeight():
     # Bosses and the Egg share this state array during their objective.
     bossStateList[1] = distance(eventPlayer, eventPlayer.getEyePosition())
+
+# Shared synchronous input/result. Callers may consume tmp1 immediately.
+#!define aimSortedEyeTarget tmp1
+
+
+def chooseAimSortedEyeTarget():
+    aimSortedEyeTarget = sorted(aimSortedEyeTarget, lambda target: angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), target.getEyePosition())))[0]
+
 
 def applyObjectiveBossBaseStats():
     # Bosses and the Egg share the base health and size before native scaling.

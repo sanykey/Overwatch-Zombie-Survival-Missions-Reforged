@@ -27,10 +27,9 @@ macro toggleHitchhikerAttachment():
         return
 
     # Pick the eligible carrier nearest the passenger's aim.
-    eventPlayer.hitchhikerCarrier = (sorted(
-        playerTargetList.exclude(eventPlayer).filter(lambda x: not x.isAttached and x.hitchhikerCarrierPool == null and not x.isCrowdControlled and distance(eventPlayer, x) < x.sizeScale * HITCHHIKER_ATTACH_RANGE_SCALE),
-        lambda x: angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), x.getEyePosition()))
-    ))[0]
+    aimSortedEyeTarget = playerTargetList.exclude(eventPlayer).filter(lambda x: not x.isAttached and x.hitchhikerCarrierPool == null and not x.isCrowdControlled and distance(eventPlayer, x) < x.sizeScale * HITCHHIKER_ATTACH_RANGE_SCALE)
+    chooseAimSortedEyeTarget()
+    eventPlayer.hitchhikerCarrier = aimSortedEyeTarget
     if not entityExists(eventPlayer.hitchhikerCarrier):
         return
 

@@ -19,7 +19,8 @@ macro transferEngineerArmor():
     # in the wide aim cone (within 15m) receives armor, otherwise it goes to self.
     # Use the first candidate immediately. No waits below.
     #!define scrapArmorGrantTarget tmp1
-    scrapArmorGrantTarget = sorted(getPlayersInRadius(eventPlayer, ENGINEER_TRANSFER_RANGE, Team.1, LosCheck.SURFACES).filter(lambda ally: ally != eventPlayer and ally.isAlive() and eventPlayer.isInViewAngle(ally.getEyePosition(), ENGINEER_TRANSFER_ANGLE)), lambda x: angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), x.getEyePosition())))[0]
+    aimSortedEyeTarget = getPlayersInRadius(eventPlayer, ENGINEER_TRANSFER_RANGE, Team.1, LosCheck.SURFACES).filter(lambda ally: ally != eventPlayer and ally.isAlive() and eventPlayer.isInViewAngle(ally.getEyePosition(), ENGINEER_TRANSFER_ANGLE))
+    chooseAimSortedEyeTarget()
     if scrapArmorGrantTarget:
         # Aiming at an ally: the action is ally-directed and never falls back to
         # self. Engineer armor caps at ENGINEER_ARMOR_MAX per target across every Engineer

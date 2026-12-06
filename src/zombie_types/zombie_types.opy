@@ -9,7 +9,12 @@ subroutine startBlasterDaytakerFacing
 subroutine playReignitedWarningPair
 subroutine startBotThrottleAtTarget
 
-subroutine resumeBotFacingAndMovement
+macro resumeBotFacingAndMovement():
+    # Synchronous reset; preserve the caller's facing-then-throttle order and NOOP start.
+    eventPlayer.botIsFacingOverridden = false
+    restoreBotThrottle()
+
+
 subroutine resumeBotMovementAndFacing
 subroutine smolderBoost
 subroutine spawnGasCloud
@@ -173,12 +178,6 @@ def resumeBotMovementAndFacing():
     eventPlayer.botIsThrottleOverridden = false
     eventPlayer.botIsFacingOverridden = false
     startRule(restoreDefaultFacingMovement, StartRuleBehavior.NOOP)
-
-
-def resumeBotFacingAndMovement():
-    # Synchronous reset; preserve the caller's facing-then-throttle order and NOOP start.
-    eventPlayer.botIsFacingOverridden = false
-    restoreBotThrottle()
 
 
 def startBlasterDaytakerFacing():

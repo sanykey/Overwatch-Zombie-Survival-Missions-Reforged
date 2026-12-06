@@ -30,7 +30,9 @@ def stun():
     #Stun origin player
     eventPlayer.powerUpStunOrigin = eventPlayer
     #Stun Target
-    eventPlayer.powerUpStunTarget = (sorted(getLivingPlayers(getOppositeTeam(eventPlayer.getTeam())).filter(lambda player: distance(eventPlayer, player) < 15 * eventPlayer.sizeScale), lambda x: angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), x.getEyePosition()))))[0]
+    aimSortedEyeTarget = getLivingPlayers(getOppositeTeam(eventPlayer.getTeam())).filter(lambda player: distance(eventPlayer, player) < 15 * eventPlayer.sizeScale)
+    chooseAimSortedEyeTarget()
+    eventPlayer.powerUpStunTarget = aimSortedEyeTarget
     chaseAtRate(eventPlayer.powerUpStunBeamPosition, eventPlayer.powerUpStunTarget.getPosition() + losOffsetConst, 50)
     #Number of bounces
     for eventPlayer.powerUpStunBouncesRemaining in range(50, 0, -1):
