@@ -17,6 +17,9 @@ subroutine stun
 subroutine removeGroundPowerUp
 
 #!define GROUND_POWER_UP_LIMIT 35
+
+macro isStandardPowerUpId(itemId):
+    abs(itemId - (PowerUpItem.CURE + PowerUpItem.STUN) / 2) <= (PowerUpItem.STUN - PowerUpItem.CURE) / 2
 # Synchronous removal index shared by pickup and eviction.
 #!define groundPowerUpRemovalIndex tmp1
 
@@ -164,7 +167,7 @@ macro powerUpAssignmentMacro():
     #!define groundPowerUpItemId tmp0
     #!define groundPowerUpVisualPosition tmp1
     groundPowerUpItemId = supplyPowerUpIdList[len(supplyPowerUpEffectIdList)]
-    if groundPowerUpItemId >= PowerUpItem.CURE and groundPowerUpItemId <= PowerUpItem.STUN:
+    if isStandardPowerUpId(groundPowerUpItemId):
         groundPowerUpVisualPosition = supplyPowerUpPositionList[len(supplyPowerUpEffectIdList)]
         createEffect(getAllPlayers(), Effect.ORB, powerUpColorListConst[groundPowerUpItemId - 1], groundPowerUpVisualPosition, 1, EffectReeval.VISIBILITY)
         createInWorldText(getAllPlayers(), ["Cure+", "Revive", "Force Field", "No Cooldowns", "Air Strike", "Beacon of Healing", "Sentry Turret", "Cloaking Device", "Super Nano", "Ultimate Charger", "Stun"][groundPowerUpItemId - 1], groundPowerUpVisualPosition, 1, Clip.SURFACES, WorldTextReeval.VISIBILITY)
@@ -207,7 +210,7 @@ rule "EFFECT/TEXT (PERMANENT)":
     
     # One HUD for all viewers. Text and colors follow each viewer's active item.
     hudText(
-        localPlayer if localPlayer.getTeam() == Team.1 and localPlayer.isAlive() and localPlayer.powerUpItemId >= PowerUpItem.CURE and localPlayer.powerUpItemId <= PowerUpItem.STUN else null,
+        localPlayer if localPlayer.getTeam() == Team.1 and localPlayer.isAlive() and isStandardPowerUpId(localPlayer.powerUpItemId) else null,
         [
             "Cure+",
             "REVIVE",
