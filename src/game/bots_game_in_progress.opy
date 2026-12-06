@@ -543,7 +543,7 @@ def teleportBots():
                 else:
                     eventPlayer.botTeleportPosition = nearestWalkablePosition(eventPlayer.botTeleportCenter + directionFromAngles(random.uniform(0, 360), random.uniform(-20, 10)) * random.uniform(0, BOT_MAX_TELEPORT_RANGE))
                 waitQuarterSecond()
-            if playerTargetList.all(lambda x: distance(eventPlayer.botTeleportPosition, x) > 10) and playerTargetList.filter(lambda x: x.isInViewAngle(eventPlayer.botTeleportPosition, 55)).all(lambda x: not isInLoS(x.getEyePosition(), eventPlayer.botTeleportPosition + losOffsetConst)):
+            if playerTargetList.all(lambda x: distance(eventPlayer.botTeleportPosition, x) > 10 and (not x.isInViewAngle(eventPlayer.botTeleportPosition, 55) or not isInLoS(x.getEyePosition(), eventPlayer.botTeleportPosition + losOffsetConst))):
                 eventPlayer.teleport(eventPlayer.botTeleportPosition)
                 eventPlayer.botIsTeleporting = false
                 if DEBUG_BOT_AI_LOGS_ACTIVE:
