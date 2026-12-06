@@ -48,10 +48,7 @@ rule "BOT BECOMES BOSS":
         eventPlayer.detach()
     eventPlayer.setInvisibility(Invis.NONE)
     if not bossesAvailableHeroList:
-        if zombieSetting == ZombieMode.ZOMBIE_SHUFFLE:
-            bossesAvailableHeroList = botHeroList
-        else:
-            bossesAvailableHeroList = botHeroList.filter(lambda _, i: botSpawnRateList[i] > 0)
+        bossesAvailableHeroList = botHeroList if zombieSetting == ZombieMode.ZOMBIE_SHUFFLE else botHeroList.filter(lambda _, i: botSpawnRateList[i] > 0)
         # Only needed on a synchronous refresh of the eligible hero pool.
         #!define bossesExcludedHeroList tmp0
         bossesExcludedHeroList = numbersList.slice(NL_BOSS_EXCLUDED_HERO_OFFSET, NL_BOSS_EXCLUDED_HERO_LEN).map(lambda index: botHeroList[index])
