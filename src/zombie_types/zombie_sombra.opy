@@ -36,11 +36,11 @@ rule "SOMBRA THROWS TRANSLOCATOR":
     )
     wait(0.064)
     # The facing override and aim change invalidate the original targeting conditions.
-    if (
-        eventPlayer.isAlive() and eventPlayer.botTarget != null and eventPlayer.botAbilityTarget == null
-        and not eventPlayer.botIsTeleporting and not eventPlayer.isMeleeing()
-        and not eventPlayer.hasStatus(Status.HACKED) and not eventPlayer.isCrowdControlled
-    ):
+    if [
+        eventPlayer.isAlive(), eventPlayer.botTarget != null, eventPlayer.botAbilityTarget == null,
+        not eventPlayer.botIsTeleporting, not eventPlayer.isMeleeing(),
+        not eventPlayer.hasStatus(Status.HACKED), not eventPlayer.isCrowdControlled,
+    ].all():
         # Team 2's native cooldown modifier is zero. Block the next throw from this press onward.
         eventPlayer.botSombraNextThrowAt = getTotalTimeElapsed() + 7.5
         pressAbility2()
