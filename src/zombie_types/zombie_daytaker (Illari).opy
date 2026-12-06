@@ -65,7 +65,7 @@ rule "DAYTAKER (ILLARI) BURST":
         )
     eventPlayer.botAbilityTarget = null
     lbl_1:
-    wait(0.1)
+    waitTenthSecond()
     #Cooldown
     waitUntilBotLandsFromDash()
     eventPlayer.setAbilityCooldown(Button.ABILITY_1, 7 if 0 in bossStateList else 1 if eventPlayer.botTarget.isInAir() else 3)

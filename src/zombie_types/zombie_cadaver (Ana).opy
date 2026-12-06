@@ -19,5 +19,5 @@ rule "CADAVER (ANA) DETONATION":
     playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.VIOLET, eventPlayer, 0.5 * eventPlayer.sizeScale)
     applyBriefBurnAndRoot()
     abilityThrowdown()
-    wait(0.1)
+    waitTenthSecond()
     kill(eventPlayer)

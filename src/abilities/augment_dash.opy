@@ -6,7 +6,9 @@
 
 # Dash samples movement on the second Jump press. Reuse the same scratch for
 # the velocity correction. Both values are consumed before any wait.
-subroutine clearDashProtectionSmoke
+macro clearDashProtectionSmoke():
+    destroyEffect(eventPlayer.augmentDashSmokeEntity)
+    eventPlayer.augmentDashSmokeEntity = null
 
 #!define augmentDashDirection tmp0
 #!define augmentDashVelocityDelta tmp0
@@ -99,8 +101,3 @@ macro clearDashProtectionOnDeath():
         if eventPlayer.augmentDashSmokeEntity != null:
             clearDashProtectionSmoke()
             eventPlayer.setKnockbackReceived(100)
-
-
-def clearDashProtectionSmoke():
-    destroyEffect(eventPlayer.augmentDashSmokeEntity)
-    eventPlayer.augmentDashSmokeEntity = null

@@ -1,4 +1,5 @@
 #!mainFile "../../main.opy"
+subroutine waitTenthSecond
 subroutine waitEighthSecond
 subroutine waitFiveSeconds
 subroutine waitTwoSeconds
@@ -1123,3 +1124,7 @@ def refillUltimateCharge():
 
 def waitEighthSecond():
     wait(0.125, Wait.IGNORE_CONDITION)
+
+
+def waitTenthSecond():
+    wait(0.1, Wait.IGNORE_CONDITION)

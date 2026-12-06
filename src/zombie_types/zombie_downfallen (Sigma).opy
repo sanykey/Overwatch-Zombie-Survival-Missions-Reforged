@@ -16,7 +16,7 @@ rule "DOWNFALLEN (SIGMA) FIRES":
         pressAbility1()
     if distance(eventPlayer, eventPlayer.botTarget) < 11 * eventPlayer.sizeScale and not eventPlayer.isHoldingButton(Button.PRIMARY_FIRE):
         pressPrimaryFire()
-        wait(0.1)
+        waitTenthSecond()
         if not eventPlayer.botIsDownfallenGrabbing:
             eventPlayer.cancelPrimaryAction()
     waitTwoSeconds()
@@ -80,7 +80,7 @@ rule "DOWNFALLEN PULLS PLAYERS":
     eventPlayer.botTarget.applyImpulse(directionTowards(eventPlayer.botTarget.getEyePosition(), eventPlayer.getEyePosition()), 2, Relativity.TO_WORLD)
     if eventPlayer.botTarget == null or eventPlayer.isInViewAngle(eventPlayer.botTarget.getPosition(), 55) != true or eventPlayer.botTarget.isInViewAngle(eventPlayer.getPosition(), 55) == true:
         eventPlayer.cancelPrimaryAction()
-    wait(0.1)
+    waitTenthSecond()
     if ruleCondition:
         loop()
     eventPlayer.setAbilityCooldown(Button.ABILITY_1, 5.9)

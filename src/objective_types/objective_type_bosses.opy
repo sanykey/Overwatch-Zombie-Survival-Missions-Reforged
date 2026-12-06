@@ -213,7 +213,7 @@ def bossReturn():
     eventPlayer.enableEnvironmentCollision()
     eventPlayer.botReturnPosition = eventPlayer.getEyePosition()
     eventPlayer.teleport(nearestWalkablePosition(eventPlayer))
-    wait(0.1)
+    waitTenthSecond()
     # Select after the wait so a dead, despawned or departed previous target is replaced.
     eventPlayer.botReturnTarget = eventPlayer.botLastTarget if entityExists(eventPlayer.botLastTarget) and eventPlayer.botLastTarget.isAlive() and eventPlayer.botLastTarget.hasSpawned() and eventPlayer.botLastTarget.getTeam() == Team.1 else getRealClosestPlayer(eventPlayer, Team.1)
     if entityExists(eventPlayer.botReturnTarget):

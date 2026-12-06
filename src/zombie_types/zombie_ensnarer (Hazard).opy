@@ -17,7 +17,7 @@ rule "ENSNARER (HAZARD) BLOCKS PLAYERS":
         for eventPlayer.botEnsnarerTargetIndex in range(len(eventPlayer.botSpecialTargetList)):
             eventPlayer.startFacing(directionTowards(eventPlayer, eventPlayer.botSpecialTargetList[eventPlayer.botEnsnarerTargetIndex]) + -0.3 * Vector.UP, 10000)
             eventPlayer.cancelPrimaryAction()
-            wait(0.1)
+            waitTenthSecond()
             pressAbility2()
             waitHalfSecond()
             if eventPlayer.botIsCrowdControlled or eventPlayer.hasStatus(Status.HACKED):
