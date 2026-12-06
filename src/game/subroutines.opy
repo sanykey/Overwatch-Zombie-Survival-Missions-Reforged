@@ -389,7 +389,7 @@ macro globalObjectiveEntityManagementMacro():
         #Extraction Point
         if not objectivesRemaining:
             #Extraction distance
-            createInWorldText(getAllPlayers().exclude(objectivePlayerList), "Distance: {0}m".format(magnitude((currentObjectivePosition - localPlayer.getPosition()) * (horizontalMaskConst if currentObjectivePosition.y - localPlayer.getEyePosition().y < 2 else vect(1, 1, 1)))), currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_AND_STRING, Color.SKY_BLUE, SpecVisibility.NEVER)
+            createInWorldText(getAllPlayers().exclude(objectivePlayerList), "Distance: {0}m".format(magnitude((currentObjectivePosition - localPlayer) * (horizontalMaskConst if currentObjectivePosition.y - localPlayer.getEyePosition().y < 2 else vect(1, 1, 1)))), currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_AND_STRING, Color.SKY_BLUE, SpecVisibility.NEVER)
             objectiveEntityIdList.append(getLastCreatedText())
             #Extraction zone dome
             createEffect(getLivingPlayers(Team.1).filter(lambda _: extractionZoneRad < 200), Effect.SPHERE, Color.LIME_GREEN, currentObjectivePosition, extractionZoneRad, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
