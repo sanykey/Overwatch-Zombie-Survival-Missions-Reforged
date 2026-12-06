@@ -577,26 +577,15 @@ def setPrematchTimer():
     #Cancel if hidden timer has not been set
     if not pregameCountdown:
         return
-    #Voting in progress
-    if isVoting:
-        #Event player is voting
-        if eventPlayer.isPregameVoting == true:
-            #Set match time to hidden timer
-            setMatchTime(pregameCountdown)
-        #Event Player is not voting
-        else:
-            #All players are finished voting
-            if getMatchTime() > 5 + PREGAME_PREPARATION_DURATION and getPlayers(Team.1).all(lambda player: player.isPregameVoting == false and player.pregameState > PregameState.SELECTING_HERO):
-                setMatchTime(5 + PREGAME_PREPARATION_DURATION)
-            elif getMatchTime() > 20 + PREGAME_PREPARATION_DURATION and ((len(getPlayers(Team.1).filter(lambda player: player.isPregameVoting == false and player.pregameState > PregameState.SELECTING_HERO))) == len(getPlayers(Team.1).filter(lambda player: player.isPlayerActive))):
-                setMatchTime(20 + PREGAME_PREPARATION_DURATION)
-    #Voting complete
+    if isVoting and not eventPlayer.isPregameVoting:
+        if getMatchTime() > 5 + PREGAME_PREPARATION_DURATION and getPlayers(Team.1).all(lambda player: not player.isPregameVoting and player.pregameState > PregameState.SELECTING_HERO):
+            setMatchTime(5 + PREGAME_PREPARATION_DURATION)
+        elif getMatchTime() > 20 + PREGAME_PREPARATION_DURATION and len(getPlayers(Team.1).filter(lambda player: not player.isPregameVoting and player.pregameState > PregameState.SELECTING_HERO)) == len(getPlayers(Team.1).filter(lambda player: player.isPlayerActive)):
+            setMatchTime(20 + PREGAME_PREPARATION_DURATION)
+    elif isVoting or eventPlayer.pregameState < PregameState.READY:
+        setMatchTime(pregameCountdown)
     else:
-        #Event Player deselects hero
-        if eventPlayer.pregameState < PregameState.READY:
-            setMatchTime(pregameCountdown)
-        else:
-            shortenPrematchTimer()
+        shortenPrematchTimer()
 
 
 def shortenPrematchTimer():
