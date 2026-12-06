@@ -19,17 +19,18 @@ rule "SPAWN BOSS":
     @Condition len(botHeroList.filter(lambda x: getNumberOfHeroes(x, Team.2))) < (UNIQUE_HERO_SKIN_CAP - max(getNumberOfSlots(Team.1), getNumberOfPlayers(Team.1)))
     
     waitQuarterSecondWhileActive()
-    bossesStateList[0].isMissionBoss = false
-    bossesStateList[0] = getLivingPlayers(Team.2).filter(lambda player: canSpawnAsObjectiveBoss(player))[0]
-    bossesStateList[0].isMissionBoss = true
+    missionBossActor.isMissionBoss = false
+    missionBossActor = getLivingPlayers(Team.2).filter(lambda player: canSpawnAsObjectiveBoss(player))[0]
+    bossesStateList[0] = missionBossActor
+    missionBossActor.isMissionBoss = true
     bossesStateList.teleport(dummyHoldingPositionConst)
-    waitUntil(bossesStateList[0].botIsInitializing, 3)
-    waitUntil(not bossesStateList[0].botIsInitializing, 5)
+    waitUntil(missionBossActor.botIsInitializing, 3)
+    waitUntil(not missionBossActor.botIsInitializing, 5)
     bossesStateList.teleport(currentObjectivePosition)
     while bossesStateList.any(lambda x: x.isDead()):
         bossesStateList.resurrect()
-        waitUntil(bossesStateList[0].isAlive(), 0.25)
-    if not entityExists(bossesStateList[0]):
+        waitUntil(missionBossActor.isAlive(), 0.25)
+    if not entityExists(missionBossActor):
         loop()
     if ruleCondition:
         loop()
@@ -129,7 +130,7 @@ rule "BOSS DIES (ALL BOSS OBJECTIVES)":
     @Event playerDied
     @Team 2
     @Condition eventPlayer.isDead() == true
-    @Condition bossesStateList[0] == eventPlayer
+    @Condition missionBossActor == eventPlayer
     @Condition isObjectiveComplete == false
     
     if eventWasEnvironment:
@@ -240,7 +241,7 @@ def bossReturn():
 def completeBossObjective():
     @Name "completeBossObjective"
 
-    if bossesStateList[0] != eventPlayer:
+    if missionBossActor != eventPlayer:
         return
     # Keep ownership until objectivesManagement clears the slot. BOT DIES excludes it.
     eventPlayer.botRespawnDelay = 10

@@ -4,14 +4,15 @@
 rule "ASSIGN ZOMBIE TO BECOME EGG":
     @Condition currentObjectiveType == ObjectiveType.ZOMBIE_EGG
     @Condition isObjectiveComplete == false
-    @Condition entityExists(zombieEggStateList[0]) == false
+    @Condition entityExists(missionBossActor) == false
     @Condition (getLivingPlayers(Team.2).any(lambda player: not player.botIsTeleporting and not player.botTarget)) == true
     @Condition len(botHeroList.filter(lambda x: getNumberOfHeroes(x, Team.2))) < UNIQUE_HERO_SKIN_CAP - max(getNumberOfSlots(Team.1), getNumberOfPlayers(Team.1))
     
     waitQuarterSecondWhileActive()
-    zombieEggStateList[0].isMissionBoss = false
-    zombieEggStateList[0] = random.choice(getLivingPlayers(Team.2).filter(lambda player: not player.botIsTeleporting and not player.isAttached and not player.botTarget))
-    zombieEggStateList[0].isMissionBoss = true
+    missionBossActor.isMissionBoss = false
+    missionBossActor = random.choice(getLivingPlayers(Team.2).filter(lambda player: not player.botIsTeleporting and not player.isAttached and not player.botTarget))
+    zombieEggStateList[0] = missionBossActor
+    missionBossActor.isMissionBoss = true
     if ruleCondition:
         loop()
 
@@ -21,13 +22,13 @@ rule "BOT BECOMES ZOMBIE EGG":
     @Team 2
     @Condition currentObjectiveType == ObjectiveType.ZOMBIE_EGG
     @Condition isObjectiveComplete == false
-    @Condition zombieEggStateList[0] == eventPlayer
+    @Condition missionBossActor == eventPlayer
     
     eventPlayer.teleport(dummyHoldingPositionConst)
     while eventPlayer.isDead():
         eventPlayer.resurrect()
         waitUntil(eventPlayer.isAlive(), 1)
-    zombieEggStateList[0].startForcingHero(Hero.WRECKING_BALL)
+    missionBossActor.startForcingHero(Hero.WRECKING_BALL)
     botRespawnInitialization()
     eventPlayer.setMeleeEnabled(false)
     eventPlayer.startForcingName("Egg")
@@ -62,7 +63,7 @@ rule "BOTS TELEPORT TO THE EGG":
     @Condition eventPlayer.botIsTeleporting != true
     @Condition eventPlayer.botIsTeleportConfirmed != true
     @Condition eventPlayer.isAlive() == true
-    @Condition entityExists(zombieEggStateList[0]) == true
+    @Condition entityExists(missionBossActor) == true
     @Condition eventPlayer.isMissionBoss != true
     @Condition playerTargetList.any(lambda x: distance(currentObjectivePosition, x) < 40) == true
     
@@ -80,7 +81,7 @@ rule "EGG SWITCHES THE POSITION FOR YOU":
     @Event playerDealtDamage
     @Team 1
     @Condition currentObjectiveType == ObjectiveType.ZOMBIE_EGG
-    @Condition zombieEggStateList[0] == victim
+    @Condition missionBossActor == victim
     
     objectivePositionList[0] += directionTowards(victim, attacker) / (3.5 if attacker.isOnGround() else 9)
     refreshCurrentObjectivePosition()

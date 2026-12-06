@@ -25,7 +25,7 @@ macro useAuspexScan():
     auspexPulseTargets = getPlayersInRadius(auspexPlacementHit, AUSPEX_RADIUS, Team.2, LosCheck.OFF).filter(lambda zombie: zombie.isAlive())
     auspexPulseTargets.filter(lambda zombie: zombie.isDummy()).botAuspexExpiry = getTotalTimeElapsed() + AUSPEX_MARK_DURATION
     # Read the boss handle only in the Bosses objective; Zombie Egg reuses its slot.
-    auspexPulseTargets.exclude(bossesStateList[0] if currentObjectiveType == ObjectiveType.BOSSES else null).setStatusEffect(
+    auspexPulseTargets.exclude(missionBossActor if currentObjectiveType == ObjectiveType.BOSSES else null).setStatusEffect(
         eventPlayer, Status.HACKED, AUSPEX_MARK_DURATION)
 
     waitHalfSecond()

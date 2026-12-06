@@ -46,7 +46,7 @@ globalvar tmp1  # Second synchronous scratch value, including bot teleport pivot
 #!define botTeleportPivot tmp1
 globalvar tmp2  # Third synchronous scratch value, including barricade's current target, mutation color captured with evalOnce for the outline, and the on-hit enhancements' health gate; no live reads across waits/async work.
 globalvar tmp3  # Fourth synchronous scratch value, including barricade impulse vertical angle and the on-hit enhancements' victim; assigned and consumed within the same loop iteration, no reads across waits/async work.
-globalvar barrierPushDirectionsTmp  # Both reference directions for the current synchronous barricade contact pass.
+playervar barrierPushDirections  # Barricade owner consumes both reference directions synchronously.
 globalvar hasSupplyDropLanding  # Mirrors the landing position sentinel. Both writes precede waits.
 # Synchronous inputs to selectBotTarget(). An empty candidate list requests fresh checks.
 #!define botTargetProbeCandidates tmp2
@@ -249,6 +249,7 @@ globalvar miniBossList           # Current miniboss membership, independent of t
 globalvar bossStateList          # Shared Bosses/Zombie Egg state: boss player at index 0, head-height measurement at index 1.
 #!define bossesStateList bossStateList
 #!define zombieEggStateList bossStateList
+globalvar missionBossActor  # Mirrors index 0 whenever the actor is assigned or cleared.
 globalvar isSmolderEventActive   # Global Winston/Smolder phase affecting spawns, abilities, effects and player HUD.
 
 # Bosses objective: hero rotation.

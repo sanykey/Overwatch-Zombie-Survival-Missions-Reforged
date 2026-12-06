@@ -35,7 +35,7 @@ macro botTeleportCenterMacro():
         setClosestPlayerTeleportCenter()
     #Boss
     elif currentObjectiveType == ObjectiveType.BOSSES:
-        botTeleportPivot = bossStateList[0].getPosition()
+        botTeleportPivot = missionBossActor.getPosition()
         setClosestPlayerTeleportCenter()
     #Survivor Rescue
     elif currentObjectiveType == ObjectiveType.SURVIVOR_RESCUE:

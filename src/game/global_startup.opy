@@ -222,6 +222,7 @@ rule "VARIABLE ASSIGNMENT":
     botSpawnWaypointList = []
     botSpawnPointLoadUntilList = []
     bossStateList = []
+    missionBossActor = null
     healthpackPositionList = []
     #overtime = false  #Uninitialized Workshop variables already compare equal to false at match start.
     #isGameplayActive = false  #Uninitialized Workshop variables already compare equal to false at match start.

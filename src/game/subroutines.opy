@@ -432,16 +432,16 @@ macro globalObjectiveEntityManagementMacro():
     #Bosses
     elif objectiveValue == ObjectiveType.BOSSES:
         #Boss health progress bar
-        progressBarHud(getAllPlayers().filter(lambda _: not isObjectiveComplete and entityExists(bossesStateList[0])), bossesStateList[0].getNormalizedHealth() * 100, "Boss Health {0}".format(heroIcon(bossesStateList[0].getHero())), HudPosition.TOP, 2, Color.RED, Color.RED)
+        progressBarHud(getAllPlayers().filter(lambda _: not isObjectiveComplete and entityExists(missionBossActor)), missionBossActor.getNormalizedHealth() * 100, "Boss Health {0}".format(heroIcon(missionBossActor.getHero())), HudPosition.TOP, 2, Color.RED, Color.RED)
         objectiveEntityIdList.append(getLastCreatedText())
         #Objectives remaining hud text
         hudSubheader(getAllPlayers(), "Objectives Remaining: {0}".format(objectivesRemaining) if objectiveTypeSetting != ObjectiveType.BIOMORPHING else "Giant Zombies Remaining: {0}".format(objectivesRemaining), HudPosition.TOP, 1, Color.RED, HudReeval.VISIBILITY)
         objectiveEntityIdList.append(getLastCreatedText())
         #Boss icon
-        createIcon(getAllPlayers().filter(lambda _: not isObjectiveComplete), bossesStateList[0].getEyePosition() + Vector.UP if bossesStateList else currentObjectivePosition, Icon.SKULL, IconReeval.VISIBILITY_AND_POSITION, Color.RED)
+        createIcon(getAllPlayers().filter(lambda _: not isObjectiveComplete), missionBossActor.getEyePosition() + Vector.UP if bossesStateList else currentObjectivePosition, Icon.SKULL, IconReeval.VISIBILITY_AND_POSITION, Color.RED)
         objectiveEntityIdList.append(getLastCreatedEntity())
         #Boss Distance
-        createInWorldText(getAllPlayers().filter(lambda player: not isObjectiveComplete and (not bossesStateList or not player in bossesStateList[0].botPotentialTargetList)), "Distance: {0}m".format(distance(localPlayer, bossesStateList[0] if bossesStateList else currentObjectivePosition)), bossesStateList[0].getPosition() if bossesStateList else currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.RED, SpecVisibility.NEVER)
+        createInWorldText(getAllPlayers().filter(lambda player: not isObjectiveComplete and (not bossesStateList or not player in missionBossActor.botPotentialTargetList)), "Distance: {0}m".format(distance(localPlayer, missionBossActor if bossesStateList else currentObjectivePosition)), missionBossActor.getPosition() if bossesStateList else currentObjectivePosition, 1, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.RED, SpecVisibility.NEVER)
         objectiveEntityIdList.append(getLastCreatedText())
     #Biomoprhing
     elif objectiveValue == ObjectiveType.BIOMORPHING:
@@ -504,7 +504,7 @@ macro globalObjectiveEntityManagementMacro():
     elif objectiveValue == ObjectiveType.ZOMBIE_EGG:
         # Both visibility and health read the egg actor at index 0. The write
         # to index 1 in BOT BECOMES ZOMBIE EGG was needed for this bar in-game.
-        progressBarHud(getAllPlayers().filter(lambda _: zombieEggStateList[0]), zombieEggStateList[0].getNormalizedHealth() * 100, "Zombie Egg Health", HudPosition.TOP, 2, Color.LIME_GREEN, Color.LIME_GREEN)
+        progressBarHud(getAllPlayers().filter(lambda _: missionBossActor), missionBossActor.getNormalizedHealth() * 100, "Zombie Egg Health", HudPosition.TOP, 2, Color.LIME_GREEN, Color.LIME_GREEN)
         objectiveEntityIdList.append(getLastCreatedText())
         #Objectives Remaining Hud Text
         remainingObjectivesHudColor = Color.LIME_GREEN
@@ -516,7 +516,7 @@ macro globalObjectiveEntityManagementMacro():
         createIcon(getAllPlayers(), currentObjectivePosition + Vector.UP, Icon.RADIOACTIVE, IconReeval.VISIBILITY_AND_POSITION, Color.LIME_GREEN)
         objectiveEntityIdList.append(getLastCreatedEntity())
         #Egg visual
-        createEffect(getAllPlayers().filter(lambda _: zombieEggStateList[0]), Effect.SPHERE, Color.LIME_GREEN, currentObjectivePosition, 2.5 + abs(0.5 * (sin(0.5 * getTotalTimeElapsed()))), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+        createEffect(getAllPlayers().filter(lambda _: missionBossActor), Effect.SPHERE, Color.LIME_GREEN, currentObjectivePosition, 2.5 + abs(0.5 * (sin(0.5 * getTotalTimeElapsed()))), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         objectiveEntityIdList.append(getLastCreatedEntity())
         #Egg toxic gas visual (stationary)
         createEffect(getAllPlayers(), Effect.CLOUD, Color.LIME_GREEN, currentObjectivePosition + Vector.DOWN, 25, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
@@ -669,8 +669,9 @@ def objectivesManagement():
         refreshCurrentObjectivePosition()
         del objectiveTypeList[0]
         refreshCurrentObjectiveType()
-        bossStateList[0].isMissionBoss = false
+        missionBossActor.isMissionBoss = false
         bossStateList = []
+        missionBossActor = null
         satelliteLaserTarget = null
     waitQuarterSecond()
     if not objectivesRemaining:
