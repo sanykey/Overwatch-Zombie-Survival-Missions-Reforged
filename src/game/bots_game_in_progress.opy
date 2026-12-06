@@ -221,7 +221,7 @@ rule "TELEPORT BOTS WHEN NOT USED FOR TOO LONG":
     @Condition eventPlayer.botTarget == null
     @Condition eventPlayer.isAlive() == true
     @Condition eventPlayer.isMissionBoss == false
-    @Condition playerTargetList.any(lambda player: player.invisibilityCount and isInLoS(player.getEyePosition(), eventPlayer.getPosition() + losOffsetConst)) == false
+    @Condition playerTargetList.any(lambda player: player.invisibilityCount and isInLoS(player.getEyePosition(), eventPlayer + losOffsetConst)) == false
     
     if eventPlayer.botIsTeleportConfirmed:
         wait(5, Wait.ABORT_WHEN_FALSE)
@@ -277,7 +277,7 @@ rule "BOT TARGET VISIBLE":
     # Stagger visibility probes across bots. Consume the lists before the next wait.
     wait(random.uniform(0.125, 0.25), Wait.ABORT_WHEN_FALSE)
     botTargetProbeCandidates = playerTargetList.filter(lambda player: not player.invisibilityCount and distance(eventPlayer, player) < 150)
-    botTargetProbeVisible = botTargetProbeCandidates.filter(lambda player: isInLoS(player.getEyePosition(), eventPlayer.getPosition() + losOffsetConst))
+    botTargetProbeVisible = botTargetProbeCandidates.filter(lambda player: isInLoS(player.getEyePosition(), eventPlayer + losOffsetConst))
     if botTargetProbeVisible:
         selectBotTarget()
         wait(1)
@@ -319,7 +319,7 @@ rule "CHECK BOT TARGET LINE OF SIGHT":
 
     # Stagger the probes and check the current target after the wait.
     wait(random.uniform(0.125, 0.25), Wait.ABORT_WHEN_FALSE)
-    if not isInLoS(eventPlayer.botTarget.getEyePosition(), eventPlayer.getPosition() + losOffsetConst):
+    if not isInLoS(eventPlayer.botTarget.getEyePosition(), eventPlayer + losOffsetConst):
         deselectBotTarget()
     elif canHandleBotBarrierContact():
         handleBotBarrierContact()
@@ -385,7 +385,7 @@ rule "BOTS MOVE THROUGH SPAWN DOORS":
         speed >= 0 and speed < eventPlayer.botThrottleSpeed * eventPlayer.movementSpeedScale * 3
     )) == true
     # Use one origin for both ends of the LoS check.
-    @Condition [eventPlayer.getPosition() + offsetUpThreeQuartersConst * eventPlayer.sizeScale].any(lambda origin: isInLoS(
+    @Condition [eventPlayer + offsetUpThreeQuartersConst * eventPlayer.sizeScale].any(lambda origin: isInLoS(
         origin,
         origin + normalize(worldVector(eventPlayer.getThrottle(), eventPlayer, Transform.ROTATION)) * 3 * eventPlayer.sizeScale
     )) == true

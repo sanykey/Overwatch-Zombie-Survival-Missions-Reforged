@@ -170,7 +170,7 @@ rule "PLAYER DELIVERS RESOURCE VALUE":
         loop()
     if eventPlayer.biomorphingResourceAmount <= 0:
         playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, null, eventPlayer, 75)
-        playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.WHITE, eventPlayer.getPosition() + offsetUpQuarterConst, 8)
+        playEffect(getAllPlayers(), DynamicEffect.RING_EXPLOSION, Color.WHITE, eventPlayer + offsetUpQuarterConst, 8)
         smallMessage(eventPlayer, "  Biowaste deposited!")
     objectivePlayerList.remove(eventPlayer)
 

@@ -36,7 +36,7 @@ rule "NANOMANCER FIRES NANITE SWARM":
         beginBotOverride()
         # Both angles use the same live aim vector.
         eventPlayer.startFacing([directionTowards(
-            eventPlayer.getEyePosition(), eventPlayer.botTarget.getPosition() + Vector.UP * eventPlayer.botTarget.sizeScale
+            eventPlayer.getEyePosition(), eventPlayer.botTarget + Vector.UP * eventPlayer.botTarget.sizeScale
         )].map(lambda aim: directionFromAngles(
             horizontalAngleOfDirection(aim) + 3 * sinDeg(getTotalTimeElapsed() * 150),
             verticalAngleOfDirection(aim)

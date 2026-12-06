@@ -74,7 +74,7 @@ macro useGrapnelLauncherMacro():
                     grapnelImpactTarget.setStatusEffect(eventPlayer, Status.STUNNED, AUGMENT_GRAPNEL_GROUND_STUN_DURATION)
                 else:
                     grapnelImpactTarget.setStatusEffect(eventPlayer, Status.KNOCKED_DOWN, AUGMENT_GRAPNEL_AIR_KNOCKDOWN_DURATION)
-                playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, grapnelImpactTarget.getPosition() + Vector.UP, AUGMENT_IMPACT_SIZE)
+                playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.ORANGE, grapnelImpactTarget + Vector.UP, AUGMENT_IMPACT_SIZE)
             # The synchronous hit helper preserves the wave list and loop index in tmp0/tmp1.
             for grapnelPushTargetIndex in range(len(grapnelPushTargets)):
                 damageWithEnhancements(AUGMENT_GRAPNEL_PUSH_DAMAGE, grapnelPushTargets[grapnelPushTargetIndex])

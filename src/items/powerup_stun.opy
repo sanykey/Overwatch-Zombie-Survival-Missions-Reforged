@@ -17,7 +17,7 @@ def stun():
     # Reuse the origin within each live evaluation of the beam endpoint.
     createBeam(
         getAllPlayers(), Beam.BAD, eventPlayer.powerUpStunBeamPosition,
-        [eventPlayer.powerUpStunOrigin.getPosition() + losOffsetConst].map(lambda origin: (
+        [eventPlayer.powerUpStunOrigin + losOffsetConst].map(lambda origin: (
             eventPlayer.powerUpStunBeamPosition
             + directionTowards(eventPlayer.powerUpStunBeamPosition, origin) * min(3, distance(eventPlayer.powerUpStunBeamPosition, origin))
         ))[0],
@@ -26,21 +26,21 @@ def stun():
     eventPlayer.powerUpStunBeamId = getLastCreatedEntity()
     playEffect(eventPlayer, DynamicEffect.BUFF_EXPLOSION_SOUND, null, eventPlayer, 30)
     #Stun beam lead
-    eventPlayer.powerUpStunBeamPosition = eventPlayer.getPosition() + losOffsetConst
+    eventPlayer.powerUpStunBeamPosition = eventPlayer + losOffsetConst
     #Stun origin player
     eventPlayer.powerUpStunOrigin = eventPlayer
     #Stun Target
     aimSortedEyeTarget = getLivingPlayers(getOppositeTeam(eventPlayer.getTeam())).filter(lambda player: distance(eventPlayer, player) < 15 * eventPlayer.sizeScale)
     chooseAimSortedEyeTarget()
     eventPlayer.powerUpStunTarget = aimSortedEyeTarget
-    chaseAtRate(eventPlayer.powerUpStunBeamPosition, eventPlayer.powerUpStunTarget.getPosition() + losOffsetConst, 50)
+    chaseAtRate(eventPlayer.powerUpStunBeamPosition, eventPlayer.powerUpStunTarget + losOffsetConst, 50)
     #Number of bounces
     for eventPlayer.powerUpStunBouncesRemaining in range(50, 0, -1):
         if not eventPlayer.powerUpStunTarget:
             if eventPlayer.powerUpStunBouncesRemaining > 13 and not eventPlayer.powerUpStunOrigin.isMissionBoss:
                 eventPlayer.powerUpStunOrigin.setStatusEffect(eventPlayer, Status.STUNNED, eventPlayer.powerUpStunBouncesRemaining / 8.3)
             break
-        waitUntil(distance(eventPlayer.powerUpStunBeamPosition, eventPlayer.powerUpStunTarget.getPosition() + losOffsetConst) < 0.1, 3)
+        waitUntil(distance(eventPlayer.powerUpStunBeamPosition, eventPlayer.powerUpStunTarget + losOffsetConst) < 0.1, 3)
         eventPlayer.powerUpStunTarget.setStatusEffect(eventPlayer, Status.STUNNED, 0.5 if eventPlayer.powerUpStunTarget.isMissionBoss else 1.5)
         playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.WHITE, eventPlayer.powerUpStunTarget, 0.5)
         playEffect(getAllPlayers(), DynamicEffect.BUFF_IMPACT_SOUND, null, eventPlayer.powerUpStunTarget.getPosition(), 50)

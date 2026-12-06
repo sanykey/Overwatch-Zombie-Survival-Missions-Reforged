@@ -157,11 +157,11 @@ def entityFloat():
 
     # Capture the bot's LoS endpoint once for this synchronous filter.
     #!define floatBotLoSEnd tmp0
-    floatBotLoSEnd = eventPlayer.getPosition() + losOffsetConst
+    floatBotLoSEnd = eventPlayer + losOffsetConst
     eventPlayer.botSpecialTargetList = getLivingPlayers(Team.ALL).filter(lambda player: (
         player != eventPlayer
         and distance(eventPlayer, player) < 12 * eventPlayer.sizeScale
-        and isInLoS(player.getPosition() + losOffsetConst, floatBotLoSEnd, BarrierLos.BLOCKED_BY_ENEMY_BARRIERS)
+        and isInLoS(player + losOffsetConst, floatBotLoSEnd, BarrierLos.BLOCKED_BY_ENEMY_BARRIERS)
     ))
 
 

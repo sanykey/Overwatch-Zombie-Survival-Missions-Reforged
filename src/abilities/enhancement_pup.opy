@@ -115,7 +115,7 @@ macro initializePupMacro():
     # enhancementPupPosition: chased drone position in world coordinates, for movement, effects and attack direction.
     # enhancementPupCooldown: remaining ability cooldown in seconds (2 after freezing, 1 after laser), gating target selection.
     #Postion of P.U.P.
-    eventPlayer.enhancementPupPosition = eventPlayer.getPosition() + 200 * Vector.UP
+    eventPlayer.enhancementPupPosition = eventPlayer + 200 * Vector.UP
     #P.U.P. Default movment
     startPupDefaultChase()
     eventPlayer.enhancementPupCooldown = 0
