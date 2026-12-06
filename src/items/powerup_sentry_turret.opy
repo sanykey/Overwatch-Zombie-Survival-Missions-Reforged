@@ -70,9 +70,6 @@ def sentryTurret():
         elif eventPlayer.powerUpTurretDirection != null:
             eventPlayer.powerUpTurretDirection = null
         waitEighthSecond()
-    # turretCleanupEffectIndex: turret-effect slot 50-54, to destroy the sphere, legs and barrel when the turret expires.
-    #!define turretCleanupEffectIndex tmp0
-    for turretCleanupEffectIndex in range(PowerUpEntitySlot.SENTRY_TURRET_BODY, PowerUpEntitySlot.SENTRY_TURRET_BARREL + 1):
-        destroyEffect(eventPlayer.powerUpEntityIdList[turretCleanupEffectIndex])
+    destroyEffect(eventPlayer.powerUpEntityIdList.slice(PowerUpEntitySlot.SENTRY_TURRET_BODY, PowerUpEntitySlot.SENTRY_TURRET_BARREL - PowerUpEntitySlot.SENTRY_TURRET_BODY + 1))
     destroyHudText(eventPlayer.powerUpEntityIdList[PowerUpEntitySlot.SENTRY_TURRET_HUD])
     eventPlayer.powerUpTurretPosition = 0
