@@ -1,5 +1,6 @@
 #!mainFile "../../main.opy"
 subroutine daytakerAbortReset
+subroutine waitForZombieChargeRecovery
 subroutine applyBriefBurnAndRoot
 subroutine reenableBotWallAndJump
 subroutine restoreBotThrottle
@@ -222,3 +223,9 @@ def applyBriefBurnAndRoot():
 
     eventPlayer.setStatusEffect(null, Status.BURNING, 0.6)
     eventPlayer.setStatusEffect(null, Status.ROOTED, 0.6)
+
+
+# Blaster and Daytaker share the charge slot and keep it live during this wait.
+#!define zombieRecoveryCharge actorMotionSlot1
+def waitForZombieChargeRecovery():
+    waitUntil(eventPlayer.isDead() or not eventPlayer.zombieRecoveryCharge, Math.INFINITY)

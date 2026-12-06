@@ -25,7 +25,7 @@ rule "BLASTER (PHARAH) CHARGES ROCKET THEN FIRES":
         eventPlayer.botIsFacingOverridden = false
         return
     chaseOverTime(eventPlayer.botBlasterCharge, 0, 0.25, ChaseTimeReeval.NONE)
-    waitUntil(eventPlayer.isDead() or not eventPlayer.botBlasterCharge, Math.INFINITY)
+    waitForZombieChargeRecovery()
     if eventPlayer.isDead():
         eventPlayer.botIsThrottleOverridden = false
         eventPlayer.botIsFacingOverridden = false

@@ -40,7 +40,7 @@ rule "DAYTAKER (ILLARI) BURST":
         return
     else:
         chaseOverTime(eventPlayer.botDaytakerCharge, 0, 0.35, ChaseTimeReeval.NONE)
-    waitUntil(eventPlayer.isDead() or not eventPlayer.botDaytakerCharge, Math.INFINITY)
+    waitForZombieChargeRecovery()
     #Abort
     if eventPlayer.isDead():
         daytakerAbortReset()
