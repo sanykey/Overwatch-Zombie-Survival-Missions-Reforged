@@ -13,9 +13,7 @@ macro canCancelCloakingDevice():
     cloakingCancelDelayElapsed() and eventPlayer.isHoldingButton(Button.CROUCH) and eventPlayer.isHoldingButton(Button.INTERACT)
 
 
-def activateCloakingDevice():
-    @Name "activateCloakingDevice"
-
+macro activateCloakingDevice():
     if eventPlayer.powerUpCloakEndsAt == 0:
         eventPlayer.movementSpeedScale *= 1.5
         applyScaledMoveSpeed()

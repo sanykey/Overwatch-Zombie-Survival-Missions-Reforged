@@ -12,11 +12,9 @@ subroutine delayObjectiveZombieRespawns
 subroutine calculateBulkingHealthScale
 subroutine detachZombieAbilityTarget
 subroutine enableBotWallCollision
-subroutine disableBotWallCollision
 subroutine startForwardBotDash
 subroutine waitUntilBotLandsFromDash
 subroutine applyScriptedHitEnhancements
-subroutine detachAbilityTarget
 subroutine detachHitchhikerPassenger
 
 # Shared subroutines used by multiple sections (including their dependencies).
@@ -1014,8 +1012,7 @@ def selectPullAimTarget():
     pullAimTarget = sorted(pullAimCandidates.filter(lambda target: distance(pullAimOrigin, augmentGrapnelCenter(target)) <= pullAimRange and isInLoS(pullAimOrigin, augmentGrapnelCenter(target))), lambda target: angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(pullAimEyePosition, augmentGrapnelCenter(target))))[0]
 
 
-def detachAbilityTarget():
-    @Name "detachAbilityTarget"
+macro detachAbilityTarget():
     # Synchronous; reads the caller-owned target without changing it or yielding.
     eventPlayer.botAbilityTarget.detach()
 
@@ -1043,7 +1040,7 @@ def enableBotWallCollision():
     eventPlayer.botIsWallCollisionEnabled = true
 
 
-def disableBotWallCollision():
+macro disableBotWallCollision():
     eventPlayer.disableEnvironmentCollision(false)
     eventPlayer.botIsWallCollisionEnabled = false
 

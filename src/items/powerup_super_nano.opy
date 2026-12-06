@@ -1,9 +1,7 @@
 #!mainFile "../../main.opy"
 
 
-def activateSuperNano():
-    @Name "activateSuperNano"
-
+macro activateSuperNano():
     if eventPlayer.powerUpSuperNanoEndsAt == 0:
         eventPlayer.movementSpeedScale *= 1.5
         applyScaledMoveSpeed()

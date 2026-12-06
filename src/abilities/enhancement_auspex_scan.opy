@@ -32,7 +32,8 @@ macro useAuspexScan():
     clearEnhancementAttackBeam()
 
 
-def clearAuspexMark():
+macro clearAuspexMark():
+    # Called synchronously by the two mark cleanup paths.
     eventPlayer.botAuspexExpiry = 0
     eventPlayer.botAuspexBonusFraction = 0
     refreshBotDamageReceived()
