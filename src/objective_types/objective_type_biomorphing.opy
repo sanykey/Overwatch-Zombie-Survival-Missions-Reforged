@@ -65,9 +65,12 @@ rule "BIOMORPHING GOAL START":
     # The resource-type slot belongs to the Rescue NPC after an objective transition.
     if currentObjectiveType != ObjectiveType.BIOMORPHING:
         return
-    if biomorphingGoalQueueList[0] in [0, 1, 2]:
-        biomorphingGoalText = ["Deposit a head for extra points", "Deposit an arm for extra points", "Deposit a leg for extra points"][biomorphingGoalQueueList[0]]
-        biomorphingGoalColor = biomorphingResourceColorList[biomorphingGoalQueueList[0]]
+    # Queue entries come from a permutation of 0 through 3.
+    #!define nextBiomorphingGoal tmp0
+    nextBiomorphingGoal = biomorphingGoalQueueList[0]
+    if nextBiomorphingGoal < 3:
+        biomorphingGoalText = ["Deposit a head for extra points", "Deposit an arm for extra points", "Deposit a leg for extra points"][nextBiomorphingGoal]
+        biomorphingGoalColor = biomorphingResourceColorList[nextBiomorphingGoal]
     else:
         biomorphingGoalText = "Hand over your blood."
         playEffect(getAllPlayers(), DynamicEffect.DEBUFF_IMPACT_SOUND, null, currentObjectivePosition, 200)
