@@ -204,8 +204,8 @@ rule "REVIVE PLAYER OR ADVANCE DEATH TIMER":
                 eventPlayer.rescueTimeRemaining -= 0.5
         else:
             eventPlayer.rescueTimeRemaining -= 0.5
-        #Player's body falls off of map
-        if __yComponentOf__(eventPlayer) - nearestWalkablePosition(eventPlayer).y < -0.1:
+        # Use the body's explicit position for the off-map height check.
+        if eventPlayer.getPosition().y - nearestWalkablePosition(eventPlayer.getPosition()).y < -0.1:
             teleportDownedPlayerToWalkable()
     if eventPlayer.reviveTimeRemaining <= 0:
         eventPlayer.reviveDuration++
@@ -391,7 +391,7 @@ def teleportDownedPlayerToWalkable():
 
     # Reuse the initial walkable point for both the offset and its direction.
     #!define downedWalkablePosition tmp0
-    downedWalkablePosition = nearestWalkablePosition(eventPlayer)
+    downedWalkablePosition = nearestWalkablePosition(eventPlayer.getPosition())
     eventPlayer.teleport(nearestWalkablePosition(downedWalkablePosition + directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer, downedWalkablePosition)), 0) * 2))
 
 
