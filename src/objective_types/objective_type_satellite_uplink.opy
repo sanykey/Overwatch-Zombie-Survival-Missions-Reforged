@@ -39,7 +39,7 @@ macro fireSatelliteMacro():
     for satelliteFiringStepsRemaining in range(40, 0, -1):
         stopChasing(satelliteLaserPosition)
         satelliteLaserTarget = (sorted(getLivingPlayers(Team.2).filter(lambda player: not player.botIsTeleporting), lambda x: distance(x, satelliteLaserPosition)))[0]
-        if satelliteLaserTarget != null:
+        if satelliteLaserTarget:
             chaseAtRate(satelliteLaserPosition, satelliteLaserTarget.getPosition(), 7.5 if getLivingPlayers(Team.2).any(lambda player: not player.botIsTeleporting) else 0)
         waitHalfSecond()
         # Snapshot the raycast and effect audience. All reads finish before damage.

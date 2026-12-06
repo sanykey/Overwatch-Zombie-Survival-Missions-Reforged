@@ -2,7 +2,7 @@
 
 macro canNanomancerAttack():
     (
-        isGameplayActive and eventPlayer.isAlive() and eventPlayer.botTarget != null
+        isGameplayActive and eventPlayer.isAlive() and eventPlayer.botTarget
         and not eventPlayer.botIsInitializing and not eventPlayer.botIsTeleporting
         and not eventPlayer.botIsCrowdControlled
     )
@@ -10,9 +10,9 @@ macro canNanomancerAttack():
 
 macro canNanomancerFire():
     [
-        isGameplayActive, eventPlayer.isAlive(), eventPlayer.botTarget != null,
+        isGameplayActive, eventPlayer.isAlive(), eventPlayer.botTarget,
         not eventPlayer.botIsInitializing, not eventPlayer.botIsTeleporting,
-        not eventPlayer.botIsCrowdControlled, eventPlayer.botNanomancerPhase == null,
+        not eventPlayer.botIsCrowdControlled, not eventPlayer.botNanomancerPhase,
         not eventPlayer.isUsingAbility1(), distance(eventPlayer, eventPlayer.botTarget) < 25,
     ].all()
 
@@ -56,7 +56,7 @@ rule "NANOMANCER TRANSFORMS":
     @Condition eventPlayer.hasStatus(Status.HACKED) != true
     @Condition distance(eventPlayer, eventPlayer.botTarget) < NANOMANCER_NEMESIS_RADIUS * eventPlayer.sizeScale
 
-    if eventPlayer.botNanomancerPhase == null:
+    if not eventPlayer.botNanomancerPhase:
         waitUntil(eventPlayer.isDead() or eventPlayer.botTarget == null or distance(eventPlayer, eventPlayer.botTarget) < 5 * eventPlayer.sizeScale, 3)
         if not ruleCondition:
             return

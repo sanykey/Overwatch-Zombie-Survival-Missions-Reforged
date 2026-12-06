@@ -2,7 +2,7 @@
 
 
 macro activateSuperNano():
-    if eventPlayer.powerUpSuperNanoEndsAt == 0:
+    if not eventPlayer.powerUpSuperNanoEndsAt:
         eventPlayer.movementSpeedScale *= 1.5
         applyScaledMoveSpeed()
         createEffect(getAllPlayers(), Effect.BAD_AURA, Color.RED, eventPlayer, PLAYER_BUFF_AURA_RADIUS, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)

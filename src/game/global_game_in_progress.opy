@@ -67,7 +67,7 @@ rule "TRIGGER OVERTIME MUSIC":
     enableMusic()
     if not isSpecialGameMode:
         isOvertimeActive = true
-        ((getLivingPlayers(Team.2).filter(lambda player: player.botTarget == null and not player in bossStateList))[0]).teleport(getPayloadPosition() if getCurrentGamemode() == Gamemode.ESCORT else getObjectivePosition(0))
+        ((getLivingPlayers(Team.2).filter(lambda player: not player.botTarget and not player in bossStateList))[0]).teleport(getPayloadPosition() if getCurrentGamemode() == Gamemode.ESCORT else getObjectivePosition(0))
 
 
 rule "ZOMBIE SHUFFLE":

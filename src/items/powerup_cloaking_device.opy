@@ -14,7 +14,7 @@ macro canCancelCloakingDevice():
 
 
 macro activateCloakingDevice():
-    if eventPlayer.powerUpCloakEndsAt == 0:
+    if not eventPlayer.powerUpCloakEndsAt:
         eventPlayer.movementSpeedScale *= 1.5
         applyScaledMoveSpeed()
         createEffect(getAllPlayers(), Effect.SPHERE, Color.BLUE, eventPlayer, distance(eventPlayer.getEyePosition(), eventPlayer) * 0.95, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)

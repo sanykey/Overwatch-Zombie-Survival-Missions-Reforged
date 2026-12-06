@@ -39,7 +39,7 @@ macro botTeleportCenterMacro():
         setClosestPlayerTeleportCenter()
     #Survivor Rescue
     elif currentObjectiveType == ObjectiveType.SURVIVOR_RESCUE:
-        if rescueSurvivor.rescueLeader == null:
+        if not rescueSurvivor.rescueLeader:
             botTeleportPivot = rescueSurvivor.getPosition()
             setClosestPlayerTeleportCenter()
         else:
@@ -126,7 +126,7 @@ rule "KILL BOTS THAT ARE STUCK OR ARE NOT MOVING":
     @Condition (not magnitude(eventPlayer.getThrottle()) or eventPlayer.getHorizontalSpeed() < 1 * eventPlayer.botThrottleSpeed * eventPlayer.movementSpeedScale) == true
     @Condition playerTargetList.all(lambda x: distance(eventPlayer, x) > 2.1 * eventPlayer.sizeScale) == true
     
-    wait(random.uniform(7.5, 12.5) if eventPlayer.botTarget != null else 5, Wait.ABORT_WHEN_FALSE)
+    wait(random.uniform(7.5, 12.5) if eventPlayer.botTarget else 5, Wait.ABORT_WHEN_FALSE)
     eventPlayer.teleport(-500 * Vector.UP)
     if ruleCondition:
         loop()
@@ -453,7 +453,7 @@ rule "BOTS INFLICT DAMAGE OVER TIME (INFECTION LEVEL MANAGEMENT)":
         eventPlayer.damageOverTimeRemaining = eventPlayer.botBiteDuration
     # Bulk stacks raise the infection threshold with native max health; only overheal above it protects.
     # Keep initialMaxHealth native for Hitchhiker pools and Nemesis detection.
-    if isMeleeInfectionEnabled and not eventPlayer.hasStatus(Status.HACKED) and not victim.isDummy() and (victim.enhancementId == Enhancement.ZOMBIE_HYBRID or victim.getHealth() <= (victim.getMaxHealth() if victim.hitchhikerPassenger != null else victim.initialMaxHealth * (min(BULKING_SEASON_MAX_HP_MULTIPLIER, 1 + victim.enhancementBulkStacks * (BULKING_SEASON_HP_PER_STACK_PCT / 100)) if victim.enhancementId == Enhancement.BULKING_SEASON else 1))):
+    if isMeleeInfectionEnabled and not eventPlayer.hasStatus(Status.HACKED) and not victim.isDummy() and (victim.enhancementId == Enhancement.ZOMBIE_HYBRID or victim.getHealth() <= (victim.getMaxHealth() if victim.hitchhikerPassenger else victim.initialMaxHealth * (min(BULKING_SEASON_MAX_HP_MULTIPLIER, 1 + victim.enhancementBulkStacks * (BULKING_SEASON_HP_PER_STACK_PCT / 100)) if victim.enhancementId == Enhancement.BULKING_SEASON else 1))):
         victim.infectionLevel += (2 if eventPlayer in bossStateList or eventPlayer in miniBossList or eventPlayer.botMutationId == 4 else 1) / ((3 if not victim.isInfected and victim.getHero() in [Hero.REINHARDT, Hero.HAZARD, Hero.VENDETTA, Hero.DMON] else 2) if victim.enhancementId != Enhancement.ZOMBIE_HYBRID else 1)
         if not victim.isInfected and victim.infectionLevel >= 1:
             victim.isInfected = true
@@ -487,7 +487,7 @@ def enterExitTeleport():
         eventPlayer.setStatusEffect(null, Status.ROOTED, 0.25)
         eventPlayer.setInvisibility(Invis.NONE)
         eventPlayer.setGravity(100)
-        if eventPlayer.botTarget == null:
+        if not eventPlayer.botTarget:
             # Use the same synchronous lookup for the cache hit and its waypoint.
             #!define teleportExitSpawnIndex tmp0
             resolveBotTeleportPoint()

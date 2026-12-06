@@ -20,7 +20,7 @@ macro transferEngineerArmor():
     # Use the first candidate immediately. No waits below.
     #!define scrapArmorGrantTarget tmp1
     scrapArmorGrantTarget = sorted(getPlayersInRadius(eventPlayer, ENGINEER_TRANSFER_RANGE, Team.1, LosCheck.SURFACES).filter(lambda ally: ally != eventPlayer and ally.isAlive() and eventPlayer.isInViewAngle(ally.getEyePosition(), ENGINEER_TRANSFER_ANGLE)), lambda x: angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), x.getEyePosition())))[0]
-    if scrapArmorGrantTarget != null:
+    if scrapArmorGrantTarget:
         # Aiming at an ally: the action is ally-directed and never falls back to
         # self. Engineer armor caps at ENGINEER_ARMOR_MAX per target across every Engineer
         # donor; a grant is refused only at the full cap.
@@ -62,7 +62,7 @@ macro transferEngineerArmor():
     if scrapArmorGrantTarget != eventPlayer:
         eventPlayer.setUltCharge(eventPlayer.getUltCharge() + ENGINEER_ARMOR_ALLY_ULT_PCT)
         eventPlayer.enhancementScrapBeamTarget = scrapArmorGrantTarget
-        if eventPlayer.enhancementScrapBeamEntity != null:
+        if eventPlayer.enhancementScrapBeamEntity:
             destroyEffect(eventPlayer.enhancementScrapBeamEntity)
         createBeam(getAllPlayers(), Beam.BAD, eventPlayer, eventPlayer.enhancementScrapBeamTarget, Color.ORANGE, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         eventPlayer.enhancementScrapBeamEntity = getLastCreatedEntity()
@@ -105,7 +105,7 @@ rule "ENGINEER BEAM DISCONNECT CLEANUP":
     @Team 1
 
     # Event eligibility stays synchronous; WORKSHOP_NATIVE_UI_CORRUPTION.md.
-    if (eventPlayer.enhancementId == Enhancement.ENGINEER) and (eventPlayer.enhancementScrapBeamEntity != null):
+    if (eventPlayer.enhancementId == Enhancement.ENGINEER) and (eventPlayer.enhancementScrapBeamEntity):
         # Follow the project's supplied playerLeft cleanup pattern: consume the
         # departing player's effect ID synchronously in the departure event.
         destroyEffect(eventPlayer.enhancementScrapBeamEntity)

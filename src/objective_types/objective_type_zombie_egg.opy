@@ -9,7 +9,7 @@ rule "ASSIGN ZOMBIE TO BECOME EGG":
     @Condition len(botHeroList.filter(lambda x: getNumberOfHeroes(x, Team.2))) < UNIQUE_HERO_SKIN_CAP - max(getNumberOfSlots(Team.1), getNumberOfPlayers(Team.1))
     
     waitQuarterSecondWhileActive()
-    zombieEggStateList[0] = random.choice(getLivingPlayers(Team.2).filter(lambda player: not player.botIsTeleporting and not player.isAttached and player.botTarget == null))
+    zombieEggStateList[0] = random.choice(getLivingPlayers(Team.2).filter(lambda player: not player.botIsTeleporting and not player.isAttached and not player.botTarget))
     if ruleCondition:
         loop()
 

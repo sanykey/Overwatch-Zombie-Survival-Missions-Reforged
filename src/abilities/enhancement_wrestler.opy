@@ -12,7 +12,7 @@ macro useWrestlerPull():
     # Shared selection consumes scratch synchronously; persist/capture its result before waits.
     pullAimMode = PullAimMode.WRESTLER_PULL
     selectPullAimTarget()
-    if wrestlerPullTarget == null:
+    if not wrestlerPullTarget:
         return
     eventPlayer.enhancementPullReadyAt = getTotalTimeElapsed() + WRESTLER_PULL_COOLDOWN
     # Slimer's Bad Beam, recolored purple, appears at full length immediately.
@@ -45,7 +45,7 @@ def useWrestlerGrabOrThrow():
     #!define wrestlerGrabTarget tmp0
     pullAimMode = PullAimMode.WRESTLER_GRAB
     selectPullAimTarget()
-    if wrestlerGrabTarget == null:
+    if not wrestlerGrabTarget:
         return
     eventPlayer.enhancementCarryState = WrestlerCarryState.HOLDING
     wrestlerGrabTarget.wrestlerCarryHero = eventPlayer.getHero()

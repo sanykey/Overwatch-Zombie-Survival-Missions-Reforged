@@ -37,7 +37,7 @@ macro useDashAirActionMacro():
         # the recompute pick the strongest active protection. Dash takes
         # priority over Super Nano and the ultimate until the aura clears.
         # Keep one aura for overlapping dashes; only its deadline changes.
-        if eventPlayer.augmentDashSmokeEntity == null:
+        if not eventPlayer.augmentDashSmokeEntity:
             createEffect(getAllPlayers(), Effect.BAD_AURA, Color.BLUE, eventPlayer, PLAYER_BUFF_AURA_RADIUS, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.augmentDashSmokeEntity = getLastCreatedEntity()
         eventPlayer.augmentDashSmokeDeadline = getTotalTimeElapsed() + DASH_PHASE_DURATION
@@ -91,13 +91,13 @@ macro initializeDashAugment():
 
 
 macro dashProtectionActive():
-    eventPlayer.augmentId == Augment.DASH and eventPlayer.augmentDashSmokeEntity != null
+    eventPlayer.augmentId == Augment.DASH and eventPlayer.augmentDashSmokeEntity
 
 
 macro clearDashProtectionOnDeath():
     if eventPlayer.augmentId == Augment.DASH:
         # A death inside the resist window must not carry the 0% damage intake
         # or the knockback immunity into the next life before the deadline passes.
-        if eventPlayer.augmentDashSmokeEntity != null:
+        if eventPlayer.augmentDashSmokeEntity:
             clearDashProtectionSmoke()
             eventPlayer.setKnockbackReceived(100)

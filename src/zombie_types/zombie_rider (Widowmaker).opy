@@ -32,7 +32,7 @@ rule "RIDER DETACH":
             or carriedTarget.hasStatus(Status.INVINCIBLE)
             or not entityExists(carriedTarget)
         ) == true)
-        or (eventPlayer.botTarget != null and carriedTarget.getTeam() == Team.2 and (
+        or (eventPlayer.botTarget and carriedTarget.getTeam() == Team.2 and (
             eventPlayer.botIsTeleporting
             or carriedTarget.botIsTeleporting
             or distance(eventPlayer.getEyePosition(), eventPlayer.botTarget) < 3

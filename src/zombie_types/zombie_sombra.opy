@@ -37,7 +37,7 @@ rule "SOMBRA THROWS TRANSLOCATOR":
     wait(0.064)
     # The facing override and aim change invalidate the original targeting conditions.
     if [
-        eventPlayer.isAlive(), eventPlayer.botTarget != null, eventPlayer.botAbilityTarget == null,
+        eventPlayer.isAlive(), eventPlayer.botTarget, not eventPlayer.botAbilityTarget,
         not eventPlayer.botIsTeleporting, not eventPlayer.isMeleeing(),
         not eventPlayer.hasStatus(Status.HACKED), not eventPlayer.isCrowdControlled,
     ].all():

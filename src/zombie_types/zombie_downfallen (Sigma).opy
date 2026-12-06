@@ -82,7 +82,7 @@ rule "DOWNFALLEN PULLS PLAYERS":
     @Condition eventPlayer.isUsingAbility1() == true
 
     eventPlayer.botTarget.applyImpulse(directionTowards(eventPlayer.botTarget.getEyePosition(), eventPlayer.getEyePosition()), 2, Relativity.TO_WORLD)
-    if eventPlayer.botTarget == null or eventPlayer.isInViewAngle(eventPlayer.botTarget.getPosition(), 55) != true or eventPlayer.botTarget.isInViewAngle(eventPlayer.getPosition(), 55) == true:
+    if not eventPlayer.botTarget or eventPlayer.isInViewAngle(eventPlayer.botTarget.getPosition(), 55) != true or eventPlayer.botTarget.isInViewAngle(eventPlayer.getPosition(), 55) == true:
         eventPlayer.cancelPrimaryAction()
     waitTenthSecond()
     if ruleCondition:

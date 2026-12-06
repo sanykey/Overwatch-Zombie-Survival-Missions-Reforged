@@ -185,7 +185,7 @@ def resumeBotFacingAndMovement():
 def startBlasterDaytakerFacing():
     @Name "startBlasterDaytakerFacing"
 
-    eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 0 if eventPlayer.botIsCrowdControlled or eventPlayer.isOnGround() and eventPlayer.botTarget == null else 100)
+    eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 0 if eventPlayer.botIsCrowdControlled or eventPlayer.isOnGround() and not eventPlayer.botTarget else 100)
 
 
 def startBotThrottleAtTarget():

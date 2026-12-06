@@ -35,7 +35,7 @@ rule "PRIME SLIMER (EMRE) FLIGHT (BOSS)":
         eventPlayer.botIsThrottleOverridden = true
         eventPlayer.botIsFacingOverridden = true
         eventPlayer.stopThrottleInDirection()
-        while eventPlayer.botTarget != null and eventPlayer.isUsingUltimate() and not eventPlayer.botIsCrowdControlled:
+        while eventPlayer.botTarget and eventPlayer.isUsingUltimate() and not eventPlayer.botIsCrowdControlled:
             eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition() + evalOnce(directionFromAngles(random.uniform(0, 360), random.uniform(-90, 90))) * 1), 0 if eventPlayer.botIsCrowdControlled else 200)
             eventPlayer.forceButtonPress(Button.SECONDARY_FIRE)
             #Altitude too low

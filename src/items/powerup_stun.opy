@@ -34,7 +34,7 @@ def stun():
     chaseAtRate(eventPlayer.powerUpStunBeamPosition, eventPlayer.powerUpStunTarget.getPosition() + losOffsetConst, 50)
     #Number of bounces
     for eventPlayer.powerUpStunBouncesRemaining in range(50, 0, -1):
-        if eventPlayer.powerUpStunTarget == null:
+        if not eventPlayer.powerUpStunTarget:
             if eventPlayer.powerUpStunBouncesRemaining > 13 and not eventPlayer.powerUpStunOrigin in bossStateList:
                 eventPlayer.powerUpStunOrigin.setStatusEffect(eventPlayer, Status.STUNNED, eventPlayer.powerUpStunBouncesRemaining / 8.3)
             break

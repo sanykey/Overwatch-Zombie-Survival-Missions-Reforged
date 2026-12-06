@@ -21,7 +21,7 @@ macro initializeVitalChargeMacro():
 
 macro applyVitalChargeHitMacro(hitTarget):
     if eventPlayer.vitalChargeArmedDamage > 0:
-        if eventPlayer.vitalChargeBurstDeadline == 0:
+        if not eventPlayer.vitalChargeBurstDeadline:
             eventPlayer.vitalChargeBurstDeadline = getTotalTimeElapsed() + 0.3
         if getTotalTimeElapsed() < eventPlayer.vitalChargeBurstDeadline:
             damage(hitTarget, eventPlayer, eventPlayer.vitalChargeArmedDamage)
@@ -33,7 +33,7 @@ macro creditVitalChargeHealthPackMacro():
 
 
 macro armVitalCharge():
-    if eventPlayer.vitalChargeArmedDamage != 0:
+    if eventPlayer.vitalChargeArmedDamage:
         return
     # Spend from the current balance even between background samples.
     refreshVitalChargeEnergy()

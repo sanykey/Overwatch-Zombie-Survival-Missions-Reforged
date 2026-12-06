@@ -39,7 +39,7 @@ rule "SLIMER (MERCY) TENTACLE GRAB":
             and distance(eventPlayer.botTentaclePosition, target.getEyePosition()) < 1
             and isInLoS(eventPlayer.botTentaclePosition, target.getEyePosition(), BarrierLos.BLOCKED_BY_ENEMY_BARRIERS)
         ))[0]
-        if slimerTentacleCandidate != null:
+        if slimerTentacleCandidate:
             eventPlayer.botAbilityTarget = slimerTentacleCandidate
             eventPlayer.botTentacleTargetPosition = slimerTentacleCandidate.getEyePosition()
             break
@@ -47,7 +47,7 @@ rule "SLIMER (MERCY) TENTACLE GRAB":
     playEffect(getAllPlayers(), DynamicEffect.BAD_EXPLOSION, Color.LIME_GREEN, eventPlayer.botTentaclePosition, 0.25)
     #Tentacle retract
     chaseAtRate(eventPlayer.botTentaclePosition, slimerTentacleOrigin(), 50)
-    if eventPlayer.isAlive() and not eventPlayer.botIsCrowdControlled and eventPlayer.botAbilityTarget != null:
+    if eventPlayer.isAlive() and not eventPlayer.botIsCrowdControlled and eventPlayer.botAbilityTarget:
         #Knocks target down if facing away from Mercy
         if abs(angleDifference(eventPlayer.botAbilityTarget.getHorizontalFacingAngle(), horizontalAngleOfDirection(directionTowards(eventPlayer, eventPlayer.botAbilityTarget)))) < 75:
             eventPlayer.botAbilityTarget.setStatusEffect(null, Status.KNOCKED_DOWN, 0.35)

@@ -7,7 +7,7 @@ subroutine bossReturn
 
 
 macro canSpawnAsObjectiveBoss(player):
-    player.hasSpawned() and not player.botIsTeleporting and player.botTarget == null and player not in miniBossList
+    player.hasSpawned() and not player.botIsTeleporting and not player.botTarget and player not in miniBossList
 
 
 rule "SPAWN BOSS":
@@ -158,7 +158,7 @@ rule "BOSS DIES (ALL BOSS OBJECTIVES)":
                 waitUntil(eventPlayer.isAlive(), 5)
             if eventPlayer.isAlive():
                 applyBotBossHealth()
-                if eventPlayer.botTarget == null and entityExists(eventPlayer.botLastTarget) and eventPlayer.botLastTarget.isAlive() and eventPlayer.botLastTarget.hasSpawned():
+                if not eventPlayer.botTarget and entityExists(eventPlayer.botLastTarget) and eventPlayer.botLastTarget.isAlive() and eventPlayer.botLastTarget.hasSpawned():
                     eventPlayer.startThrottleInDirection(directionTowards(eventPlayer, eventPlayer.botLastTarget), eventPlayer.botThrottleSpeed, Relativity.TO_WORLD, Throttle.REPLACE_EXISTING, ThrottleReeval.NONE)
                 # Keep the death handler free for the next kill while the ultimate runs.
                 if eventPlayer.getHero() == Hero.ILLARI and attacker.getTeam() == Team.1:
@@ -197,7 +197,7 @@ rule "BOSS TELEPORT TO TARGET IF NOT USED":
     
     chaseAtRate(eventPlayer.botReturnTime, 15, 1)
     waitUntil(eventPlayer.botReturnTime >= 14 or eventPlayer.botTarget != null, Math.INFINITY)
-    if eventPlayer.botReturnTime >= 14 and eventPlayer.botTarget == null:
+    if eventPlayer.botReturnTime >= 14 and not eventPlayer.botTarget:
         bossReturn()
     stopChasing(eventPlayer.botReturnTime)
     eventPlayer.botReturnTime = 0

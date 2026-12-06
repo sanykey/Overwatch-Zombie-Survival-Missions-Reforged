@@ -35,7 +35,7 @@ rule "BEHEMOTH (ROAD) TOXIC CLOUD":
     if eventPlayer in bossStateList and eventPlayer.getUltCharge() >= 100:
         eventPlayer.setUltCharge(0)
         beginBotOverride()
-        eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 1500 if eventPlayer.botIsAttached else 0 if eventPlayer.botIsCrowdControlled or eventPlayer.botTarget == null else 100)
+        eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 1500 if eventPlayer.botIsAttached else 0 if eventPlayer.botIsCrowdControlled or not eventPlayer.botTarget else 100)
         wait(1)
         waitUntil(angleBetweenVectors(eventPlayer.getFacingDirection(), directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition())) < 5, 5)
         eventPlayer.stopFacing()

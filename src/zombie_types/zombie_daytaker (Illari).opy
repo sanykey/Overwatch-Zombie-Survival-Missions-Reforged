@@ -60,7 +60,7 @@ rule "DAYTAKER (ILLARI) BURST":
             directionTowards(
                 eventPlayer.botAbilityTarget,
                 eventPlayer.botTarget.getEyePosition() + (3 * eventPlayer.botTarget.sizeScale) * Vector.UP
-            ) if eventPlayer.botTarget != null else directionFromAngles(eventPlayer.getHorizontalFacingAngle(), -35),
+            ) if eventPlayer.botTarget else directionFromAngles(eventPlayer.getHorizontalFacingAngle(), -35),
             20 + 9 * eventPlayer.sizeScale, Relativity.TO_WORLD, Impulse.CANCEL_CONTRARY_MOTION
         )
     eventPlayer.botAbilityTarget = null

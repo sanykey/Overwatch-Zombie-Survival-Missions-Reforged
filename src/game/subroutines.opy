@@ -299,9 +299,9 @@ macro botEntityManagementMacro():
                 createEffect(getAllPlayers().filter(lambda _: eventPlayer.botGasCloudTimeRemaining), Effect.CLOUD, Color.LIME_GREEN, eventPlayer, 10 * eventPlayer.sizeScale + 2.5, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
                 eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
         elif eventPlayer.getHero() == Hero.RAMATTRA:
-            createEffect(playerTargetList if eventPlayer.botNanomancerPhase == null and eventPlayer.isAlive() and eventPlayer.botTarget != null and distance(eventPlayer, eventPlayer.botTarget) < NANOMANCER_NEMESIS_RADIUS * eventPlayer.sizeScale else [], Effect.BAD_AURA, Color.PURPLE, eventPlayer, eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+            createEffect(playerTargetList if not eventPlayer.botNanomancerPhase and eventPlayer.isAlive() and eventPlayer.botTarget and distance(eventPlayer, eventPlayer.botTarget) < NANOMANCER_NEMESIS_RADIUS * eventPlayer.sizeScale else [], Effect.BAD_AURA, Color.PURPLE, eventPlayer, eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
-            createEffect(playerTargetList if eventPlayer.botNanomancerPhase != null and eventPlayer.isAlive() else [], Effect.RING, Color.RED, eventPlayer, NANOMANCER_NEMESIS_RADIUS * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+            createEffect(playerTargetList if eventPlayer.botNanomancerPhase and eventPlayer.isAlive() else [], Effect.RING, Color.RED, eventPlayer, NANOMANCER_NEMESIS_RADIUS * eventPlayer.sizeScale, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
             eventPlayer.botVisualEntityIdList.append(getLastCreatedEntity())
         elif eventPlayer.getHero() == Hero.MERCY:
             #Mercy tentacle
@@ -502,7 +502,7 @@ macro globalObjectiveEntityManagementMacro():
     elif objectiveValue == ObjectiveType.ZOMBIE_EGG:
         # Both visibility and health read the egg actor at index 0. The write
         # to index 1 in BOT BECOMES ZOMBIE EGG was needed for this bar in-game.
-        progressBarHud(getAllPlayers().filter(lambda _: zombieEggStateList[0] != null), zombieEggStateList[0].getNormalizedHealth() * 100, "Zombie Egg Health", HudPosition.TOP, 2, Color.LIME_GREEN, Color.LIME_GREEN)
+        progressBarHud(getAllPlayers().filter(lambda _: zombieEggStateList[0]), zombieEggStateList[0].getNormalizedHealth() * 100, "Zombie Egg Health", HudPosition.TOP, 2, Color.LIME_GREEN, Color.LIME_GREEN)
         objectiveEntityIdList.append(getLastCreatedText())
         #Objectives Remaining Hud Text
         remainingObjectivesHudColor = Color.LIME_GREEN
@@ -514,7 +514,7 @@ macro globalObjectiveEntityManagementMacro():
         createIcon(getAllPlayers(), currentObjectivePosition + Vector.UP, Icon.RADIOACTIVE, IconReeval.VISIBILITY_AND_POSITION, Color.LIME_GREEN)
         objectiveEntityIdList.append(getLastCreatedEntity())
         #Egg visual
-        createEffect(getAllPlayers().filter(lambda _: zombieEggStateList[0] != null), Effect.SPHERE, Color.LIME_GREEN, currentObjectivePosition, 2.5 + abs(0.5 * (sin(0.5 * getTotalTimeElapsed()))), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
+        createEffect(getAllPlayers().filter(lambda _: zombieEggStateList[0]), Effect.SPHERE, Color.LIME_GREEN, currentObjectivePosition, 2.5 + abs(0.5 * (sin(0.5 * getTotalTimeElapsed()))), EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
         objectiveEntityIdList.append(getLastCreatedEntity())
         #Egg toxic gas visual (stationary)
         createEffect(getAllPlayers(), Effect.CLOUD, Color.LIME_GREEN, currentObjectivePosition + Vector.DOWN, 25, EffectReeval.VISIBILITY_POSITION_AND_RADIUS)
@@ -794,14 +794,14 @@ def selectBotTarget():
         goto botTargetSearchDone
     eventPlayer.botCandidateTarget = null
     botTargetSearchDone:
-    if DEBUG_BOT_AI_LOGS_ACTIVE and eventPlayer.botCandidateTarget == null:
+    if DEBUG_BOT_AI_LOGS_ACTIVE and not eventPlayer.botCandidateTarget:
         debugBotTargetMisses++
     if eventPlayer.isAlive():
-        if eventPlayer.botCandidateTarget != null:
+        if eventPlayer.botCandidateTarget:
             eventPlayer.botTarget = eventPlayer.botCandidateTarget
             eventPlayer.botLastTarget = eventPlayer.botTarget
             startRule(restoreDefaultFacingMovement)
-        elif eventPlayer.botTarget != null:
+        elif eventPlayer.botTarget:
             # No visible target: follow the last known target without replacing its history.
             deselectBotTarget()
     eventPlayer.botIsSelectingTarget = false
@@ -810,7 +810,7 @@ def selectBotTarget():
 def restoreDefaultFacingMovement():
     @Name "restoreDefaultFacingMovement"
     
-    if eventPlayer.botTarget != null:
+    if eventPlayer.botTarget:
         if not eventPlayer.botIsFacingOverridden:
             eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition()), 1500 if eventPlayer.botIsAttached else 0 if eventPlayer.botIsCrowdControlled else 100)
         if not eventPlayer.botIsThrottleOverridden:

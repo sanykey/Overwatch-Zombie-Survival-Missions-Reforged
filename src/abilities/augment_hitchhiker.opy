@@ -10,7 +10,7 @@ macro createHitchhikerHudMacro():
         HudPosition.LEFT, 98.5, Color.WHITE, HudReeval.VISIBILITY_AND_STRING
     )
     hudSubheader(
-        getPlayers(Team.1).filter(lambda player: player.hitchhikerPassenger != null
+        getPlayers(Team.1).filter(lambda player: player.hitchhikerPassenger
             and player.hitchhikerPassenger.hitchhikerAttached),
         padLeftHudText(f"{heroIcon(localPlayer.hitchhikerPassenger.getHero())} {localPlayer.hitchhikerPassenger} is attached"),
         HudPosition.LEFT, 98.5, Color.WHITE, HudReeval.VISIBILITY_AND_STRING

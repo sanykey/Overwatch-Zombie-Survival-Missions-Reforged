@@ -11,7 +11,7 @@ macro useBoltStrike():
     #!define boltStrikeSplashTargets tmp1
     pullAimMode = PullAimMode.BOLT_STRIKE
     selectPullAimTarget()
-    if boltStrikeTarget == null:
+    if not boltStrikeTarget:
         return
     eventPlayer.enhancementBoltReadyAt = getTotalTimeElapsed() + BOLT_STRIKE_COOLDOWN
 

@@ -8,7 +8,7 @@ rule "SPAWN SURVIVOR TO BE RESCUED OR COMPLETE OBJECTIVE":
     @Condition (rescueSurvivor == null or not entityExists(rescueSurvivor)) == true
     
     waitQuarterSecondWhileActive()
-    if rescueSurvivor == null:
+    if not rescueSurvivor:
         # Cache distances by grid index. Both scratch slots are consumed before any wait.
         #!define rescueSpawnDistances tmp0
         #!define rescueNearbySpawnDistances tmp1
@@ -74,7 +74,7 @@ rule "INITIALIZE SURVIVOR TO BE RESCUED":
     createInWorldText(getAllPlayers(), eventPlayer.rescueFollowMessage if eventPlayer.rescueFollowMessage else eventPlayer.rescueMoodIcon, eventPlayer, 2, Clip.NONE, WorldTextReeval.VISIBILITY_POSITION_AND_STRING, Color.WHITE, SpecVisibility.ALWAYS)
     eventPlayer.rescueMoodIcon = iconString(Icon.HALO)
     #Survivor activation ring
-    createEffect(getAllPlayers(), Effect.RING, Color.VIOLET if eventPlayer.rescueLeader != null else Color.RED, eventPlayer, objectiveRad)
+    createEffect(getAllPlayers(), Effect.RING, Color.VIOLET if eventPlayer.rescueLeader else Color.RED, eventPlayer, objectiveRad)
     #Zombie slowing ring
     createEffect(getAllPlayers().filter(lambda _: eventPlayer.getNormalizedHealth() < 1), Effect.BAD_AURA, Color.PURPLE, eventPlayer, 1)
     # rescuePathMarkerIndex: survivor path-marker index, to create rings every three path points using evalOnce.
@@ -82,11 +82,11 @@ rule "INITIALIZE SURVIVOR TO BE RESCUED":
     for rescuePathMarkerIndex in range(0, 30, 3):
         #Path Markers
         createEffect(getAllPlayers().filter(lambda _: len(eventPlayer.rescuePathList) > evalOnce(rescuePathMarkerIndex)), Effect.RING, Color.VIOLET, eventPlayer.rescuePathList[evalOnce(rescuePathMarkerIndex)], 0.2)
-    eventPlayer.startFacing(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer.getEyePosition(), eventPlayer.rescueLeader.getEyePosition())), 80 if eventPlayer.rescueLeader == null else verticalAngleOfDirection(directionTowards(eventPlayer.getEyePosition(), eventPlayer.rescueLeader.getEyePosition()))), 100)
+    eventPlayer.startFacing(directionFromAngles(horizontalAngleOfDirection(directionTowards(eventPlayer.getEyePosition(), eventPlayer.rescueLeader.getEyePosition())), 80 if not eventPlayer.rescueLeader else verticalAngleOfDirection(directionTowards(eventPlayer.getEyePosition(), eventPlayer.rescueLeader.getEyePosition()))), 100)
     # Prepend the leader as a fallback so one live filter selects the last nearby point.
     eventPlayer.startThrottleInDirection(
         directionTowards(eventPlayer, [eventPlayer.rescueLeader].concat(eventPlayer.rescuePathList.filter(lambda point: distance(eventPlayer, point) < 2)).last()),
-        0 if eventPlayer.rescueLeader == null or distance(eventPlayer, eventPlayer.rescueLeader) < 1.5 else eventPlayer.rescueThrottleSpeed,
+        0 if not eventPlayer.rescueLeader or distance(eventPlayer, eventPlayer.rescueLeader) < 1.5 else eventPlayer.rescueThrottleSpeed,
         Relativity.TO_WORLD
     )
 
@@ -120,7 +120,7 @@ rule "SURVIVOR FOLLOW TARGET":
     rescueSurvivor.rescueMoodIcon = iconString(Icon.SAD)
     rescueSurvivor.rescueThrottleSpeed = rescueSurvivor.getNormalizedHealth() * 0.7
     rescueSurvivor.rescuePotentialLeaderList = playerTargetList.filter(lambda x: x != rescueSurvivor and not x.invisibilityCount and distance(rescueSurvivor, x) < objectiveRad)
-    if rescueSurvivor.rescueLeader == null or not rescueSurvivor.rescueLeader in rescueSurvivor.rescuePotentialLeaderList:
+    if not rescueSurvivor.rescueLeader or not rescueSurvivor.rescueLeader in rescueSurvivor.rescuePotentialLeaderList:
         rescueSurvivor.rescueLeader = (sorted(playerTargetList.filter(lambda x: distance(rescueSurvivor, x) < objectiveRad), lambda x: distance(x, currentObjectivePosition)))[0]
     if not rescueSurvivor in playerTargetList:
         #Add surivor to player target list

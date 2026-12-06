@@ -26,7 +26,7 @@ macro useGrapnelLauncherMacro():
     # Shared selection consumes scratch synchronously; persist/capture its result before waits.
     pullAimMode = PullAimMode.GRAPNEL
     selectPullAimTarget()
-    if pullAimTarget == null:
+    if not pullAimTarget:
         return
     eventPlayer.augmentGrapnelTarget = pullAimTarget
     eventPlayer.augmentMovementReadyAt = getTotalTimeElapsed() + AUGMENT_GRAPNEL_COOLDOWN
@@ -107,7 +107,7 @@ rule "GRAPNEL LAUNCHER DISCONNECT CLEANUP":
     @Team 1
 
     # Event eligibility stays synchronous; WORKSHOP_NATIVE_UI_CORRUPTION.md.
-    if (eventPlayer.augmentId == Augment.GRAPNEL_LAUNCHER) and (eventPlayer.augmentGrapnelState != null):
+    if (eventPlayer.augmentId == Augment.GRAPNEL_LAUNCHER) and (eventPlayer.augmentGrapnelState):
         # Follow the project's supplied playerLeft cleanup pattern: consume the
         # departing player's effect ID synchronously in the departure event.
         destroyEffect(eventPlayer.augmentGrapnelState[1])

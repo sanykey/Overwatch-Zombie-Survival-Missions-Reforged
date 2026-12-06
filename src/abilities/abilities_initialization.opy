@@ -24,7 +24,7 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
             f"Hits in {PYROTECHNIC_IGNITE_RANGE}m ignite zombies",
             f"Ability resets: {floor(localPlayer.enhancementBattleResetCharges * 100) / 100}/{BORN_TO_BATTLE_MAX_RESETS}",
             f"Place: {ceil(localPlayer.enhancementBatteryPlacementCooldown)}s CD" if localPlayer.enhancementBatteryPlacementCooldown > 0 else f"Hold [{inputBindingString(Button.MELEE)}]: aim | Release: place",
-            "Attacking" if localPlayer.enhancementIsPupBeamActive == true else "Drone idle",
+            "Attacking" if localPlayer.enhancementIsPupBeamActive else "Drone idle",
             "{1} | {0}".format(f"Pull: {ceil(localPlayer.enhancementPullReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.enhancementPullReadyAt else f"2x [{inputBindingString(Button.CROUCH)}]: pull", f"[{inputBindingString(Button.INTERACT)}]: {'throw' if localPlayer.enhancementCarryState != WrestlerCarryState.NONE else 'grab'}"),
             f"Strike: {ceil(localPlayer.enhancementBoltReadyAt - getTotalTimeElapsed())}s CD" if getTotalTimeElapsed() < localPlayer.enhancementBoltReadyAt else f"2x [{inputBindingString(Button.CROUCH)}]: strike",
             f"Scrap: {floor(localPlayer.enhancementScrap)}/{ENGINEER_SCRAP_MAX} | 2x [{inputBindingString(Button.CROUCH)}]: +{ENGINEER_ARMOR_STACK} armor ({ENGINEER_ARMOR_ALLY_COST} ally/{ENGINEER_ARMOR_SELF_COST} self) | Hold [{inputBindingString(Button.MELEE)}]: turret ({ENGINEER_TURRET_COST})",
@@ -42,7 +42,7 @@ rule "ENHANCEMENT HUD and AUGMENT HUD (PERMANENT TABLES)":
             Color.WHITE,
             [Color.WHITE, Color.SKY_BLUE, Color.GREEN][floor(localPlayer.enhancementBattleResetCharges)],
             Color.RED if localPlayer.enhancementBatteryPlacementCooldown > 0 else Color.GREEN,
-            Color.RED if localPlayer.enhancementIsPupBeamActive == true else Color.WHITE,
+            Color.RED if localPlayer.enhancementIsPupBeamActive else Color.WHITE,
             Color.RED if getTotalTimeElapsed() < localPlayer.enhancementPullReadyAt else Color.GREEN,
             Color.RED if getTotalTimeElapsed() < localPlayer.enhancementBoltReadyAt else Color.GREEN,
             # White below ally armor cost; sky blue when ally armor is affordable; green

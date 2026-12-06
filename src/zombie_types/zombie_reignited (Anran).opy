@@ -26,7 +26,7 @@ rule "REIGNITED (ANRAN) ABILITIES":
         waitHalfSecond()
         eventPlayer.startFacing(directionTowards(eventPlayer.getEyePosition(), eventPlayer.botLastTarget.getEyePosition()), 10000)
         eventPlayer.cancelPrimaryAction()
-        if not eventPlayer.botIsCrowdControlled and eventPlayer.botTarget != null:
+        if not eventPlayer.botIsCrowdControlled and eventPlayer.botTarget:
             pressAbility1()
             # The impulse consumes this direction before any movement call or wait.
             #!define reignitedImpulseDirection tmp0

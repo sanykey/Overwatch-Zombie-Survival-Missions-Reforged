@@ -64,7 +64,7 @@ rule "[CHARGE_BATTERY] USAGE AND COOLDOWNS":
     #!define batteryChargeRecipient tmp0
     batteryChargeRecipient = (playerTargetList.filter(lambda player: isBatteryChargeEligible(player)))[0]
     # Recheck at action time: no feedback, charge or cooldown if eligibility changed since activation.
-    if batteryChargeRecipient == null:
+    if not batteryChargeRecipient:
         return
     playEffect(batteryChargeRecipient, DynamicEffect.BUFF_IMPACT_SOUND, null, batteryChargeRecipient, 50)
     playEffect(batteryChargeRecipient, DynamicEffect.GOOD_EXPLOSION, Color.GRAY, eventPlayer.enhancementBatteryPosition, 3)
