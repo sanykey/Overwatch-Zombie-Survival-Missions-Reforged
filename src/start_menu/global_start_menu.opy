@@ -319,7 +319,7 @@ def determineObjectiveType():
         if objectiveTypeVoteList[ObjectiveType.MIXED_OBJECTIVES] != -1:
             objectiveTypeSetting = ObjectiveType.MIXED_OBJECTIVES
         else:
-            while objectiveTypeSetting == ObjectiveType.NO_PREFERENCE or objectiveTypeVoteList[objectiveTypeSetting] == -1:
+            while not objectiveTypeSetting or objectiveTypeVoteList[objectiveTypeSetting] == -1:
                 objectiveTypeSetting = random.randint(ObjectiveType.SHOWDOWN, len(objectiveTypeVoteList) - 1)
     isVoting = false
     startRule(setObjectiveType)
