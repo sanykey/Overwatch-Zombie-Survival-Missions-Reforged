@@ -37,14 +37,20 @@ rule "BOT BECOMES ZOMBIE EGG":
     applyObjectiveBossBaseStats()
     applyCurrentSizeScale()
     eventPlayer.setHealth(eventPlayer.getMaxHealth())
+    # Bind the HUD to the initialized Egg so its health can reevaluate directly.
+    if isGameplayActive and incompleteObjectiveType == ObjectiveType.ZOMBIE_EGG and missionBossActor == eventPlayer:
+        progressBarHud(
+            getAllPlayers().filter(lambda _: not isObjectiveComplete and missionBossActor == eventPlayer and entityExists(eventPlayer)),
+            eventPlayer.getNormalizedHealth() * 100, "Zombie Egg Health",
+            HudPosition.TOP, 2, Color.LIME_GREEN, Color.LIME_GREEN, ProgressHudReeval.VISIBILITY_AND_VALUES
+        )
+        objectiveEntityIdList.append(getLastCreatedText())
     waitUntil(eventPlayer.botIsWallCollisionEnabled == true, 5)
     eventPlayer.botIsWallCollisionEnabled = false
     eventPlayer.disableEnvironmentCollision(true)
     eventPlayer.setHealingReceived(0)
     while not isObjectiveComplete:
-        # Keep this write. Removing it broke the Zombie Egg health bar in-game;
-        # restoring it fixed the bar. The HUD reevaluates First Of(bossStateList).
-        # The engine mechanism behind the dependency on index 1 is unconfirmed.
+        # Preserve the periodic state update that restored the Egg HUD in earlier builds.
         recordBossEyeHeight()
         if not eventPlayer.isUsingAbility1() and eventPlayer.isAlive():
             pressAbility1()
