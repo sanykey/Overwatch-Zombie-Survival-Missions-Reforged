@@ -432,9 +432,6 @@ macro globalObjectiveEntityManagementMacro():
             objectiveEntityIdList.append(getLastCreatedText())
     #Bosses
     elif objectiveValue == ObjectiveType.BOSSES:
-        #Boss health progress bar
-        progressBarHud(getAllPlayers().filter(lambda _: not isObjectiveComplete and entityExists(missionBossActor)), missionBossActor.getNormalizedHealth() * 100, "Boss Health {0}".format(heroIcon(missionBossActor.getHero())), HudPosition.TOP, 2, Color.RED, Color.RED)
-        objectiveEntityIdList.append(getLastCreatedText())
         #Objectives remaining hud text
         hudSubheader(getAllPlayers(), "Objectives Remaining: {0}".format(objectivesRemaining) if objectiveTypeSetting != ObjectiveType.BIOMORPHING else "Giant Zombies Remaining: {0}".format(objectivesRemaining), HudPosition.TOP, 1, Color.RED, HudReeval.VISIBILITY)
         objectiveEntityIdList.append(getLastCreatedText())

@@ -71,6 +71,14 @@ rule "BOT BECOMES BOSS":
     eventPlayer.startModifyingVoicelinePitch(0.5 + (1 / (eventPlayer.sizeScale + 1)), false)
     eventPlayer.stopAllDamageOverTime()
     eventPlayer.setHealth(eventPlayer.getMaxHealth())
+    # Create the HUD only after this boss has its health. Read that player's live health directly.
+    if isGameplayActive and incompleteObjectiveType == ObjectiveType.BOSSES and missionBossActor == eventPlayer:
+        progressBarHud(
+            getAllPlayers().filter(lambda _: not isObjectiveComplete and missionBossActor == eventPlayer and entityExists(eventPlayer)),
+            eventPlayer.getNormalizedHealth() * 100, f"Boss Health {heroIcon(eventPlayer.getHero())}",
+            HudPosition.TOP, 2, Color.RED, Color.RED, ProgressHudReeval.VISIBILITY_AND_VALUES
+        )
+        objectiveEntityIdList.append(getLastCreatedText())
     eventPlayer.stopThrottleInDirection()
     eventPlayer.setStatusEffect(null, Status.ROOTED, Math.INFINITY)
     disableBotWallCollision()
