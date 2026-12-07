@@ -195,8 +195,7 @@ const botDifficultyTables = {
   ],
   INSANITY: [
     botStatColumns.BOT_HEALTH_INSANITY, botStatColumns.BITE_DAMAGE_INSANITY, botStatColumns.BITE_DURATIONS_INSANITY,
-    // Preserve the old throttle table's zero read for its missing final entry.
-    [...Array(zombieSpawnHeroes.length - 1).fill(1), 0], botStatColumns.DAMAGE_DEALT_INSANITY,
+    Array(zombieSpawnHeroes.length).fill(1), botStatColumns.DAMAGE_DEALT_INSANITY,
   ],
 };
 
