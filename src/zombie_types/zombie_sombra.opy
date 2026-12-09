@@ -21,6 +21,8 @@ rule "SOMBRA THROWS TRANSLOCATOR":
 
     waitQuarterSecondWhileActive()
     if not isInLoS(eventPlayer.getEyePosition(), eventPlayer.botTarget.getEyePosition(), BarrierLos.BLOCKED_BY_ALL_BARRIERS):
+        # Back off while the throw is blocked. Losing eligibility cancels the retry.
+        wait(0.75, Wait.ABORT_WHEN_FALSE)
         loop()
     eventPlayer.botIsFacingOverridden = true
     # Snapshot the throw aim before the wait. Workshop pitch is negative above the horizon.

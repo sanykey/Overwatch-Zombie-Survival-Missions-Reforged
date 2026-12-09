@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Zombie Sombra retries a blocked Translocator throw about once per second instead of four times per second. Breaking line of sight can give survivors a little more time before her next throw.
+
 ## 4.1 - 2026-12-05
 
 ### New
