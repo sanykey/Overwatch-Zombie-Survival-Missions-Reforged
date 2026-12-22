@@ -453,13 +453,19 @@ playervar controlStateSlot  # Player crowd-control immunity flag or zombie boss 
 # Boss return target retained across the return animation.
 #!define botReturnTarget controlStateSlot
 
-playervar actorAbilitySlot2  # Zombie secondary state, Rescue NPC follow message or human P.U.P. retry counter.
+playervar actorAbilitySlot2  # Zombie secondary state, Rescue NPC follow message or human enhancement state.
 # Common reset/secondary zombie state.
 #!define botAuxiliaryState actorAbilitySlot2
 # Temporary follower-selection message above the Rescue NPC.
 #!define rescueFollowMessage actorAbilitySlot2
 # P.U.P. freeze retry counter on the human owner, retained across retry waits.
 #!define enhancementPupFreezeRetryIndex actorAbilitySlot2
+# Born to Battle only, mutually exclusive with P.U.P. on humans. The tracker owns
+# five numeric button routes (zero only for charge restores) and the hero at index 5.
+# The cache and trigger list stay paired through input sampling and cast waits.
+# Selection clears the cache. Keep the owner across an empty reserve and recheck
+# the hero before sampling the first input after a refill.
+#!define enhancementBattleConfig actorAbilitySlot2
 # Anran's emergence points for the 0.25 s resurrection pulse; other zombies read this list.
 #!define botReigniteSpawnPoints actorAbilitySlot2
 # Sombra's current hack beam entity, assigned and destroyed by the melee-hit rule.
@@ -468,6 +474,11 @@ playervar actorAbilitySlot2  # Zombie secondary state, Rescue NPC follow message
 #!define botIsEnsnarerMeleeActive actorAbilitySlot2
 
 playervar initialMaxHealth  # Cached native/player maximum health before custom scaling; used by infection and Hitchhiker health pools.
+
+# Ramattra only. Is In Alternate Form and Is Using Ability 1 can miss Nemesis.
+# Use spawn health so Hitchhiker's live health pools do not shift the threshold.
+macro hasNemesisArmor():
+    eventPlayer.getMaxHealthOfType(Health.ARMOR) > eventPlayer.initialMaxHealth * 0.4
 
 playervar isAttached  # Actor is attached to a host; zombie attachment and Team 1 Hitchhiker share the same meaning.
 # Zombie is attached to another actor.
@@ -749,8 +760,10 @@ playervar actorTeamSlot23  # Team 2: botGasRadiusList; Team 1: enhancementStateS
 # size (default), true means native size/pitch. Exclusive primary enhancement;
 # no chase or asynchronous writer; retained across deaths and hero switches.
 #!define enhancementBulkNormalSize actorTeamSlot23
-# Born to Battle button whose charge/cooldown is reset.
-#!define enhancementBattleAbilityButton actorTeamSlot23
+# Born to Battle: edge index across the initial retry wait. After capturing the
+# trigger, Infuse on primary uses 3 for cast detection. Read only on dispatch
+# and retry, since unchanged snapshots skip index selection.
+#!define enhancementBattleButtonIndex actorTeamSlot23
 # Battery remaining reuse cooldown.
 #!define enhancementBatteryReuseCooldown actorTeamSlot23
 # P.U.P. attack beam is active.
@@ -777,6 +790,9 @@ playervar actorTeamSlot24  # Team 2: botSpawnWaypoint; Team 1: enhancementStateS
 # until the beam is destroyed. Set synchronously before each beam (re)creation,
 # cleared by BEAM FADE and spawn initialization.
 #!define enhancementScrapBeamTarget actorTeamSlot24
+# Born to Battle: released slots are armed (2) or idle (3). Held (-2) and
+# Piledriver-locked (-1) slots cannot start a press. Clear on last spend and swaps.
+#!define enhancementBattleResetReady actorTeamSlot24
 
 playervar actorTeamSlot25  # Team 2: objective resistance; Team 1: enhancementStateSlot4. Receivers own the storage.
 # Difficulty snapshot for a mission boss or Egg, retained through death recovery and cleared on completion.
@@ -797,6 +813,9 @@ playervar actorTeamSlot25  # Team 2: objective resistance; Team 1: enhancementSt
 #!define enhancementScrapBeamDeadline actorTeamSlot25
 # Grapnel Launcher: target retained across movement waits and read by the live beam until cleanup.
 #!define enhancementGrapnelTarget actorTeamSlot25
+# Born to Battle: per-hero triggers, stable through retries. Combo heroes use
+# Primary instead of Secondary in slot 0. Secondary is their modifier.
+#!define enhancementBattleButtons actorTeamSlot25
 
 playervar actorTeamSlot26  # Teleport permission on Team 2 or first barrier corner on Team 1.
 # Zombie initialization has enabled teleport processing.
